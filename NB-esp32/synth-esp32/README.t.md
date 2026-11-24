@@ -12,3 +12,4 @@
 - ESP-IDF v5.4.2: ESP-NOW по умолчанию 1 Мбит/с, тело ≤250 Б (v1) / ≤1470 Б (v2), кадр +43 Б (esp_now.rst, esp_now.h); SoftAP ESP32 ≤15 станций, по умолчанию 10 (esp_wifi.h, wifi.rst); RX/TX dynamic buffers 32, UDP recvmbox 6 (Kconfig); очередь 6 в примере examples/wifi/espnow.
 - IEEE 802.11: тайминги DSSS 1 Мбит/с и ERP-OFDM (слот, SIFS, преамбула, ACK, CW).
 - Допущения (в паспорте нет): стоимость обработки пакета на CPU, профили `fast`/`slow` в `CPU`; все станции слышат друг друга, нет помех, соседних сетей и маяков.
+<!--{"d2": ["ATOM", "NB-esp32"], "d3": ["readme", "nb-esp32", "synth-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "ru", "title": "Синтетический тест шлюза ESP32", "ver": 2, "mod": "20261125002107000", "chk": "sha256:B0EE22C3F307382D", "prev": "sha256:B6E25DB414FFE013"}}-->

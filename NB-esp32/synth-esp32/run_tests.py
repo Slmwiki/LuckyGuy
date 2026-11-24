@@ -121,7 +121,17 @@ def main():
                          ("Потери %", L), ("Где теряется", lambda r: where(r["drops_sum"])),
                          ("p50 мс", lambda r: r["p50"]), ("p99 мс", lambda r: r["p99"]),
                          ("Эфир %", lambda r: r["util"]), ("Пик байт в шлюзе", lambda r: r["peak_bytes"])]))
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.md"), "w").write("\n".join(md))
+    body = "\n".join(md).rstrip("\n")
+    tail = {"d2": ["ATOM", "NB-esp32"], "d3": ["results", "simulation", "nb-esp32"],
+            "T": {"ver": 1, "owner": "SLM", "nb": "grant", "public": True, "machine_mark": "‡", "fmt": 1,
+                  "title": "Результаты синтетического теста шлюза ESP32"}}
+    # chk по формуле .t.md: id = имя файла, content = текст до перевода строки перед хвостом
+    o = {"id": "results.md", "title": tail["T"]["title"], "tags": tail["d3"], "content": body, "links": tail["d2"]}
+    import hashlib
+    tail["T"]["chk"] = "sha256:" + hashlib.sha256(json.dumps(o, separators=(",", ":"),
+                                                             ensure_ascii=False).encode("utf-8")).hexdigest()[:16].upper()
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.md"), "w", encoding="utf-8").write(
+        body + "\n<!--" + json.dumps(tail, ensure_ascii=False) + "-->\n")
     print("\n".join(md))
 
 if __name__ == "__main__":

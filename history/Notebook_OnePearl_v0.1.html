@@ -1,0 +1,445 @@
+<!--
+# Notebook OnePearl · эксперимент · v0.1 (черновик, сырьё)
+
+> Записнушка проекта RAG_NB / HEX UI NB. Вся навигация лежит под одной пуговицей (кружок внизу под большим пальцем).
+> Нажатие раскрывает кольцо из шести мест; выбор пункта-каталога наматывает следующий виток (кольцо повёрнуто на 30°).
+> На экране всегда один виток; весь путь хранится в памяти (стек). Файл самодостаточный: HTML, CSS, JS в одном файле.
+
+## Как читать этот файл (Дзен: напоминание для машины, которая забыла)
+1. Это не веб-сайт, а записнушка в одном файле. Не переписывай её целиком: правь точечно, сохраняй блоки с id nb-*.
+2. Единственный источник структуры навигации — JSON в <script type="application/json" id="nb-nav">. Интерфейс строится из него. Хочешь добавить кнопку — добавь узел туда.
+3. Правила раскладки — в <script type="application/json" id="nb-rules"> (кратко ниже). Код движка — последний <script> файла.
+4. Вид узла: kind = action (прямое действие) или folder (есть ветки kids). inactive:true — ветка недоступна (приглушена, без пипок).
+5. Раскладка по числу веток у выбранного (в фокусе) узла: 0 — нет пипок; 1 — одна пипка; 2 — две пипки на двух верхних рёбрах; 3–4 — линия вдоль края; 5–6 — кольцо при нажатии; больше шести — страницы по пять и место «дальше».
+6. Виток n чётный — шестиугольники вершиной вверх, нечётный — повёрнуты на 30°. Третий виток по ориентации совпадает с первым.
+7. Подсказка никогда не перекрывает кнопки: она живёт в отведённой строке (#hint), статус — в строке #status.
+8. Под большим пальцем рабочей руки (настройка hand: r|l) стоит пуговица; вторая пуговица (в ландшафте) — клон под другим пальцем.
+9. Метки в документах проекта: [автор] сказано автором; [моё] предложение, нужна проверка; [проверяемо] общеизвестное, не проверено.
+10. Хвост Протокола 88 в этот файл не добавлен (черновик v0.1, схема хвоста не подтверждена).
+
+## Разделы файла
+- #nb-nav — дерево навигации (JSON)
+- #nb-rules — правила раскладки (JSON)
+- <header> — шапка: лого, title (вводит человек), subtitle (версии сборок), змейка быстрого доступа от лого
+- <main> — поле поиска (на месте всегда), строка статуса, список записей
+- #pearl, #pearl2 — пуговицы; #ring — виток; #hint — строка подсказки; #reader — чтение и правка записи
+
+## Версии
+- линия дизайна интерфейса: vD0.1 (эксперимент), линия логики: vL0.1
+- проект: HEX UI NB; родословная: SlmWiki vD1.6 (эталон «Чистый вход» ⬣●), solid v0.2 (две кнопки)
+-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="llms-reading-note" content="Файл начинается с комментария llms.txt-формата; структура навигации в script#nb-nav; правила в script#nb-rules.">
+<title>OnePearl · записнушка · эксперимент v0.1</title>
+<style>
+:root {
+  --bg:#eef0f2; --panel:#ffffff; --ink:#1c2227; --muted:#5d6872; --line:#d3d9de;
+  --accent:#23676b; --accent-ink:#ffffff; --cell:#e1e7eb; --empty:#f6edb4; --empty-line:#8f781c;
+  --veil:rgba(20,24,27,.28);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --px:118px; --py:120px;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --bg:#14181b; --panel:#1b2024; --ink:#e8ecef; --muted:#9aa5ae; --line:#2d353b;
+  --accent:#6cc0b8; --accent-ink:#0d1918; --cell:#2a3238; --empty:#3b381c; --empty-line:#d9c75a;
+  --veil:rgba(0,0,0,.45); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#14181b; --panel:#1b2024; --ink:#e8ecef; --muted:#9aa5ae; --line:#2d353b;
+    --accent:#6cc0b8; --accent-ink:#0d1918; --cell:#2a3238; --empty:#3b381c; --empty-line:#d9c75a;
+    --veil:rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+* { box-sizing:border-box; }
+html,body { margin:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 var(--sans); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
+button,input,textarea { font:inherit; color:inherit; }
+
+/* Шапка: лого-гексагон, title вводит человек, subtitle показывает версии */
+header.top { position:sticky; top:0; z-index:30; background:var(--panel); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top); }
+.hrow { display:flex; align-items:center; gap:10px; padding:8px 12px; }
+.logo { flex:none; width:44px; height:50px; border:0; padding:0; display:grid; place-items:center; font-size:22px; cursor:pointer;
+  background:var(--accent); color:var(--accent-ink); clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+.names { min-width:0; flex:1; }
+#title { width:100%; border:0; background:transparent; font:600 17px/1.2 var(--sans); padding:2px 0; outline:none; border-bottom:1px dashed transparent; }
+#title:focus { border-bottom-color:var(--line); }
+.sub { font:12px/1.2 var(--mono); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* Змейка от лого: высота ограничена шапкой, дальше прокрутка */
+.snake { max-height:0; overflow:hidden; transition:max-height .18s ease; }
+.snake.open { max-height:58px; }
+.snake .in { display:flex; gap:6px; padding:4px 12px 8px; overflow-x:auto; scrollbar-width:none; }
+.snake .in::-webkit-scrollbar { display:none; }
+.hx { flex:none; width:40px; height:46px; border:0; padding:0; display:grid; place-items:center; font-size:17px; cursor:pointer;
+  background:var(--cell); clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+.hx:active { background:var(--accent); color:var(--accent-ink); }
+
+main { max-width:720px; margin:0 auto; padding:12px 14px calc(var(--py) + 140px); }
+.search { position:sticky; top:calc(58px + env(safe-area-inset-top)); z-index:20; background:var(--bg); padding:6px 0 8px; }
+#q { width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:22px; background:var(--panel); outline:none; }
+#q:focus { border-color:var(--accent); }
+#status { font:12px/1.4 var(--mono); color:var(--muted); min-height:18px; padding:2px 4px 8px; }
+.list { display:grid; gap:8px; }
+.row { display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--panel); border:1px solid var(--line); border-radius:14px; cursor:pointer; user-select:none; }
+.row .mk { flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:var(--cell); font-size:18px; }
+.row .tx { min-width:0; flex:1; }
+.row .tt { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row .mt { font:12px var(--mono); color:var(--muted); }
+.row .st { font-size:18px; color:var(--accent); }
+.empty { text-align:center; padding:28px 12px; color:var(--muted); }
+.slot { width:64px; height:64px; margin:0 auto 10px; border-radius:50%; background:var(--empty); display:grid; place-items:center; }
+.slot::after { content:""; width:38px; height:38px; border-radius:50%; border:1.8px dashed var(--empty-line); }
+.empty button { margin-top:8px; padding:9px 16px; border:1px solid var(--line); background:var(--panel); border-radius:20px; cursor:pointer; }
+
+/* Пуговица: одна; вторая в ландшафте — клон */
+.pearl { position:fixed; z-index:70; bottom:calc(var(--py) - 32px + env(safe-area-inset-bottom)); width:64px; height:64px; border:0; padding:0; border-radius:50%; cursor:pointer;
+  background:radial-gradient(circle at 34% 28%, #fff 0 9%, #cfe9e6 28%, var(--accent) 78%);
+  box-shadow:0 4px 9px rgba(0,0,0,.35), inset 0 -4px 7px rgba(0,0,0,.22); display:grid; place-items:center; font-size:22px; color:var(--accent-ink); transition:transform .15s; }
+.pearl.r { right:calc(var(--px) - 32px); } .pearl.l { left:calc(var(--px) - 32px); }
+.pearl.open { transform:scale(.94); box-shadow:0 1px 3px rgba(0,0,0,.35), inset 0 -2px 5px rgba(0,0,0,.22); }
+.pearl2 { display:none; background:radial-gradient(circle at 34% 28%, #fff 0 9%, #f1f6f5 28%, #b7cfcb 82%); color:#20343a; }
+@media (orientation:landscape) and (min-width:560px) { .pearl2 { display:grid; } :root { --py:118px; } }
+
+#veil { position:fixed; inset:0; z-index:55; display:none; background:var(--veil); }
+#veil.show { display:block; }
+#ring { position:fixed; z-index:60; width:0; height:0; }
+#ring.turn { animation:turnin .22s ease-out; }
+@keyframes turnin { from { transform:rotate(-30deg); opacity:.2; } }
+#ring.pointy { --w:70px; --h:80px; --clip:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+#ring.flat { --w:80px; --h:70px; --clip:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+.cell { position:absolute; left:0; top:0; width:var(--w); height:var(--h); margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  border:0; padding:0; display:grid; place-content:center; justify-items:center; gap:0; background:var(--cell); color:var(--ink);
+  clip-path:var(--clip); cursor:pointer; touch-action:manipulation; transition:transform .2s ease, background .12s; animation:pop .16s ease-out both; }
+@keyframes pop { from { opacity:0; } }
+.cell i { font-style:normal; font-size:22px; line-height:1.1; }
+.cell b { font:600 9.5px/1.1 var(--sans); max-width:60px; overflow:hidden; text-overflow:clip; white-space:nowrap; }
+.cell.focus { background:var(--accent); color:var(--accent-ink); }
+.cell.dim { opacity:.35; }
+.cell.dir::before { content:""; position:absolute; left:5px; top:50%; width:3px; height:30%; transform:translateY(-50%); background:var(--accent); border-radius:2px; }
+#ring.flat .cell.dir::before { left:12px; height:16%; }
+.cell.focus.dir::before { background:var(--accent-ink); }
+.cell[data-n]::after { content:attr(data-n); position:absolute; right:10px; top:9px; font:700 10px var(--mono); background:var(--panel); color:var(--ink); border-radius:8px; padding:0 4px; }
+.cell.void { background:var(--empty); }
+.cell.void::after { content:""; position:absolute; width:34px; height:34px; border-radius:50%; border:1.7px dashed var(--empty-line); }
+.cell.pin { background:var(--panel); box-shadow:inset 0 0 0 2px var(--line); }
+.cell.chip { --w:56px; --h:64px; background:var(--panel); box-shadow:inset 0 0 0 2px var(--accent); }
+#ring.flat .cell.chip { --w:64px; --h:56px; }
+.cell.chip i { font-size:18px; } .cell.chip b { font-size:8.5px; max-width:48px; }
+
+/* Подсказка: отведённое место, не поверх кнопок */
+#hint { position:fixed; z-index:65; bottom:calc(14px + env(safe-area-inset-bottom)); left:12px; display:none; padding:6px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--line); font:12px/1.35 var(--mono); }
+#hint.show { display:block; }
+#hint .path { color:var(--muted); font-size:11px; }
+#hint .t { font-weight:700; }
+
+/* Читалка / правка записи: сверху, не перекрывает нижние кнопки */
+#reader { position:fixed; z-index:40; left:10px; right:10px; top:calc(70px + env(safe-area-inset-top)); max-height:42vh; display:none; flex-direction:column; gap:8px; padding:12px; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 6px 24px rgba(0,0,0,.18); }
+#reader.show { display:flex; }
+#reader .bar { display:flex; gap:8px; align-items:center; }
+#reader .bar input { flex:1; border:0; border-bottom:1px solid var(--line); background:transparent; padding:4px 0; font-weight:600; outline:none; }
+#reader textarea { flex:1; min-height:70px; resize:none; border:1px solid var(--line); border-radius:10px; background:var(--bg); padding:8px; outline:none; }
+#reader .btns { display:flex; gap:8px; flex-wrap:wrap; }
+#reader button { padding:7px 12px; border:1px solid var(--line); border-radius:16px; background:var(--cell); cursor:pointer; }
+#reader button.pri { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.sr { position:absolute; left:-9999px; }
+@media (prefers-reduced-motion:reduce) { .cell,#ring.turn,.snake,.pearl { transition:none; animation:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hrow">
+    <button class="logo" id="logo" aria-label="Быстрый доступ: содержание" aria-expanded="false">⬡</button>
+    <div class="names">
+      <input id="title" aria-label="Название записнушки (вводит человек)" maxlength="60">
+      <div class="sub" id="subtitle">vL0.1 · vD0.1 · эксперимент «Одна пуговица»</div>
+    </div>
+  </div>
+  <div class="snake" id="snake"><div class="in" id="snakeIn"></div></div>
+</header>
+
+<main>
+  <div class="search"><input id="q" type="search" placeholder="Поиск по записям" aria-label="Поиск (поле на месте всегда)"></div>
+  <div id="status" role="status"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<section id="reader" aria-label="Запись">
+  <div class="bar"><span id="rMark">♡</span><input id="rTitle" aria-label="Заголовок записи"><button id="rClose" aria-label="Закрыть">✕</button></div>
+  <textarea id="rBody" aria-label="Текст записи" readonly></textarea>
+  <div class="btns"><button id="rEdit">Правка</button><button id="rSave" class="pri">Сохранить</button><button id="rExport">Экспорт .txt</button></div>
+</section>
+
+<div id="veil"></div>
+<div id="ring" class="pointy"></div>
+<div id="hint" role="status" aria-live="polite"></div>
+<button class="pearl r" id="pearl" aria-label="Пуговица: вся навигация" aria-expanded="false">⁘</button>
+<button class="pearl pearl2 l" id="pearl2" aria-label="Вторая пуговица (клон): быстрые действия" aria-expanded="false">✎</button>
+
+<script type="application/json" id="nb-nav">
+{
+  "id":"root","t":"Меню","g":"⬡","hint":"Вся навигация записнушки",
+  "kids":[
+    {"id":"rec","g":"✎","t":"Запись","s":"Запись","kind":"folder","quick":true,"hint":"Новая запись: для себя или для проекта",
+      "kids":[
+        {"id":"rec_self","g":"♡","t":"Для себя","s":"Для себя","kind":"action","act":"new_self","hint":"Личная запись, остаётся только у вас"},
+        {"id":"rec_proj","g":"🌱","t":"Для проекта","s":"Проект","kind":"action","act":"new_proj","hint":"Запись проекта: черновик v0.1"}
+      ]},
+    {"id":"find","g":"⌕","t":"Поиск","s":"Поиск","kind":"action","act":"search","quick":true,"hint":"Перейти к полю поиска"},
+    {"id":"notes","g":"▤","t":"Записи","s":"Записи","kind":"folder","hint":"Все записи и их разделы",
+      "kids":[
+        {"id":"f_all","g":"▤","t":"Все","s":"Все","kind":"action","act":"filter:all","hint":"Показать все записи"},
+        {"id":"f_star","g":"☆","t":"Фокус","s":"Фокус","kind":"action","act":"filter:star","quick":true,"hint":"Записи под вниманием, ☆"},
+        {"id":"f_priv","g":"♡","t":"Личное","s":"Личное","kind":"action","act":"filter:priv","hint":"Личные записи, ♡"},
+        {"id":"f_svc","g":"§","t":"Служебное","s":"Служебн.","kind":"action","act":"filter:svc","hint":"Правила и регламенты, §"},
+        {"id":"f_draft","g":"🌱","t":"Черновики","s":"Черновики","kind":"action","act":"filter:draft","hint":"Версия 0.1, сырьё"},
+        {"id":"f_acc","g":"⬢","t":"Принятое","s":"Принятое","kind":"action","act":"filter:acc","hint":"Принято в работу, версия 1.0 и выше"}
+      ]},
+    {"id":"link","g":"⇄","t":"Связь","s":"Связь","kind":"folder","hint":"Сервер, проверка связи, архив",
+      "kids":[
+        {"id":"l_check","g":"◎","t":"Проверить связь","s":"Проверка","kind":"action","act":"stub","hint":"Проверка связи с сервером (макет)"},
+        {"id":"l_save","g":"⇡","t":"Сохранить на сервер","s":"На сервер","kind":"action","act":"stub","hint":"Сохранение на сервер (макет)"},
+        {"id":"l_load","g":"⇣","t":"Загрузить с сервера","s":"С сервера","kind":"action","act":"stub","hint":"Загрузка с сервера (макет)"},
+        {"id":"l_arch","g":"▦","t":"Архив","s":"Архив","kind":"action","act":"stub","inactive":true,"hint":"Архив недоступен: нет связи"}
+      ]},
+    {"id":"share","g":"☁","t":"Обмен","s":"Обмен","kind":"folder","hint":"Экспорт, импорт, папка на подпись",
+      "kids":[
+        {"id":"x_exp","g":"⇪","t":"Экспорт всех","s":"Экспорт","kind":"action","act":"export_all","hint":"Скачать все записи одним файлом .txt"},
+        {"id":"x_imp","g":"⇩","t":"Импорт","s":"Импорт","kind":"action","act":"stub","hint":"Импорт файла (макет)"},
+        {"id":"x_sign","g":"✒","t":"Папка на подпись","s":"На подпись","kind":"action","act":"stub","hint":"Принять, отклонить или отложить (макет)"}
+      ]},
+    {"id":"set","g":"⚙","t":"Настройки","s":"Настройки","kind":"folder","hint":"Рука, тема, отклик",
+      "kids":[
+        {"id":"s_hand","g":"✋","t":"Рабочая рука","s":"Рука","kind":"action","act":"hand","keep":true,"hint":"Переключить правую и левую руку"},
+        {"id":"s_theme","g":"◐","t":"Тема","s":"Тема","kind":"action","act":"theme","keep":true,"hint":"Светлая, тёмная, как в системе"},
+        {"id":"s_haptic","g":"≋","t":"Отклик","s":"Отклик","kind":"action","act":"haptic","keep":true,"hint":"Вибрация под пальцем: вкл или выкл"}
+      ]}
+  ]
+}
+</script>
+<script type="application/json" id="nb-rules">
+{"doc":"nb-rules","version":"0.1","status":"черновик, [моё] кроме помеченного",
+ "ring":{"places":6,"turn_deg":30,"render":"один виток","memory":"стек пути","pointy_even":true,"third_equals_first":true},
+ "layout_by_branches":{"0":"direct","1":"one-nub","2":"two-nubs","3-4":"line-along-edge","5-6":"ring","7+":"pages-of-5-plus-more"},
+ "hints":"не перекрывают кнопки; строка #hint и #status",
+ "thumb":"пуговица на стороне рабочей руки, ring помещается целиком (--px,--py)",
+ "feedback":"вибрация navigator.vibrate при касании, если включена",
+ "empty":"свободное место = пустой слот с предложением дополнить"}
+</script>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const NAV=JSON.parse($('#nb-nav').textContent);
+const idx={};(function w(n,p){n.p=p;idx[n.id]=n;(n.kids||[]).forEach(k=>w(k,n.id));})(NAV,null);
+const store={get(k,d){try{const v=localStorage.getItem('nb_op_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('nb_op_'+k,JSON.stringify(v));}catch(e){}}};
+const S={hand:store.get('hand','r'),theme:store.get('theme','auto'),haptic:store.get('haptic',true),title:store.get('title','Мои записи')};
+const buzz=ms=>{if(S.haptic&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}};
+
+/* Образцы записей (сырьё для макета, не настоящие данные) */
+let NOTES=store.get('notes',null)||[
+ {id:1,title:'Карта проекта',mark:'🌱',star:true,ver:'0.1',mod:'18.11',body:'Образец записи. Где мы сейчас и что дальше.'},
+ {id:2,title:'Правила работы',mark:'§',star:false,ver:'1.0',mod:'17.11',body:'Образец служебной записи. Всё входящее считаем сырьём.'},
+ {id:3,title:'Личные заметки',mark:'♡',star:false,ver:'0.1',mod:'17.11',body:'Образец личной записи.'},
+ {id:4,title:'Хвост Протокола 88',mark:'§',star:false,ver:'0.1',mod:'17.11',body:'Образец: описание хвоста записи.'},
+ {id:5,title:'Эталон «Чистый вход»',mark:'🌱',star:true,ver:'1.0',mod:'18.11',body:'Образец: раскладка принята как эталон.'},
+ {id:6,title:'Идеи для витка',mark:'🌱',star:false,ver:'0.1',mod:'18.11',body:'Образец: идеи для навигации витками.'}
+];
+let filter='all';
+
+/* Тема и рука */
+function applyTheme(){const r=document.documentElement;if(S.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme);}
+function applyHand(){const a=$('#pearl'),b=$('#pearl2');a.classList.toggle('r',S.hand==='r');a.classList.toggle('l',S.hand==='l');b.classList.toggle('l',S.hand==='r');b.classList.toggle('r',S.hand==='l');}
+applyTheme();applyHand();
+
+/* Список */
+const FILT={all:()=>true,star:n=>n.star,priv:n=>n.mark==='♡',svc:n=>n.mark==='§',draft:n=>parseFloat(n.ver)<1,acc:n=>parseFloat(n.ver)>=1};
+const FN={all:'Все',star:'Фокус ☆',priv:'Личное ♡',svc:'Служебное §',draft:'Черновики',acc:'Принятое'};
+function status(t){$('#status').textContent=t;}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const rows=NOTES.filter(FILT[filter]).filter(n=>!q||(n.title+' '+n.body).toLowerCase().includes(q));
+  const L=$('#list');L.innerHTML='';
+  if(!rows.length){
+    L.innerHTML='<div class="empty"><div class="slot"></div>Здесь пусто. Дополнить?<br><button id="addHere">Добавить запись</button></div>';
+    $('#addHere').onclick=()=>newNote('proj');
+  }
+  rows.forEach(n=>{
+    const d=document.createElement('div');d.className='row';d.tabIndex=0;
+    d.innerHTML='<div class="mk">'+(n.mark||'·')+'</div><div class="tx"><div class="tt"></div><div class="mt">v'+n.ver+' · '+n.mod+'</div></div>'+(n.star?'<div class="st">☆</div>':'');
+    d.querySelector('.tt').textContent=n.title;
+    d.onclick=e=>rowMenu(n,e.clientX,e.clientY);
+    d.onkeydown=e=>{if(e.key==='Enter'){const r=d.getBoundingClientRect();rowMenu(n,r.left+r.width/2,r.top+r.height/2);}};
+    L.appendChild(d);
+  });
+  status(FN[filter]+' · '+rows.length+(q?' · поиск: '+q:''));
+}
+$('#q').addEventListener('input',render);
+
+/* Читалка */
+let cur=null,editing=false;
+function openReader(n,edit,isNew){
+  cur=n;cur._new=!!isNew;$('#rMark').textContent=n.mark||'·';$('#rTitle').value=n.title;$('#rBody').value=n.body;
+  $('#reader').style.top=($('header.top').getBoundingClientRect().bottom+8)+'px';$('#reader').classList.add('show');setEdit(!!edit);
+}
+function setEdit(v){editing=v;$('#rTitle').readOnly=!v;$('#rBody').readOnly=!v;$('#rEdit').textContent=v?'Просмотр':'Правка';$('#rSave').style.display=v?'':'none';if(v)$('#rBody').focus();}
+$('#rEdit').onclick=()=>setEdit(!editing);
+$('#rClose').onclick=()=>{$('#reader').classList.remove('show');cur=null;};
+$('#rSave').onclick=()=>{if(!cur)return;cur.title=$('#rTitle').value||'Без названия';cur.body=$('#rBody').value;
+  if(cur._new){delete cur._new;NOTES.unshift(cur);}cur.mod=new Date().toLocaleDateString('ru',{day:'2-digit',month:'2-digit'});store.set('notes',NOTES);render();status('Сохранено: '+cur.title);$('#reader').classList.remove('show');cur=null;};
+$('#rExport').onclick=()=>{if(cur)download(cur.title+'.txt',cur.title+'\n\n'+$('#rBody').value);};
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function newNote(kind){
+  const n={id:Date.now(),title:'',mark:kind==='self'?'♡':'🌱',star:false,ver:'0.1',mod:new Date().toLocaleDateString('ru',{day:'2-digit',month:'2-digit'}),body:''};
+  openReader(n,true,true);$('#rTitle').focus();status(kind==='self'?'Новая запись для себя ♡':'Новая запись проекта 🌱, черновик v0.1');
+}
+
+/* Контекстный набор под пальцем: просмотр, правка, экспорт, свободное место */
+function rowMenu(n,x,y){
+  closeAll();const veil=$('#veil'),ring=$('#ring');veil.classList.add('show');veil.dataset.ctx='1';
+  ring.className='pointy';ring.style.left='0px';ring.style.top='0px';ring.innerHTML='';
+  const W=innerWidth,items=[{g:'👁',s:'Читать',f:()=>openReader(n,false)},{g:'✎',s:'Правка',f:()=>openReader(n,true)},{g:'⇪',s:'Экспорт',f:()=>download(n.title+'.txt',n.title+'\n\n'+n.body)},{g:'',s:'',v:1,f:()=>status('Свободное место: можно добавить действие (макет)')}];
+  const cx=Math.min(Math.max(x,120),W-120),cy=Math.max(y-92,110);
+  items.forEach((it,i)=>{const b=mkCell(it.v?{void:1}:{g:it.g,s:it.s,t:it.s});const px=cx+(i-1.5)*76,py=cy;b.style.transform='translate('+px+'px,'+py+'px)';b.onclick=()=>{buzz(15);closeAll();it.f();};ring.appendChild(b);});
+}
+
+/* Кольцо-виток */
+const L=76;
+const PTS_P=[[.5,-.866],[1,0],[.5,.866],[-.5,.866],[-1,0],[-.5,-.866]]; /* по часовой, фокус = NE (вершиной вверх) */
+const PTS_F=[[0,-1],[.866,-.5],[.866,.5],[0,1],[-.866,.5],[-.866,-.5]];   /* повёрнуто на 30°, фокус = N */
+const NUB_P=[[-38,-66],[38,-66]], NUB_F=[[-66,-38],[66,-38]];
+let st=null; /* {btn,side,stack:[ids],focus,page,cells,cx,cy} */
+const ring=$('#ring'),veil=$('#veil'),hint=$('#hint');
+
+function mkCell(it){
+  const b=document.createElement('button');b.className='cell';
+  if(it.void){b.classList.add('void');b.setAttribute('aria-label','Свободное место: дополнить');return b;}
+  if(it.more){b.innerHTML='<i>»</i><b>Дальше</b>';b.setAttribute('aria-label','Дальше');return b;}
+  b.innerHTML='<i>'+it.g+'</i><b>'+(it.s||it.t||'')+'</b>';b.setAttribute('aria-label',it.t||it.s||'');
+  if(it.kids&&it.kids.length)b.classList.add('dir');
+  if(it.inactive)b.classList.add('dim');
+  return b;
+}
+function depth(){return st.stack.length-1;}
+function node(){return idx[st.stack[st.stack.length-1]];}
+function itemsOf(nd){
+  const k=nd.kids||[];let a;
+  if(k.length>6){const per=5,pages=Math.ceil(k.length/per);a=k.slice(st.page*per,st.page*per+per).map(x=>({node:x}));a.push({more:1});}
+  else a=k.map(x=>({node:x}));
+  while(a.length<6)a.push({void:1});
+  return a;
+}
+function pos(k){const a=(depth()%2?PTS_F:PTS_P)[k];return {x:a[0]*L*(st.side),y:a[1]*L};}
+function build(anim){
+  const nd=node();ring.innerHTML='';ring.className=depth()%2?'flat':'pointy';
+  st.cells=itemsOf(nd).map(it=>{const d=it.node||{};const el=mkCell(it.node?it.node:it);el._it=it;el.onpointerdown=()=>{buzz(8);showHint(it);};el.onclick=()=>tap(it);ring.appendChild(el);return {it,el};});
+  /* закреплённая ячейка: ☆ на корне, ↩ глубже */
+  const pin=document.createElement('button');pin.className='cell pin';const quick=st.stack[0]==='quick'&&!depth();pin.innerHTML=depth()?'<i>↩</i><b>Назад</b>':(quick?'<i>✕</i><b>Закрыть</b>':'<i>☆</i><b>Фокус</b>');pin.setAttribute('aria-label',depth()?'Назад на виток выше':(quick?'Закрыть':'Быстрый доступ: фокус'));
+  pin.style.transform='translate('+(-152*st.side)+'px,0px)';pin.onclick=()=>{buzz(12);if(depth())up();else if(quick)closeAll();else act({act:'filter:star',t:'Фокус'});};pin.onpointerdown=()=>{buzz(8);showHint({node:{g:depth()?'↩':'☆',t:depth()?'Назад':'Быстрый доступ',hint:depth()?'Вернуться на виток выше':'Записи под вниманием'}});};
+  ring.appendChild(pin);
+  if(!st.cells[st.focus]||st.cells[st.focus].it.void)st.focus=st.cells.findIndex(c=>c.it.node&&!c.it.node.inactive);
+  if(st.focus<0)st.focus=0;
+  place();
+  if(anim){ring.classList.remove('turn');void ring.offsetWidth;ring.classList.add('turn');}
+}
+function place(){
+  st.cells.forEach((c,i)=>{const p=pos(((i-st.focus)%6+6)%6);c.el.style.transform='translate('+p.x+'px,'+p.y+'px)';c.el.classList.toggle('focus',i===st.focus);
+    const nd=c.it.node;if(nd&&nd.kids&&nd.kids.length>=5)c.el.setAttribute('data-n',nd.kids.length);else c.el.removeAttribute('data-n');});
+  preview();showHint(st.cells[st.focus].it);
+}
+function inView(x,y,w,h){const hb=$('header.top').getBoundingClientRect().bottom;const ax=st.cx+x,ay=st.cy+y;return ax-w/2>=6&&ax+w/2<=innerWidth-6&&ay-h/2>=hb+4&&ay+h/2<=innerHeight-6;}
+function preview(){
+  ring.querySelectorAll('.chip').forEach(e=>e.remove());
+  const c=st.cells[st.focus];if(!c||!c.it.node||c.it.node.inactive)return;
+  const kids=c.it.node.kids||[],n=kids.length;if(!n||n>4)return;
+  const F0=pos(0),flat=depth()%2,cw=flat?64:56,ch=flat?56:64;let spots=[];
+  if(n<=2){
+    const nub=flat?NUB_F:NUB_P;spots=kids.map((k,i)=>({k,x:F0.x+nub[n===1?(st.side>0?1:0):i][0],y:F0.y+nub[n===1?(st.side>0?1:0):i][1]}));
+  }else{
+    for(const dy of [-120,-92,-64]){const tmp=kids.map((k,i)=>({k,x:F0.x+L*(i-(n-1)/2),y:F0.y+dy}));
+      let lo=Math.min(...tmp.map(t=>t.x))-cw/2,hi=Math.max(...tmp.map(t=>t.x))+cw/2;let sh=0;
+      if(st.cx+lo<6)sh=6-(st.cx+lo);if(st.cx+hi+sh>innerWidth-6)sh=innerWidth-6-(st.cx+hi);
+      tmp.forEach(t=>t.x+=sh);if(tmp.every(t=>inView(t.x,t.y,cw,ch))){spots=tmp;break;}}
+  }
+  spots.forEach(s=>{if(!inView(s.x,s.y,cw,ch))return;const b=mkCell(s.k);b.classList.add('chip');b.style.transform='translate('+s.x+'px,'+s.y+'px)';
+    b.onpointerdown=()=>{buzz(8);showHint({node:s.k});};b.onclick=()=>{buzz(15);act(s.k,c.it.node);};ring.appendChild(b);});
+}
+function showHint(it){
+  const nd=it.node;let path=st.stack.map(id=>idx[id].t).join(' › ');
+  if(it.void){hint.innerHTML='<div class="path">'+path+'</div><div class="t">Свободное место</div>Нажмите, чтобы дополнить';}
+  else if(it.more){hint.innerHTML='<div class="path">'+path+'</div><div class="t">Дальше</div>Следующая страница пунктов';}
+  else{hint.innerHTML='<div class="path">'+path+'</div><div class="t">'+nd.g+' '+nd.t+'</div>'+(nd.hint||'')+(nd.kids&&nd.kids.length?' · ведёт дальше':'');}
+  hint.classList.add('show');
+}
+function tap(it){
+  buzz(15);
+  if(it.void){status('Свободное место: можно добавить свою кнопку (макет)');showHint(it);return;}
+  if(it.more){const k=node().kids.length;st.page=(st.page+1)%Math.ceil(k/5);st.focus=0;build(false);return;}
+  act(it.node);
+}
+const ACT={
+  stub:n=>status((n.t||'')+': макет, пока без действия'),
+  search:()=>{closeAll();$('#q').focus();$('#q').scrollIntoView({block:'center'});status('Поиск: введите слово');},
+  new_self:()=>{closeAll();newNote('self');},
+  new_proj:()=>{closeAll();newNote('proj');},
+  export_all:()=>{closeAll();download('notes.txt',NOTES.map(n=>n.title+' [v'+n.ver+']\n'+n.body).join('\n\n---\n\n'));status('Экспорт: notes.txt');},
+  hand:()=>{S.hand=S.hand==='r'?'l':'r';store.set('hand',S.hand);applyHand();status('Рабочая рука: '+(S.hand==='r'?'правая':'левая'));closeAll();},
+  theme:()=>{S.theme={auto:'dark',dark:'light',light:'auto'}[S.theme];store.set('theme',S.theme);applyTheme();status('Тема: '+({auto:'как в системе',dark:'тёмная',light:'светлая'}[S.theme]));},
+  haptic:()=>{S.haptic=!S.haptic;store.set('haptic',S.haptic);status('Отклик: '+(S.haptic?'вкл':'выкл'));if(S.haptic)buzz(30);}
+};
+function act(n,parent){
+  if(n.inactive){status((n.t||'')+': недоступно');showHint({node:n});return;}
+  if(n.kids&&n.kids.length){if(parent)st.stack.push(parent.id);st.stack.push(n.id);st.focus=0;st.page=0;build(true);return;}
+  const a=(n.act||'stub').split(':');
+  if(a[0]==='filter'){filter=a[1];render();closeAll();return;}
+  (ACT[a[0]]||ACT.stub)(n);
+  if(n.keep&&st)showHint({node:n});
+}
+function up(){if(st.stack.length>1){st.stack.pop();st.focus=0;st.page=0;build(true);}else closeAll();}
+function step(){
+  const n=st.cells.length;let i=st.focus;for(let k=0;k<n;k++){i=(i+1)%n;if(!st.cells[i].it.void)break;}
+  st.focus=i;buzz(12);place();
+}
+function openRing(btn,root){
+  closeAll();const r=btn.getBoundingClientRect();
+  const left=btn.classList.contains('l');
+  st={btn,side:left?-1:1,stack:[root],focus:0,page:0,cells:[],cx:r.left+r.width/2,cy:r.top+r.height/2};
+  ring.style.left=st.cx+'px';ring.style.top=st.cy+'px';
+  /* подсказка в отведённом месте: сбоку от кольца, если есть ширина; иначе над кольцом */
+  const hm=hint.style,room=(left?innerWidth-st.cx:st.cx)-200;
+  if(room>=220){hm.maxWidth=room+'px';hm.bottom='calc(14px + env(safe-area-inset-bottom))';if(left){hm.left='auto';hm.right='12px';}else{hm.right='auto';hm.left='12px';}}
+  else{hm.maxWidth='none';hm.left='12px';hm.right='12px';hm.bottom=(innerHeight-(st.cy-226))+'px';}
+  veil.classList.add('show');btn.classList.add('open');btn.setAttribute('aria-expanded','true');build(false);buzz(10);
+}
+function closeAll(){
+  veil.classList.remove('show');veil.dataset.ctx='';ring.innerHTML='';hint.classList.remove('show');
+  document.querySelectorAll('.pearl').forEach(b=>{b.classList.remove('open');b.setAttribute('aria-expanded','false');});st=null;
+}
+veil.addEventListener('click',closeAll);
+$('#pearl').addEventListener('click',()=>{if(st&&st.btn===$('#pearl'))step();else openRing($('#pearl'),'root');});
+/* вторая пуговица: клон, корень «quick» из узлов с quick:true */
+idx.quick={id:'quick',t:'Быстрое',g:'✎',hint:'Быстрые действия',kids:Object.values(idx).filter(n=>n.quick&&n.id!=='quick'),p:null};
+$('#pearl2').addEventListener('click',()=>{if(st&&st.btn===$('#pearl2'))step();else openRing($('#pearl2'),'quick');});
+document.addEventListener('keydown',e=>{if(!st)return;if(e.key==='Escape')closeAll();if(e.key==='ArrowRight')step();if(e.key==='ArrowLeft')up();});
+
+/* Шапка: лого раскрывает змейку быстрого доступа, высота ограничена, дальше прокрутка */
+(function(){
+  const sn=$('#snakeIn');
+  NAV.kids.concat(idx.f_star?[idx.f_star]:[]).forEach(n=>{const b=document.createElement('button');b.className='hx';b.textContent=n.g;b.title=n.t;b.setAttribute('aria-label',n.t);
+    b.onclick=()=>{buzz(10);if(n.kids&&n.kids.length){const ch=[];let c=n;while(c){ch.unshift(c.id);c=c.p?idx[c.p]:null;}closeAll();openRing($('#pearl'),'root');st.stack=ch;st.focus=0;build(true);}else act(n);};sn.appendChild(b);});
+  $('#logo').onclick=()=>{const o=$('#snake').classList.toggle('open');$('#logo').setAttribute('aria-expanded',o);buzz(8);};
+})();
+const T=$('#title');T.value=S.title;T.addEventListener('input',()=>{S.title=T.value;store.set('title',S.title);});
+window.addEventListener('resize',()=>{if(st){const b=st.btn,r=b.getBoundingClientRect();st.cx=r.left+r.width/2;st.cy=r.top+r.height/2;ring.style.left=st.cx+'px';ring.style.top=st.cy+'px';place();}});
+render();
+window.__nb={idx,get st(){return st;},openRing,step,up,closeAll};
+})();
+</script>
+</body>
+</html>

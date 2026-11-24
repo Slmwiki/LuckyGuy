@@ -38,6 +38,8 @@ ok("cjson matches json.dumps on 3000 random values", not bad, bad[:1])
 # 2. chk_tmd reproduces T.chk of real .t.md files (verified formula)
 TAIL = re.compile(r"\n?<!--(\{[^\n]*\})-->\s*$")
 jdir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "journal")
+if len(sys.argv) == 1 and not os.path.isdir(jdir):
+    jdir = os.path.join(HERE, "..", "..")  # public repository: journal and notes lie in the root
 files = [os.path.join(jdir, f) for f in sorted(os.listdir(jdir)) if f.endswith(".t.md")] if os.path.isdir(jdir) else []
 files.append(os.path.join(HERE, "..", "ATOM.t.md"))
 for p in files:

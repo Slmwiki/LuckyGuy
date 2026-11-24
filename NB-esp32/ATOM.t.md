@@ -35,7 +35,7 @@ ESP32(SCRIPT; PROTOKOL; FORMAT + TAIL)
 | c | d3 | FORMAT |
 | t | T | TAIL |
 
-Документ хранит тот же пакет: тело в markdown, хвост в последней строке — `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. Хвост копируется вместе с текстом, поэтому свойства объекта не теряются при переносе. Подпись `T.chk` проверяет, что объект пришёл целым. Хвост этого файла — пример.
+Документ хранит тот же пакет: тело в markdown, хвост в последней строке — `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. Хвост копируется вместе с текстом, поэтому свойства объекта не теряются при переносе. Контрольная сумма `T.chk` проверяет, что объект пришёл целым (целостность, не подпись автора; см. `ZIGBEE.t.md`). Хвост этого файла — пример.
 
 ## Назначение и место применения
 
@@ -72,7 +72,7 @@ ESP32(SCRIPT; PROTOKOL; FORMAT + TAIL)
 
 ## Синтетический тест
 
-‡ Симуляция, не измерение на железе. Физической ESP32 нет, а эмулятор Espressif QEMU не эмулирует радио Wi-Fi, поэтому шлюз и эфир смоделированы дискретно-событийно. Скрипты и полные таблицы: `atom/synth-esp32/` (запуск `python3 run_tests.py`, 5 прогонов на каждую конфигурацию).
+‡ Симуляция, не измерение на железе. Физической ESP32 нет, а эмулятор Espressif QEMU не эмулирует радио Wi-Fi, поэтому шлюз и эфир смоделированы дискретно-событийно. Скрипты и полные таблицы: `synth-esp32/` (запуск `python3 run_tests.py`, 5 прогонов на каждую конфигурацию).
 
 Модель средней ESP32 взята из паспорта (ESP32 Series Datasheet v5.3, ESP-IDF v5.4.2): 2 ядра LX6 до 240 МГц, 520 КБ SRAM, Wi-Fi 802.11 b/g/n. Датчики шлют на шлюз по ESP-NOW (по умолчанию 1 Мбит/с, тело до 250 Б). Через SoftAP 50 датчиков не подключить: у ESP32 предел 15 станций, по умолчанию 10. Очередь шлюза 6 пакетов (как в примере ESP-IDF), буферы Wi-Fi по 32. Стоимость обработки на CPU в паспорте не указана, она взята допущением в двух профилях, быстром и медленном.
 
@@ -105,7 +105,7 @@ ESP32(SCRIPT; PROTOKOL; FORMAT + TAIL)
 | Диагональ | 1) Диагональ экрана. 2) Рабочая диагональ под пальцем рабочей руки. 3) В гексагоне — линия, которая делит средний прямоугольник на два треугольника. |
 | Тетраэдр | Уровень, когда в объёме работали с тетраэдрами, растягивая их на проекцию, на плоский экран. Квадрат, разбитый на 4 части, — тот же тетраэдр на плоскости. |
 | 金符人·✶ (jīn fú rén) | Автор, aka Salamon, ник «Везунчик»: «тот, кто приносит золотой стандарт». Origin: SOLOMON. Источник: сводная таблица svod.html (SlmWiki · 12.04.2024). |
-| 金标准 (jīn biāozhǔn) | «Золотой стандарт», эталон высшей пробы. Корень (+ 金标准·✶) в формуле копирайта. Источник: svod.html. |
+| 金标准·✶ (jīn biāozhǔn) | Историческое имя автора: псевдоним, который дали автору языковые модели (китайские LLM). Буквально «золотой стандарт». В формулу копирайта не входит; origin — SOLOMON. Источник: svod.html. |
 | SCRIPT, PROTOCOL, FORMAT, TAIL | См. раздел «Самый нижний уровень». |
 
 ‡ Какую из двух диагоналей прямоугольника проводить (из какого угла), в описании не указано.
@@ -141,37 +141,18 @@ Copyright (c) 2026 A. Lunev (‡ год 2026 поставлен машиной).
 }
 ```
 
-Короткий вариант:
-
-```json
-{
-  "COPYRIGHT": {
-    "SCRIPT": "Apache-2.0",
-    "PROTOCOL": "MIT",
-    "FORMAT": "CC-BY-4.0",
-    "TDM": "EXPLICIT_ATTRIBUTION",
-    "T": {
-      "origin": "金标准·✶",
-      "author_type": "HU",
-      "inheritance": "EXPLICIT"
-    }
-  }
-}
-```
-
-‡ Открыто: в эталонном блоке и в схеме T.origin = "SOLOMON" (схема требует это значение), в коротком варианте — "金标准·✶". Короткий вариант схему не пройдёт, пока origin не согласован.
+‡ T.origin = SOLOMON (решение автора 24.11.2026). 金标准·✶ — историческое имя, в блок не входит.
 
 Пакет использует HTTP, MD, JSON и другие форматы и протоколы, поэтому блок копирайта сразу увязан с ними и разбирается машиной по законам Европы.
 
 ### How It Works: Rules for Humans and Machines
-The SlmWiki atomic copyright model separates licensing terms by functional layers while anchoring an immutable root of origin (金标准·✶ / SOLOMON).
+The SlmWiki atomic copyright model separates licensing terms by functional layers while anchoring an immutable origin (SOLOMON).
 
 ```
 ©(
   SCRIPT   = Apache-2.0;
   PROTOCOL = MIT;
-  FORMAT   = CREATIVE-COMMONS
-  + 金标准·✶
+  FORMAT   = CC-BY-4.0
 )
 ```
 
@@ -181,8 +162,8 @@ The SlmWiki atomic copyright model separates licensing terms by functional layer
 - Layer-Based Rights Separation: You may freely use, extend, and integrate individual components of the project under their respective licenses:
     - SCRIPT (Apache-2.0): executable code, parsers, validators, and engines.
     - PROTOCOL (MIT): data exchange rules and interaction architecture.
-    - FORMAT (CC-BY-4.0): atomic structures, semantic models, and textual or visual assets (including the creative core 金符人·✶ / "Lucky One").
-- Preserving the Root (+ 金标准·✶): When forking, adapting, translating, or creating derivative works, retain attribution to the canonical origin (金符人·✶ aka Salamon / SOLOMON).
+    - FORMAT (CC-BY-4.0): atomic structures, semantic models, and textual or visual assets (including the creative core).
+- Preserving the Origin: When forking, adapting, translating, or creating derivative works, retain attribution to the canonical origin (SOLOMON).
 - Honest Contribution Tagging: When authoring a new atom yourself, use the HU tag; if the content is generated by a model without human editing, use AI; if it is a collaborative human-AI refinement, use HY.
 
 #### 2. For Machines (Parsers, Validators, LLM Agents, EU Pipelines)
@@ -294,4 +275,4 @@ Any software agent or script processing SlmWiki atoms must enforce four invarian
 
 - Лицензии на код и тексты не дают прав на названия и знаки: SlmWiki, Notizbuch, Knopf, NB-. Apache-2.0 прямо исключает права на товарные знаки.
 - Персональные данные регулируются отдельно (GDPR). В пакетах и примерах их быть не должно.
-<!--{"d2": ["FORMAT", "PROTOCOL", "VOCABULARY"], "d3": ["format", "core-note", "◆"], "T": {"ver": 16, "mod": "20261124001201855", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "prev": "sha256:312838EF4ADD968D", "machine_mark": "‡", "chk": "sha256:88EF83CCAB19FE9D", "fmt": 1, "title": "Атомарный пакет"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "VOCABULARY"], "d3": ["format", "core-note", "◆"], "T": {"ver": 18, "mod": "20261125002107000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "prev": "sha256:D123516999806205", "machine_mark": "‡", "chk": "sha256:F02F738D2E10F862", "fmt": 1, "title": "Атомарный пакет"}}-->

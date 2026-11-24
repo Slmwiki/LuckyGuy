@@ -4,20 +4,22 @@
 
 ## Что здесь лежит
 
-- `ATOM.t.md` — атомарный пакет: структура, словарь, блок копирайта (копия из `atom/`).
+- `ATOM.t.md` — атомарный пакет: структура, словарь, блок копирайта.
 - `ZIGBEE.t.md` — сравнение атома с Zigbee (кратко Matter/Thread/MQTT), домохозяйства в Германии (Bitkom), раздел для безопасников: журнал шлюза, угрозы, что даёт `T.chk`, что добавить.
 - `copyright-atom.schema.json` — схема блока COPYRIGHT.
+- `PROVENANCE.t.md` — происхождение кода: авторство, зависимости, поиск совпадений.
+- `LICENSES/` — полные тексты лицензий Apache-2.0, MIT, CC-BY-4.0.
 - `synth-esp32/` — синтетический тест шлюза ESP32:
-  - `README.md` — описание модели и источников чисел;
+  - `README.t.md` — описание модели и источников чисел;
   - `gw_sim.py` — модель шлюза;
   - `run_tests.py` — сценарии E1–E4;
   - `results.json`, `results.md` — результаты.
 - `script/` — ‡ скрипт шлюза NB-gw (MicroPython), автор Claude (Anthropic AI model), author_type AI, SCRIPT Apache-2.0:
-  - `README.md` — сборка, прошивка, конфиг, что проверено и что нет;
+  - `README.t.md` — сборка, прошивка, конфиг, что проверено и что нет;
   - `nbgw.py` — ядро: разбор `Id(a;b;c+t)`, хвост с конца, `T.chk`, метка времени, очередь 64, LOG `•`;
   - `main.py` — ESP-NOW → UART → Raspberry Pi;
   - `config.t` — конфиг скрипта в хвосте атома;
-  - `test_nbgw.py`, `test_result.txt` — тесты на хосте (39/39);
+  - `test_nbgw.py`, `test_result.txt` — тесты на хосте (39/39 в рабочей папке);
   - `sec_check.py`, `sec_check.txt` — ‡ проверка угроз: что шлюз сейчас не блокирует (повтор, поддельный `chk`, подмена, управление по UART, забивка очереди).
 
 ## Статус
@@ -39,4 +41,4 @@ Copyright (c) 2026 A. Lunev.
 ## Открыто
 
 - Защита шлюза: подпись `T.sig` с ключом на устройство, счётчик `T.n` против повтора, лимит на отправителя (см. `ZIGBEE.t.md`).
-- T.origin: `SOLOMON` или `金标准·✶`.
+<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "ru", "title": "NB-esp32", "ver": 3, "mod": "20261125002107000", "chk": "sha256:F29C98F083EF0D67", "prev": "sha256:466BDA5BD5749FCD"}}-->

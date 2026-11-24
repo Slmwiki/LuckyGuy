@@ -101,8 +101,12 @@ def chk16(obj):
 
 
 def chk_tmd(id_, title, tags, content, links):
-    # verified formula for .t.md (journal files): {id,title,tags,content,links}
-    return chk16({"id": id_, "title": title, "tags": tags, "content": content, "links": links})
+    # Core recipe (from 25.11.2026): keys in the fixed order id, title, tags, content, links,
+    # no sorting. Built by hand because MicroPython dicts do not promise insertion order.
+    s = ("{" + '"id":' + cjson(id_) + ',"title":' + cjson(title) + ',"tags":' + cjson(tags)
+         + ',"content":' + cjson(content) + ',"links":' + cjson(links) + "}")
+    h = hashlib.sha256(s.encode()).digest()
+    return "sha256:" + binascii.hexlify(h).decode()[:16].upper()
 
 
 def chk_packet(key, a, b, c, T):

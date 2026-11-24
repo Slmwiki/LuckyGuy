@@ -131,7 +131,7 @@ t  = {"ts", "src":"zigbee", "ieee":…, "lqi":…}
 
 ## Копирайт
 
-Copyright (c) 2026 A. Lunev. Текст машинный (‡), по заказу автора.
+Copyright (c) 2026 A. Lunev. Текст написан машиной (‡) по заказу и словам автора, поэтому author_type HY; после правок автора может стать HU.
 
 ```json
 {
@@ -148,4 +148,4 @@ Copyright (c) 2026 A. Lunev. Текст машинный (‡), по заказ�
   }
 }
 ```
-<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 1, "mod": "20261124023000000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "Атом и Zigbee", "chk": "sha256:0C5E6EF132BA4A65"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 3, "mod": "20261125002107000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "Атом и Zigbee", "chk": "sha256:8B2E3AC577DED4BE", "prev": "sha256:413431371E79EA57"}}-->

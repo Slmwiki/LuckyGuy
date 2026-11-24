@@ -1,36 +1,39 @@
 # ‡ Индекс публичной папки
 
-Машинный индекс — `INDEX.t.json` (пути, размеры, sha256, версии и `chk` из хвостов). Эта страница — его человеческая копия. Индекс собирает скрипт; руками не правится.
+Машинный индекс — `INDEX.t.json` (пути, размеры, sha256, версии и `chk` из хвостов). sha256 — от файла целиком, как он лежит в репозитории; проверка одной командой: `sha256sum -c SHA256SUMS`. Эта страница — его человеческая копия. Индекс собирает скрипт; руками не правится.
 
-Индекс: ver 5, chk `sha256:A7FF51AC37CB58C0`.
+Индекс: ver 13, chk `sha256:4439B25D67F1CB90`.
 
-| Файл | Байт | Версия | sha256 (16) |
+| Файл | Байт | Версия | sha256 (первые 16) |
 | --- | --- | --- | --- |
-| `JRN-GRANT.t.md` | 38974 | 51 | 109EE4A18FEA064E |
-| `PARADOX-EN.t.md` | 9866 | 1 | 3DC147A1275C24D3 |
-| `PARADOX.t.md` | 17788 | 1 | 1E50542E1C24F85C |
-| `README.md` | 2982 | — | E5552D78AA70E9BB |
-| `SO_avatar_1024.jpg` | 142011 | — | 506BA738DDAB1E34 |
-| `NB-esp32/ATOM.t.md` | 23743 | 16 | 55CD272DD548FC7E |
-| `NB-esp32/PROVENANCE.t.md` | 11153 | 3 | 7A5764A81021D598 |
-| `NB-esp32/README.md` | 3017 | — | BA05A9EA75C85574 |
-| `NB-esp32/ZIGBEE.t.md` | 17057 | 1 | F221DB6558F58782 |
-| `NB-esp32/copyright-atom.schema.json` | 2600 | — | 8CE792A93791E0C4 |
-| `NB-esp32/LICENSES/Apache-2.0.txt` | 10280 | — | 074E6E32C86A4C0E |
-| `NB-esp32/LICENSES/CC-BY-4.0.txt` | 17023 | — | D557539DF68E771C |
-| `NB-esp32/LICENSES/MIT.txt` | 1065 | — | 8F9021ADF7E84F7C |
-| `NB-esp32/script/README.md` | 7445 | — | D64402BBA5C3AC88 |
-| `NB-esp32/script/config.t` | 148 | — | 33941FA1A3F77DB9 |
-| `NB-esp32/script/main.py` | 2992 | — | 299E54629DF178FE |
-| `NB-esp32/script/nbgw.py` | 7804 | — | 67722A9B732B5A6F |
-| `NB-esp32/script/sec_check.py` | 1255 | — | 395EE06CFAD5FCF4 |
-| `NB-esp32/script/sec_check.txt` | 215 | — | D8972FF552AC732C |
-| `NB-esp32/script/test_nbgw.py` | 6587 | — | 52394D7AC6D37204 |
-| `NB-esp32/script/test_result.txt` | 1461 | — | 8B800A8B26B13607 |
-| `NB-esp32/synth-esp32/README.md` | 2073 | — | 7C642757C952BBF7 |
-| `NB-esp32/synth-esp32/gw_sim.py` | 17766 | — | E13CAAD62D9848C5 |
-| `NB-esp32/synth-esp32/results.json` | 38505 | — | 16DA19278EE7AC03 |
-| `NB-esp32/synth-esp32/results.md` | 10701 | — | A55E577203DFA1AB |
-| `NB-esp32/synth-esp32/run_tests.py` | 8703 | — | BAE8932B0F7695BC |
+| `JRN-GRANT.t.md` | 53748 | 74 | f9990fb5abba5b4d |
+| `PARADOX-EN.t.md` | 9901 | 2 | 99dda3fbe823210f |
+| `PARADOX.t.md` | 17823 | 2 | 1e698a49db0f9a7c |
+| `README-RU.t.md` | 4121 | 3 | 8504dc9c148ff488 |
+| `README.md` | 608 | — | a6665b63a77a3763 |
+| `README.t.md` | 4391 | 4 | add1f5f1ed904f2b |
+| `SO_avatar_1024.jpg` | 142011 | — | 506ba738ddab1e34 |
+| `NB-esp32/ATOM.t.md` | 23405 | 18 | 606154f9f6294f6d |
+| `NB-esp32/PROVENANCE.t.md` | 11452 | 7 | d28a4e7a261acfcb |
+| `NB-esp32/README.t.md` | 3529 | 3 | b1f10a53d69e3157 |
+| `NB-esp32/ZIGBEE.t.md` | 17214 | 3 | 37f09f4496cd17e3 |
+| `NB-esp32/copyright-atom.schema.json` | 2600 | — | 8ce792a93791e0c4 |
+| `NB-esp32/LICENSES/Apache-2.0.txt` | 10280 | — | 074e6e32c86a4c0e |
+| `NB-esp32/LICENSES/CC-BY-4.0.txt` | 17023 | — | d557539df68e771c |
+| `NB-esp32/LICENSES/MIT.txt` | 1065 | — | 8f9021adf7e84f7c |
+| `NB-esp32/script/README.t.md` | 7968 | 3 | 6cc0e28e3fbbe1c8 |
+| `NB-esp32/script/config.t` | 148 | — | 33941fa1a3f77db9 |
+| `NB-esp32/script/main.py` | 2992 | — | 299e54629df178fe |
+| `NB-esp32/script/nbgw.py` | 8091 | — | 11b7bcf29ff8eea2 |
+| `NB-esp32/script/sec_check.py` | 1255 | — | 395ee06cfad5fcf4 |
+| `NB-esp32/script/sec_check.txt` | 215 | — | d8972ff552ac732c |
+| `NB-esp32/script/test_nbgw.py` | 6736 | — | a532aaaf9ca50472 |
+| `NB-esp32/script/test_result.txt` | 1461 | — | 8b800a8b26b13607 |
+| `NB-esp32/synth-esp32/README.t.md` | 2427 | 2 | 424109b44d759fab |
+| `NB-esp32/synth-esp32/gw_sim.py` | 17766 | — | e13caad62d9848c5 |
+| `NB-esp32/synth-esp32/results.json` | 38505 | — | 16da19278ee7ac03 |
+| `NB-esp32/synth-esp32/results.md` | 11003 | — | eed3051b953f9014 |
+| `NB-esp32/synth-esp32/run_tests.py` | 9609 | — | a346999da1d2272b |
+| `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
 
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 5, "mod": "20261124104810000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Индекс публичной папки", "chk": "sha256:C0811CE993E13712"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 13, "mod": "20261125002427000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Индекс публичной папки", "chk": "sha256:19D1C6812369AE16"}}-->

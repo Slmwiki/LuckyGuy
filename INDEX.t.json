@@ -12,207 +12,256 @@
   "files": [
    {
     "path": "JRN-GRANT.t.md",
-    "bytes": 38974,
-    "sha256": "109EE4A18FEA064ED536C4F2DF9E0C45B5F3F637C3CF23774E0C91728FE1B9C2",
+    "bytes": 53748,
+    "sha256": "f9990fb5abba5b4d431c861758a4501dba096c723d5092894c9555a0fd42534a",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Журнал: заявка на гранты",
-    "ver": 51,
-    "mod": "20261124091646554",
-    "chk": "sha256:C3216A7592DB9B5E",
+    "ver": 74,
+    "mod": "20261125002227000",
+    "chk": "sha256:5FB2ACA8C167E357",
     "owner": "HUMAN",
     "public": true
    },
    {
     "path": "PARADOX-EN.t.md",
-    "bytes": 9866,
-    "sha256": "3DC147A1275C24D335B8CE4C0517E29A87CB78452C10FEA7E4C3C87D0170D93E",
+    "bytes": 9901,
+    "sha256": "99dda3fbe823210f1dbc6b27493d290ff02e4dc091da6df19718e7d314a3b3f6",
     "source": "journal/PARADOX-EN.t.md",
     "title": "The Data Representation Paradox",
-    "ver": 1,
-    "mod": "20261123111857192",
-    "chk": "sha256:66AB7708C862264E",
+    "ver": 2,
+    "mod": "20261125002107000",
+    "chk": "sha256:4007E4978F565715",
     "owner": "HUMAN",
     "public": true
    },
    {
     "path": "PARADOX.t.md",
-    "bytes": 17788,
-    "sha256": "1E50542E1C24F85C496AA630FEC8F6958989DF686EAF08C47C9798BC88B50C54",
+    "bytes": 17823,
+    "sha256": "1e698a49db0f9a7c3729dc4cb199b6cf341da3c78b5c45ce729859c22e15ac22",
     "source": "journal/PARADOX.t.md",
     "title": "Парадокс представления данных",
-    "ver": 1,
-    "mod": "20261123111622866",
-    "chk": "sha256:D547BE0409586B55",
+    "ver": 2,
+    "mod": "20261125002107000",
+    "chk": "sha256:6266BB07B625CAA6",
     "owner": "HUMAN",
     "public": true
    },
    {
+    "path": "README-RU.t.md",
+    "bytes": 4121,
+    "sha256": "8504dc9c148ff4889991f270e0c29a81640cacf29da9efd51d5aa0f24788e79f",
+    "source": null,
+    "title": "Notizbuch — открытые материалы",
+    "ver": 3,
+    "mod": "20261125002427000",
+    "chk": "sha256:579927BE318C6A16",
+    "owner": "SLM",
+    "public": true
+   },
+   {
     "path": "README.md",
-    "bytes": 2982,
-    "sha256": "E5552D78AA70E9BB260503682AFD03F593F9B91C640983F33CE5D1D759CC9CBE",
+    "bytes": 608,
+    "sha256": "a6665b63a77a376387c7f2fb07294c9ecae9f1e69541011c6ef7dd0917eb0305",
     "source": null
+   },
+   {
+    "path": "README.t.md",
+    "bytes": 4391,
+    "sha256": "add1f5f1ed904f2b495b0aeec55aa576589719e47579ba4103166ed5eb257a0a",
+    "source": null,
+    "title": "Notizbuch: open materials",
+    "ver": 4,
+    "mod": "20261125002427000",
+    "chk": "sha256:5480762C72E3794D",
+    "owner": "SLM",
+    "public": true
    },
    {
     "path": "SO_avatar_1024.jpg",
     "bytes": 142011,
-    "sha256": "506BA738DDAB1E3439E533C89315013BD41216922C9C1B12B39D539EEC395FD5",
+    "sha256": "506ba738ddab1e3439e533c89315013bd41216922c9c1b12b39d539eec395fd5",
     "source": "media/SO_avatar_1024.jpg"
    },
    {
     "path": "NB-esp32/ATOM.t.md",
-    "bytes": 23743,
-    "sha256": "55CD272DD548FC7EED7DB8DDA7743E317689E7E53DE196AF84838B92383E325B",
+    "bytes": 23405,
+    "sha256": "606154f9f6294f6dfae001eebbf65741551cdd86fedc552cf8429c8f7c9fe539",
     "source": "NB-esp32/ATOM.t.md",
     "title": "Атомарный пакет",
-    "ver": 16,
-    "mod": "20261124001201855",
-    "chk": "sha256:88EF83CCAB19FE9D",
+    "ver": 18,
+    "mod": "20261125002107000",
+    "chk": "sha256:F02F738D2E10F862",
     "owner": "HUMAN"
    },
    {
     "path": "NB-esp32/PROVENANCE.t.md",
-    "bytes": 11153,
-    "sha256": "7A5764A81021D5980EF2717B229F8477842C9D2D5C291222AB2059D281A7F560",
+    "bytes": 11452,
+    "sha256": "d28a4e7a261acfcb4bb8bc69223a07c128a8fac9bdec86535cf67419f6cac41f",
     "source": "NB-esp32/PROVENANCE.t.md",
     "title": "Происхождение кода",
-    "ver": 3,
-    "mod": "20261124091800000",
-    "chk": "sha256:0269CB9FD35CD105",
+    "ver": 7,
+    "mod": "20261125002338000",
+    "chk": "sha256:D70E30D74B692FDC",
     "owner": "SLM"
    },
    {
-    "path": "NB-esp32/README.md",
-    "bytes": 3017,
-    "sha256": "BA05A9EA75C85574CF6EB3F3B06122BF8B82813F532DBB360F9F90B9ACEFC8D7",
-    "source": "NB-esp32/README.md"
+    "path": "NB-esp32/README.t.md",
+    "bytes": 3529,
+    "sha256": "b1f10a53d69e3157e130d575818bb17900c57b3f23efb9d46db387500fc4257f",
+    "source": "NB-esp32/README.t.md",
+    "title": "NB-esp32",
+    "ver": 3,
+    "mod": "20261125002107000",
+    "chk": "sha256:F29C98F083EF0D67",
+    "owner": "SLM",
+    "public": true
    },
    {
     "path": "NB-esp32/ZIGBEE.t.md",
-    "bytes": 17057,
-    "sha256": "F221DB6558F587828F4D572C64E0033DBD259B0180C6A42ACB9B90C73298B545",
+    "bytes": 17214,
+    "sha256": "37f09f4496cd17e36b2ad28ab23c5d336a6399ff27695f7bc021ff2bbe3c2f64",
     "source": "NB-esp32/ZIGBEE.t.md",
     "title": "Атом и Zigbee",
-    "ver": 1,
-    "mod": "20261124023000000",
-    "chk": "sha256:0C5E6EF132BA4A65",
+    "ver": 3,
+    "mod": "20261125002107000",
+    "chk": "sha256:8B2E3AC577DED4BE",
     "owner": "HUMAN"
    },
    {
     "path": "NB-esp32/copyright-atom.schema.json",
     "bytes": 2600,
-    "sha256": "8CE792A93791E0C4772865A41C0733135E1240AC8CFAD1EBB2C6F5C0A2DA1089",
+    "sha256": "8ce792a93791e0c4772865a41c0733135e1240ac8cfad1ebb2c6f5c0a2da1089",
     "source": "NB-esp32/copyright-atom.schema.json"
    },
    {
     "path": "NB-esp32/LICENSES/Apache-2.0.txt",
     "bytes": 10280,
-    "sha256": "074E6E32C86A4C0EF8B3ED25B721CA23ACA83DF277CD88106EF7177C354615FF",
+    "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
     "source": "NB-esp32/LICENSES/Apache-2.0.txt"
    },
    {
     "path": "NB-esp32/LICENSES/CC-BY-4.0.txt",
     "bytes": 17023,
-    "sha256": "D557539DF68E771CC1EEDCC91D13F70FCA930E508D11EEDCAFA4B15DB49E3744",
+    "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
     "source": "NB-esp32/LICENSES/CC-BY-4.0.txt"
    },
    {
     "path": "NB-esp32/LICENSES/MIT.txt",
     "bytes": 1065,
-    "sha256": "8F9021ADF7E84F7C1B485760018132BBDEB8FA8464CB4E3C504D204E82C76501",
+    "sha256": "8f9021adf7e84f7c1b485760018132bbdeb8fa8464cb4e3c504d204e82c76501",
     "source": "NB-esp32/LICENSES/MIT.txt"
    },
    {
-    "path": "NB-esp32/script/README.md",
-    "bytes": 7445,
-    "sha256": "D64402BBA5C3AC88C42130F03A219E0EE30EBC9C0A46555691774556ABF6454A",
-    "source": "NB-esp32/script/README.md"
+    "path": "NB-esp32/script/README.t.md",
+    "bytes": 7968,
+    "sha256": "6cc0e28e3fbbe1c87615b7db8b09f3406574b2bcf524c744002adfc1b4010b05",
+    "source": "NB-esp32/script/README.t.md",
+    "title": "NB-gateway: скрипт шлюза ESP32",
+    "ver": 3,
+    "mod": "20261125002107000",
+    "chk": "sha256:A8A79670D4285D50",
+    "owner": "SLM",
+    "public": true
    },
    {
     "path": "NB-esp32/script/config.t",
     "bytes": 148,
-    "sha256": "33941FA1A3F77DB9C9627A4AA215AC61829A14B97EB15B743D4DEAF9CBFCA962",
+    "sha256": "33941fa1a3f77db9c9627a4aa215ac61829a14b97eb15b743d4deaf9cbfca962",
     "source": "NB-esp32/script/config.t"
    },
    {
     "path": "NB-esp32/script/main.py",
     "bytes": 2992,
-    "sha256": "299E54629DF178FEAFED46D8EB4DD14D0231A2EBA327D046AD1EB03406F417A7",
+    "sha256": "299e54629df178feafed46d8eb4dd14d0231a2eba327d046ad1eb03406f417a7",
     "source": "NB-esp32/script/main.py"
    },
    {
     "path": "NB-esp32/script/nbgw.py",
-    "bytes": 7804,
-    "sha256": "67722A9B732B5A6FFD90F7DE60E397D28968D81DD7450D72BB60D0C3ECF2A814",
+    "bytes": 8091,
+    "sha256": "11b7bcf29ff8eea2411ea0b91a3c99217a1e7c4b7d3934610fb1a7b81139652a",
     "source": "NB-esp32/script/nbgw.py"
    },
    {
     "path": "NB-esp32/script/sec_check.py",
     "bytes": 1255,
-    "sha256": "395EE06CFAD5FCF4D5166E2085FD1E046D6B5AA6B56017F516C3BE5162500DCA",
+    "sha256": "395ee06cfad5fcf4d5166e2085fd1e046d6b5aa6b56017f516c3be5162500dca",
     "source": "NB-esp32/script/sec_check.py"
    },
    {
     "path": "NB-esp32/script/sec_check.txt",
     "bytes": 215,
-    "sha256": "D8972FF552AC732C873DD2E850012E9816135DE060AFB8F5B94440BCC9955F36",
+    "sha256": "d8972ff552ac732c873dd2e850012e9816135de060afb8f5b94440bcc9955f36",
     "source": "NB-esp32/script/sec_check.txt"
    },
    {
     "path": "NB-esp32/script/test_nbgw.py",
-    "bytes": 6587,
-    "sha256": "52394D7AC6D372048411AEC619517F8E3B3505F463B1345BCAFA5F0EE58203F1",
+    "bytes": 6736,
+    "sha256": "a532aaaf9ca50472a06a455db0d49bf498863ca2c771b7f358ef98646e2578ce",
     "source": "NB-esp32/script/test_nbgw.py"
    },
    {
     "path": "NB-esp32/script/test_result.txt",
     "bytes": 1461,
-    "sha256": "8B800A8B26B1360710491CB1552066AFFF5886B5096D7D89EC2419404C3FCEBA",
+    "sha256": "8b800a8b26b1360710491cb1552066afff5886b5096d7d89ec2419404c3fceba",
     "source": "NB-esp32/script/test_result.txt"
    },
    {
-    "path": "NB-esp32/synth-esp32/README.md",
-    "bytes": 2073,
-    "sha256": "7C642757C952BBF761381A1BAB78A283E0345A6BF23521634E5DE7568FB986FA",
-    "source": "NB-esp32/synth-esp32/README.md"
+    "path": "NB-esp32/synth-esp32/README.t.md",
+    "bytes": 2427,
+    "sha256": "424109b44d759fabcbda506f5ca9f9b38ccf3d967f20e1f09c82c716c4306325",
+    "source": "NB-esp32/synth-esp32/README.t.md",
+    "title": "Синтетический тест шлюза ESP32",
+    "ver": 2,
+    "mod": "20261125002107000",
+    "chk": "sha256:B0EE22C3F307382D",
+    "owner": "SLM",
+    "public": true
    },
    {
     "path": "NB-esp32/synth-esp32/gw_sim.py",
     "bytes": 17766,
-    "sha256": "E13CAAD62D9848C599B317DCB757F31658D9B6757A4E682ED9E898A6A7E5FE6F",
+    "sha256": "e13caad62d9848c599b317dcb757f31658d9b6757a4e682ed9e898a6a7e5fe6f",
     "source": "NB-esp32/synth-esp32/gw_sim.py"
    },
    {
     "path": "NB-esp32/synth-esp32/results.json",
     "bytes": 38505,
-    "sha256": "16DA19278EE7AC034EC5B763F36E344A36E780C2CD63A87F220300F2B2A2D01F",
+    "sha256": "16da19278ee7ac034ec5b763f36e344a36e780c2cd63a87f220300f2b2a2d01f",
     "source": "NB-esp32/synth-esp32/results.json"
    },
    {
     "path": "NB-esp32/synth-esp32/results.md",
-    "bytes": 10701,
-    "sha256": "A55E577203DFA1ABEE5B5B4B348D33BE66A60129CB8BF866C2594BDA4DD1ECF7",
+    "bytes": 11003,
+    "sha256": "eed3051b953f9014b3c7a066ff1c70c9af03d13ca4352039fb444ce367688fd6",
     "source": "NB-esp32/synth-esp32/results.md"
    },
    {
     "path": "NB-esp32/synth-esp32/run_tests.py",
-    "bytes": 8703,
-    "sha256": "BAE8932B0F7695BCA018CFE2805E78398083E61C68F9B110B3EE9D450C455505",
+    "bytes": 9609,
+    "sha256": "a346999da1d2272bba8c72e32ab569920956101efea6c60a5c34f7a5fa88db3c",
     "source": "NB-esp32/synth-esp32/run_tests.py"
+   },
+   {
+    "path": "history/Notebook_OnePearl_v0.1.html",
+    "bytes": 37201,
+    "sha256": "a1c855604898fa71acd5e67221587706aefeab745819ac4bc3fe377eb672cbd2",
+    "source": "history/Notebook_OnePearl_v0.1.html",
+    "desc": "Первый прототип дизайна с минимальной логикой (слова автора); исторический документ, не правится"
    }
   ]
  },
  "foot": {
   "build": "tools/koofr_build.py",
-  "hash": "sha256 полного файла, hex upper",
-  "chk": "sha256 первых 16 hex от {id,head,body,foot}, sort_keys, компактно, UTF-8"
+  "hash": "sha256 of the whole file as stored (raw bytes), lower-case hex, as printed by sha256sum; check: sha256sum -c SHA256SUMS",
+  "chk": "sha256 первых 16 hex от {id,head,body,foot} в этом порядке, без сортировки ключей, компактно, UTF-8"
  },
  "T": {
-  "ver": 5,
-  "mod": "20261124104810000",
+  "ver": 13,
+  "mod": "20261125002427000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:A7FF51AC37CB58C0",
-  "prev": "sha256:9D688AEDF3C058E7"
+  "chk": "sha256:4439B25D67F1CB90",
+  "prev": "sha256:A25A2BCF5E98E4E6"
  }
 }

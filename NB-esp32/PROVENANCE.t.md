@@ -8,17 +8,17 @@
 
 | Файл | Строк | Заявлено в файле | Зависимости | Вывод |
 | --- | --- | --- | --- | --- |
-| NB-esp32/script/nbgw.py | 232 | Claude, AI; Apache-2.0; © 2026 A. Lunev | stdlib: json, hashlib, binascii | собственный / сгенерирован моделью |
+| NB-esp32/script/nbgw.py | 236 | Claude, AI; Apache-2.0; © 2026 A. Lunev (25.11: `chk_tmd` переведён на рецепт ядра, ключи без сортировки) | stdlib: json, hashlib, binascii | собственный / сгенерирован моделью |
 | NB-esp32/script/main.py | 86 | Claude, AI; Apache-2.0; © 2026 A. Lunev | MicroPython: network, espnow, machine, time, binascii | собственный / сгенерирован моделью; вызовы API по документации MicroPython |
 | NB-esp32/script/test_nbgw.py | 140 | Claude, AI; Apache-2.0; © 2026 A. Lunev | stdlib | собственный / сгенерирован моделью |
 | NB-esp32/script/sec_check.py | 22 | Claude, AI; Apache-2.0; © 2026 A. Lunev | stdlib | собственный / сгенерирован моделью |
 | NB-esp32/script/config.t | 1 | нет | нет | данные (атом конфига), не код |
-| NB-esp32/synth-esp32/gw_sim.py = atom/synth-esp32/gw_sim.py | 381 | Claude, AI; Apache-2.0; © 2026 A. Lunev (заголовок добавлен 2026-11-24, по решению автора) | stdlib: argparse, heapq, json, math, random, re, sys, collections | собственный / сгенерирован моделью; формулы из IEEE 802.11, числа из документации Espressif |
-| NB-esp32/synth-esp32/run_tests.py = atom/synth-esp32/run_tests.py | 124 | Claude, AI; Apache-2.0; © 2026 A. Lunev (заголовок добавлен 2026-11-24) | stdlib | собственный / сгенерирован моделью |
+| NB-esp32/synth-esp32/gw_sim.py | 381 | Claude, AI; Apache-2.0; © 2026 A. Lunev (заголовок добавлен 2026-11-24, по решению автора) | stdlib: argparse, heapq, json, math, random, re, sys, collections | собственный / сгенерирован моделью; формулы из IEEE 802.11, числа из документации Espressif |
+| NB-esp32/synth-esp32/run_tests.py | 138 | Claude, AI; Apache-2.0; © 2026 A. Lunev (заголовок добавлен 2026-11-24; 24.11 вечером добавлен хвост с `chk` у results.md, результаты не изменились; 25.11 `chk` по рецепту ядра) | stdlib | собственный / сгенерирован моделью |
 | history/Notebook_OnePearl_v0.1.html (= загрузка 29764a0a…) | 445 | нет автора, нет лицензии | нет внешних скриптов, шрифтов, CDN | собственный / сгенерирован моделью; типовые приёмы JS |
 | svod.html (загрузка 71adb8a1…, 2024) | 642 | meta author/copyright: SOLOMON · HU; блок slmwiki-copyright | нет внешних ресурсов | собственный; скрипт тривиальный (часы, переключение темы) |
 
-Копии в `atom/synth-esp32/` и `NB-esp32/synth-esp32/` побайтно одинаковы (md5 gw_sim.py eaa0a004…, run_tests.py d9e039b8…).
+В рабочей папке проекта есть вторая копия обоих файлов; она побайтно совпадает с опубликованной (md5 на 25.11: gw_sim.py 0c8f1b04…, run_tests.py a4a92e6f…).
 
 ## Что найдено в коде
 
@@ -95,4 +95,4 @@ NOTICE со сторонними лицензиями не нужен: стор�
 ```
 
 Copyright (c) 2026 A. Lunev (‡ отчёт составлен машиной).
-<!--{"d2": ["ATOM", "NB-esp32"], "d3": ["provenance", "license", "◆"], "T": {"ver": 3, "mod": "20261124091800000", "owner": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "Происхождение кода", "prev": "sha256:A0321A2B4B3D6DA8", "chk": "sha256:0269CB9FD35CD105"}}-->
+<!--{"d2": ["ATOM", "NB-esp32"], "d3": ["provenance", "license", "◆"], "T": {"ver": 7, "mod": "20261125002338000", "owner": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "Происхождение кода", "prev": "sha256:67BC9146E40F91E5", "chk": "sha256:D70E30D74B692FDC"}}-->

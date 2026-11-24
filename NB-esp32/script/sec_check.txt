@@ -1,0 +1,7 @@
+orig True replay True
+forged True
+nochk True
+spoof other id from other mac True
+cfg off 100000
+flood bad -> q 64 dropped 36 good now: False
+NB-gw(•;LOG;no_tail+{"raw":"bad","src":"ff","ts":"2026112402000000006"})

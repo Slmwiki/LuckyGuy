@@ -1,0 +1,41 @@
+PASS cjson matches json.dumps on 3000 random values
+PASS chk .t.md JNR-HEX.t.md
+PASS chk .t.md JRN-GRANT.t.md
+PASS chk .t.md L-2026-11-23.t.md
+PASS chk .t.md L-2026-11-24.t.md
+PASS chk .t.md PARADOX-EN.t.md
+PASS chk .t.md PARADOX.t.md
+PASS chk .t.md PR-JNR-HEX.t.md
+PASS chk .t.md TPL-JOURNAL.t.md
+PASS chk .t.md ATOM.t.md
+PASS 2000 sim packets parse, stamp only adds ts
+PASS parse S1(t;1;C+{})
+PASS parse S1(t;1;C+{"cfg":"a+{b}"})
+PASS parse S1(t;1+2;C+{"x":{"y":1}})
+PASS parse S1(t;1;C+{"s":"})"})
+PASS parse ESP32(SCRIPT;PROTOKOL;FORMAT+{"cfg":1})
+PASS parse K(金;标;准+{"o":"金标准·✶"})
+PASS invalid 'S1(t;1;C)' -> • LOG no_tail
+PASS invalid 'S1(t;1+{})' -> • LOG fields
+PASS invalid 'S1(t;1;2;3+{})' -> • LOG fields
+PASS invalid '(t;1;C+{})' -> • LOG no_id
+PASS invalid 'S1(t;1;C+[1])' -> • LOG no_tail
+PASS invalid 'S1(t;1;C+{bad})' -> • LOG no_tail
+PASS invalid 'S1(t;1;C+{})\n' -> • LOG newline
+PASS invalid '' -> • LOG newline
+PASS invalid 'S)1(t;1;C+{})' -> • LOG bad_id
+PASS invalid 'S1(t;1;C+{"n":1}) ' -> • LOG no_tail
+PASS non-UTF-8 -> • LOG utf8
+PASS > 250 B -> • LOG size
+PASS chk correct -> forwarded
+PASS chk wrong value -> • LOG chk
+PASS chk off -> forwarded unchecked
+PASS sensor ts kept, gateway adds ts_gw (+src)
+PASS queue 64: 64 kept in order, 6 dropped
+PASS ring wraps around
+PASS config.t -> q 64
+PASS control merges tail, q fixed
+PASS control rejects foreign Id
+PASS stat atom parses
+
+39/39 passed

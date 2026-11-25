@@ -1,5 +1,9 @@
 # Атомарный пакет
 
+## Who owns what
+
+Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0. The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev), copyright on a user's notes stays with that user.
+
 Всё в SlmWiki раскладывается в один атомарный пакет, вплоть до ведения проекта:
 
 ```
@@ -143,6 +147,8 @@ Copyright (c) 2026 A. Lunev (‡ год 2026 поставлен машиной).
 
 ‡ T.origin = SOLOMON (решение автора 24.11.2026). 金标准·✶ — историческое имя, в блок не входит.
 
+Single-origin universe; generalisation deferred. В схеме `T.origin` — константа SOLOMON: каждый производный атом несёт тот же origin, цепочку потомков схема пока не выражает. Шаг для спецификации Second Stage: `origin` становится шаблоном (свой у каждого производного атома), а корень хранится в новом поле `root_origin` с константой SOLOMON.
+
 Пакет использует HTTP, MD, JSON и другие форматы и протоколы, поэтому блок копирайта сразу увязан с ними и разбирается машиной по законам Европы.
 
 ### How It Works: Rules for Humans and Machines
@@ -170,14 +176,14 @@ The SlmWiki atomic copyright model separates licensing terms by functional layer
 
 Any software agent or script processing SlmWiki atoms must enforce four invariants:
 - Structural Validation: Validate incoming and outgoing objects against copyright-atom.schema.json. Atoms missing required keys (SCRIPT, PROTOCOL, FORMAT, TDM, T) are rejected.
-- Immutability of T.origin: The COPYRIGHT.T.origin field ("SOLOMON") is write-protected. During transformations, context compression, translation, or child-atom generation, agents must preserve T.origin unchanged.
+- Immutability of T.origin: The COPYRIGHT.T.origin field ("SOLOMON") is write-protected. Single-origin universe; generalisation deferred: a `root_origin` field is planned for the Second Stage specification. During transformations, context compression, translation, or child-atom generation, agents must preserve T.origin unchanged.
 - Knowledge Provenance Classification (T.author_type):
     - "HU" — pure human origin (authentic human knowledge suitable as a clean reference without model-collapse risk);
     - "HY" — semi-synthetic origin (human + model);
     - "AI" — pure synthetic generation (subject to training pipeline filtering and transparency labeling under the EU AI Act).
 - Compliance with TDM Policy:
     - "EXPLICIT_ATTRIBUTION" — parsing, indexing, and training are permitted only when preserving the COPYRIGHT block and attributing the canonical origin;
-    - "OPT_OUT" — explicit reservation of rights against commercial Text & Data Mining and model training (Art. 4(3) of the EU DSM Directive);
+    - "OPT_OUT" — machine-readable reservation of rights against text and data mining under Art. 4 DSM Directive (EU) 2019/790, in the machine-readable form required by Art. 4(3); research by research organisations under Art. 3 is not affected;
     - "ALLOW" — unrestricted TDM within the scope of the base layer licenses.
 
 ### Схема блока COPYRIGHT
@@ -243,7 +249,7 @@ Any software agent or script processing SlmWiki atoms must enforce four invarian
             "origin": {
               "type": "string",
               "const": "SOLOMON",
-              "description": "Immutable canonical origin identifier. Must remain SOLOMON across derived atoms."
+              "description": "Immutable canonical origin identifier. Must remain SOLOMON across derived atoms. Single-origin universe; generalisation deferred (Second Stage: origin as a pattern plus root_origin with const)."
             },
             "author_type": {
               "type": "string",
@@ -275,4 +281,4 @@ Any software agent or script processing SlmWiki atoms must enforce four invarian
 
 - Лицензии на код и тексты не дают прав на названия и знаки: SlmWiki, Notizbuch, Knopf, NB-. Apache-2.0 прямо исключает права на товарные знаки.
 - Персональные данные регулируются отдельно (GDPR). В пакетах и примерах их быть не должно.
-<!--{"d2": ["FORMAT", "PROTOCOL", "VOCABULARY"], "d3": ["format", "core-note", "◆"], "T": {"ver": 18, "mod": "20261125002107000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "prev": "sha256:D123516999806205", "machine_mark": "‡", "chk": "sha256:F02F738D2E10F862", "fmt": 1, "title": "Атомарный пакет"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "VOCABULARY"], "d3": ["format", "core-note", "◆"], "T": {"ver": 21, "mod": "20261125111941000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "prev": "sha256:5B6D09824912D06E", "machine_mark": "‡", "chk": "sha256:A708D0AFA655616D", "fmt": 1, "title": "Атомарный пакет"}}-->

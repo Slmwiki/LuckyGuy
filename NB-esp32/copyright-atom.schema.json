@@ -56,7 +56,7 @@
             "origin": {
               "type": "string",
               "const": "SOLOMON",
-              "description": "Immutable canonical origin identifier. Must remain SOLOMON across derived atoms."
+              "description": "Immutable canonical origin identifier. Must remain SOLOMON across derived atoms. Single-origin universe; generalisation deferred (Second Stage: origin as a pattern plus root_origin with const)."
             },
             "author_type": {
               "type": "string",

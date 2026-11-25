@@ -2,22 +2,22 @@
 
 Машинный индекс — `INDEX.t.json` (пути, размеры, sha256, версии и `chk` из хвостов). sha256 — от файла целиком, как он лежит в репозитории; проверка одной командой: `sha256sum -c SHA256SUMS`. Эта страница — его человеческая копия. Индекс собирает скрипт; руками не правится.
 
-Индекс: ver 13, chk `sha256:4439B25D67F1CB90`.
+Индекс: ver 19, chk `sha256:F95CADC76C783791`.
 
 | Файл | Байт | Версия | sha256 (первые 16) |
 | --- | --- | --- | --- |
-| `JRN-GRANT.t.md` | 53748 | 74 | f9990fb5abba5b4d |
+| `JRN-GRANT.t.md` | 59027 | 81 | 54835812bb7cac7a |
 | `PARADOX-EN.t.md` | 9901 | 2 | 99dda3fbe823210f |
 | `PARADOX.t.md` | 17823 | 2 | 1e698a49db0f9a7c |
-| `README-RU.t.md` | 4121 | 3 | 8504dc9c148ff488 |
+| `README-RU.t.md` | 6113 | 7 | 15cf06a50ce4a75e |
 | `README.md` | 608 | — | a6665b63a77a3763 |
-| `README.t.md` | 4391 | 4 | add1f5f1ed904f2b |
+| `README.t.md` | 5626 | 8 | 1e0f546217e215cc |
 | `SO_avatar_1024.jpg` | 142011 | — | 506ba738ddab1e34 |
-| `NB-esp32/ATOM.t.md` | 23405 | 18 | 606154f9f6294f6d |
+| `NB-esp32/ATOM.t.md` | 24993 | 21 | 5169f845973c7ae5 |
 | `NB-esp32/PROVENANCE.t.md` | 11452 | 7 | d28a4e7a261acfcb |
 | `NB-esp32/README.t.md` | 3529 | 3 | b1f10a53d69e3157 |
 | `NB-esp32/ZIGBEE.t.md` | 17214 | 3 | 37f09f4496cd17e3 |
-| `NB-esp32/copyright-atom.schema.json` | 2600 | — | 8ce792a93791e0c4 |
+| `NB-esp32/copyright-atom.schema.json` | 2713 | — | 94fe44fb7d1c229f |
 | `NB-esp32/LICENSES/Apache-2.0.txt` | 10280 | — | 074e6e32c86a4c0e |
 | `NB-esp32/LICENSES/CC-BY-4.0.txt` | 17023 | — | d557539df68e771c |
 | `NB-esp32/LICENSES/MIT.txt` | 1065 | — | 8f9021adf7e84f7c |
@@ -35,5 +35,6 @@
 | `NB-esp32/synth-esp32/results.md` | 11003 | — | eed3051b953f9014 |
 | `NB-esp32/synth-esp32/run_tests.py` | 9609 | — | a346999da1d2272b |
 | `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
+| `tools/tmd.py` | 3038 | — | c807d3ea6d764595 |
 
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 13, "mod": "20261125002427000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Индекс публичной папки", "chk": "sha256:19D1C6812369AE16"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 19, "mod": "20261125113105000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Индекс публичной папки", "chk": "sha256:0BF0124B17F3F79F"}}-->

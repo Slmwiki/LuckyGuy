@@ -12,13 +12,13 @@
   "files": [
    {
     "path": "JRN-GRANT.t.md",
-    "bytes": 53748,
-    "sha256": "f9990fb5abba5b4d431c861758a4501dba096c723d5092894c9555a0fd42534a",
+    "bytes": 59027,
+    "sha256": "54835812bb7cac7a15e2ba417dd9acf430790ef9b0e70a78f09056307e285032",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Журнал: заявка на гранты",
-    "ver": 74,
-    "mod": "20261125002227000",
-    "chk": "sha256:5FB2ACA8C167E357",
+    "ver": 81,
+    "mod": "20261125113005000",
+    "chk": "sha256:35E7879BD58B4123",
     "owner": "HUMAN",
     "public": true
    },
@@ -48,13 +48,13 @@
    },
    {
     "path": "README-RU.t.md",
-    "bytes": 4121,
-    "sha256": "8504dc9c148ff4889991f270e0c29a81640cacf29da9efd51d5aa0f24788e79f",
+    "bytes": 6113,
+    "sha256": "15cf06a50ce4a75ee9e4dee1076a17d946ddf7b8188ab64eb6fd186c5a4e2856",
     "source": null,
     "title": "Notizbuch — открытые материалы",
-    "ver": 3,
-    "mod": "20261125002427000",
-    "chk": "sha256:579927BE318C6A16",
+    "ver": 7,
+    "mod": "20261125112001000",
+    "chk": "sha256:CD7BF83C64AD0CC3",
     "owner": "SLM",
     "public": true
    },
@@ -66,13 +66,13 @@
    },
    {
     "path": "README.t.md",
-    "bytes": 4391,
-    "sha256": "add1f5f1ed904f2b495b0aeec55aa576589719e47579ba4103166ed5eb257a0a",
+    "bytes": 5626,
+    "sha256": "1e0f546217e215cc117c2bf7bdf4926ff75d43294835b6bf4d326544486467ad",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 4,
-    "mod": "20261125002427000",
-    "chk": "sha256:5480762C72E3794D",
+    "ver": 8,
+    "mod": "20261125112001000",
+    "chk": "sha256:62EAA400DB89EEFD",
     "owner": "SLM",
     "public": true
    },
@@ -84,13 +84,13 @@
    },
    {
     "path": "NB-esp32/ATOM.t.md",
-    "bytes": 23405,
-    "sha256": "606154f9f6294f6dfae001eebbf65741551cdd86fedc552cf8429c8f7c9fe539",
+    "bytes": 24993,
+    "sha256": "5169f845973c7ae57efd885e1e5a9e456f2178cd07522fd9180f7ba68cdf1890",
     "source": "NB-esp32/ATOM.t.md",
     "title": "Атомарный пакет",
-    "ver": 18,
-    "mod": "20261125002107000",
-    "chk": "sha256:F02F738D2E10F862",
+    "ver": 21,
+    "mod": "20261125111941000",
+    "chk": "sha256:A708D0AFA655616D",
     "owner": "HUMAN"
    },
    {
@@ -129,8 +129,8 @@
    },
    {
     "path": "NB-esp32/copyright-atom.schema.json",
-    "bytes": 2600,
-    "sha256": "8ce792a93791e0c4772865a41c0733135e1240ac8cfad1ebb2c6f5c0a2da1089",
+    "bytes": 2713,
+    "sha256": "94fe44fb7d1c229f009b2e0079b2b464eb3bb2ad853a373d495a1cb92eae5e3d",
     "source": "NB-esp32/copyright-atom.schema.json"
    },
    {
@@ -247,6 +247,12 @@
     "sha256": "a1c855604898fa71acd5e67221587706aefeab745819ac4bc3fe377eb672cbd2",
     "source": "history/Notebook_OnePearl_v0.1.html",
     "desc": "Первый прототип дизайна с минимальной логикой (слова автора); исторический документ, не правится"
+   },
+   {
+    "path": "tools/tmd.py",
+    "bytes": 3038,
+    "sha256": "c807d3ea6d764595680bb6bfd54652276875ef76fcb51c2c3a9ddf5cca5e9fdb",
+    "source": "tools/tmd.py"
    }
   ]
  },
@@ -256,12 +262,12 @@
   "chk": "sha256 первых 16 hex от {id,head,body,foot} в этом порядке, без сортировки ключей, компактно, UTF-8"
  },
  "T": {
-  "ver": 13,
-  "mod": "20261125002427000",
+  "ver": 19,
+  "mod": "20261125113105000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:4439B25D67F1CB90",
-  "prev": "sha256:A25A2BCF5E98E4E6"
+  "chk": "sha256:F95CADC76C783791",
+  "prev": "sha256:A67A0FCC7696A029"
  }
 }

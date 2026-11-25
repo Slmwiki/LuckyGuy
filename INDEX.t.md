@@ -2,7 +2,7 @@
 
 The machine index is `INDEX.t.json` (paths, sizes, sha256, versions and `chk` from the tails). The sha256 is taken over the whole file as it lies in the repository; check in one command: `sha256sum -c SHA256SUMS`. This page is its copy for people. The index is built by a script (`python3 tools/pack.py index .`) and is not edited by hand.
 
-Index: ver 21, chk `sha256:C8F60D31EAF33E94`.
+Index: ver 22, chk `sha256:61C7399AFEB0DBB7`.
 
 | File | Bytes | Version | sha256 (first 16) |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Index: ver 21, chk `sha256:C8F60D31EAF33E94`.
 | `PACK.t.md` | 6050 | 5 | 8dd4cfc4e843f50a |
 | `PARADOX-EN.t.md` | 9901 | 2 | 99dda3fbe823210f |
 | `README.md` | 660 | 3 | 1f2a3baba361690d |
-| `README.t.md` | 6890 | 10 | 97d95d026b743281 |
+| `README.t.md` | 7016 | 11 | ff27b6e1da6feac7 |
 | `SO_avatar_1024.jpg` | 142011 | — | 506ba738ddab1e34 |
 | `NB-esp32/ATOM.t.md` | 19060 | 22 | e84e5a22690140d2 |
 | `NB-esp32/PROVENANCE.t.md` | 8415 | 8 | 9fddd5e55a727a5c |
@@ -38,4 +38,4 @@ Index: ver 21, chk `sha256:C8F60D31EAF33E94`.
 | `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
 | `tools/pack.py` | 10812 | — | eb3e38c4a38fa8b0 |
 | `tools/tmd.py` | 2941 | — | ebc0d79c4a99cd23 |
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 21, "mod": "20261125191243000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:DFBCC66FFB4D552E", "lang": "en", "chk": "sha256:B721FCEA6C789445"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 22, "mod": "20261126003055000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:B721FCEA6C789445", "lang": "en", "chk": "sha256:F86AE94E34221671"}}-->

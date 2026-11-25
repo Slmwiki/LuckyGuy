@@ -84,13 +84,13 @@
    },
    {
     "path": "README.t.md",
-    "bytes": 6890,
-    "sha256": "97d95d026b743281ea24fb698a813c99d577ddc135022d873c64224fbe3e846b",
+    "bytes": 7016,
+    "sha256": "ff27b6e1da6feac71a63540ccfdb9e188017e9ed4902cb3ad8712f7313e0a059",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 10,
-    "mod": "20261125173500000",
-    "chk": "sha256:2F695BA36F83BCAF",
+    "ver": 11,
+    "mod": "20261126003055000",
+    "chk": "sha256:6EBF393CDF9023C1",
     "owner": "SLM",
     "public": true
    },
@@ -290,12 +290,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 21,
-  "mod": "20261125191243000",
+  "ver": 22,
+  "mod": "20261125233055000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:C8F60D31EAF33E94",
-  "prev": "sha256:622AC41B92792E58"
+  "chk": "sha256:61C7399AFEB0DBB7",
+  "prev": "sha256:C8F60D31EAF33E94"
  }
 }

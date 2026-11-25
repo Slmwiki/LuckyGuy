@@ -10,6 +10,8 @@ Your notes are yours: the content of a notebook (NBW) belongs to the person who 
 
 For machines: start with `INDEX.t.json`. It lists every file with path, size, sha256, version and the checksum `chk` from its tail. `INDEX.t.md` is the same table for people. The sha256 is taken over the whole file as stored in the repository (raw bytes, lower-case hex). To verify every file at once: `sha256sum -c SHA256SUMS`. Download files raw (git clone or the "Raw" link), not as rendered text: rendering changes bytes.
 
+Machine access: raw URLs work without scripts, in the form `https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/<file>`.
+
 ## Reading order
 
 1. `PARADOX-EN.t.md` – the idea: why an object loses its properties when it moves between systems.
@@ -64,4 +66,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 10, "mod": "20261125173500000", "chk": "sha256:2F695BA36F83BCAF", "prev": "sha256:89A4D66E6958349D"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 11, "mod": "20261126003055000", "chk": "sha256:6EBF393CDF9023C1", "prev": "sha256:2F695BA36F83BCAF"}}-->

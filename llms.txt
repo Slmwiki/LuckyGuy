@@ -4,6 +4,8 @@
 
 Files ending in .t.md are Markdown with a one-line JSON tail at the end (<!--{"d2":[…],"d3":[…],"T":{…}}-->). Read the tail first; keep unknown keys.
 
+Machine access: raw URLs work without scripts, in the form https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/<file>.
+
 ## Start here
 
 - [README.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/README.t.md): what the repository holds and the reading order

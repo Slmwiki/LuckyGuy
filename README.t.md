@@ -27,6 +27,7 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | --- | --- | --- |
 | `README.md` | Short pointer shown on the repository page | en |
 | `README.t.md` | This description | en |
+| `MANIFEST.t.md` | SlmWiki manifest: meaning and rules of conduct (author's text, unchanged) | en |
 | `PARADOX-EN.t.md` | Note "The Data Representation Paradox" | en |
 | `GLOSSARY.t.md` | Glossary of the project's words, with references | en |
 | `PACK.t.md` | What a `.t.json` package is | en |
@@ -66,4 +67,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 11, "mod": "20261126003055000", "chk": "sha256:6EBF393CDF9023C1", "prev": "sha256:2F695BA36F83BCAF"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "MANIFEST", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 12, "mod": "20261126004045000", "chk": "sha256:A4DD2A2914E10EA1", "prev": "sha256:6EBF393CDF9023C1"}}-->

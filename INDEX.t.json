@@ -47,6 +47,18 @@
     "public": true
    },
    {
+    "path": "MANIFEST.t.md",
+    "bytes": 1918,
+    "sha256": "064880793a4eaf0269c924929dbf1705d23f084c585a6935bc0b01f036c8510a",
+    "source": null,
+    "title": "Manifest",
+    "ver": 1,
+    "mod": "20261126004045000",
+    "chk": "sha256:36263DF1D50298A7",
+    "owner": "HUMAN",
+    "public": true
+   },
+   {
     "path": "PACK.t.md",
     "bytes": 6050,
     "sha256": "8dd4cfc4e843f50ab6ad6792f834d2d2fac5d964b4769e2faf2569a215b4b49c",
@@ -84,13 +96,13 @@
    },
    {
     "path": "README.t.md",
-    "bytes": 7016,
-    "sha256": "ff27b6e1da6feac71a63540ccfdb9e188017e9ed4902cb3ad8712f7313e0a059",
+    "bytes": 7129,
+    "sha256": "9e72d475d690a5ef2fd00e1dfb23c65bc120bd607b30919cf33ea0b132ccd954",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 11,
-    "mod": "20261126003055000",
-    "chk": "sha256:6EBF393CDF9023C1",
+    "ver": 12,
+    "mod": "20261126004045000",
+    "chk": "sha256:A4DD2A2914E10EA1",
     "owner": "SLM",
     "public": true
    },
@@ -290,12 +302,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 22,
-  "mod": "20261125233055000",
+  "ver": 23,
+  "mod": "20261125234049000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:61C7399AFEB0DBB7",
-  "prev": "sha256:C8F60D31EAF33E94"
+  "chk": "sha256:F2A0AB876402816E",
+  "prev": "sha256:61C7399AFEB0DBB7"
  }
 }

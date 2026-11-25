@@ -2,17 +2,18 @@
 
 The machine index is `INDEX.t.json` (paths, sizes, sha256, versions and `chk` from the tails). The sha256 is taken over the whole file as it lies in the repository; check in one command: `sha256sum -c SHA256SUMS`. This page is its copy for people. The index is built by a script (`python3 tools/pack.py index .`) and is not edited by hand.
 
-Index: ver 22, chk `sha256:61C7399AFEB0DBB7`.
+Index: ver 23, chk `sha256:F2A0AB876402816E`.
 
 | File | Bytes | Version | sha256 (first 16) |
 | --- | --- | --- | --- |
 | `CHANGES.t.md` | 3611 | 2 | 29ff9e03c56d3b73 |
 | `GLOSSARY.t.md` | 12780 | 10 | 9673183195fa78f2 |
 | `JRN-GRANT.t.md` | 43776 | 83 | c09934f29d48b44e |
+| `MANIFEST.t.md` | 1918 | 1 | 064880793a4eaf02 |
 | `PACK.t.md` | 6050 | 5 | 8dd4cfc4e843f50a |
 | `PARADOX-EN.t.md` | 9901 | 2 | 99dda3fbe823210f |
 | `README.md` | 660 | 3 | 1f2a3baba361690d |
-| `README.t.md` | 7016 | 11 | ff27b6e1da6feac7 |
+| `README.t.md` | 7129 | 12 | 9e72d475d690a5ef |
 | `SO_avatar_1024.jpg` | 142011 | — | 506ba738ddab1e34 |
 | `NB-esp32/ATOM.t.md` | 19060 | 22 | e84e5a22690140d2 |
 | `NB-esp32/PROVENANCE.t.md` | 8415 | 8 | 9fddd5e55a727a5c |
@@ -38,4 +39,4 @@ Index: ver 22, chk `sha256:61C7399AFEB0DBB7`.
 | `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
 | `tools/pack.py` | 10812 | — | eb3e38c4a38fa8b0 |
 | `tools/tmd.py` | 2941 | — | ebc0d79c4a99cd23 |
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 22, "mod": "20261126003055000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:B721FCEA6C789445", "lang": "en", "chk": "sha256:F86AE94E34221671"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 23, "mod": "20261126004056000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:F86AE94E34221671", "lang": "en", "chk": "sha256:F0EBD09B5518D446"}}-->

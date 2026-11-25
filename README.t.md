@@ -27,6 +27,7 @@ For machines: start with `INDEX.t.json`. It lists every file with path, size, sh
 | `NB-esp32/` | Atomic packet, ESP32 gateway (MicroPython, host tests), simulation, Zigbee comparison, provenance report, licence texts | mostly ru, code en |
 | `history/Notebook_OnePearl_v0.1.html` | First design prototype with minimal logic; historical, not edited | ru (interface) |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
+| `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
 | `INDEX.t.json`, `INDEX.t.md`, `SHA256SUMS` | ‡ Index of the folder and file hashes, built by script | ru, json |
 | `tools/tmd.py` | ‡ Checker for `.t.md` tails (`chk`), Python standard library only | en, ru |
 
@@ -55,4 +56,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev. Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["README-RU", "NB-KOOFR-INDEX", "PARADOX-EN", "ATOM", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 8, "mod": "20261125112001000", "chk": "sha256:62EAA400DB89EEFD", "prev": "sha256:BADB8416A59803DC"}}-->
+<!--{"d2": ["README-RU", "NB-KOOFR-INDEX", "PARADOX-EN", "ATOM", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 9, "mod": "20261125113650000", "chk": "sha256:89A4D66E6958349D", "prev": "sha256:62EAA400DB89EEFD"}}-->

@@ -11,14 +11,26 @@
  "body": {
   "files": [
    {
+    "path": "CHANGES.t.md",
+    "bytes": 2908,
+    "sha256": "5202f855ce210ece49a3cd783c4ff8dd3ba74222d09a22d3b71322beb1d1301c",
+    "source": null,
+    "title": "How changes are made",
+    "ver": 1,
+    "mod": "20261125113650000",
+    "chk": "sha256:A9AD0FDAE0EA0000",
+    "owner": "HUMAN",
+    "public": true
+   },
+   {
     "path": "JRN-GRANT.t.md",
-    "bytes": 59027,
-    "sha256": "54835812bb7cac7a15e2ba417dd9acf430790ef9b0e70a78f09056307e285032",
+    "bytes": 59732,
+    "sha256": "e99da3d49c0d51f12b4239f34197bdffdf2b96c2040828f0f188a2e8aefbfb74",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Журнал: заявка на гранты",
-    "ver": 81,
-    "mod": "20261125113005000",
-    "chk": "sha256:35E7879BD58B4123",
+    "ver": 82,
+    "mod": "20261125113431000",
+    "chk": "sha256:CE7A272413AAACE9",
     "owner": "HUMAN",
     "public": true
    },
@@ -48,13 +60,13 @@
    },
    {
     "path": "README-RU.t.md",
-    "bytes": 6113,
-    "sha256": "15cf06a50ce4a75ee9e4dee1076a17d946ddf7b8188ab64eb6fd186c5a4e2856",
+    "bytes": 6254,
+    "sha256": "923ec3d192f55cd28d91089f0bf6dd058dd17acdf552e484fc520e67b4fa0cf4",
     "source": null,
     "title": "Notizbuch — открытые материалы",
-    "ver": 7,
-    "mod": "20261125112001000",
-    "chk": "sha256:CD7BF83C64AD0CC3",
+    "ver": 8,
+    "mod": "20261125113650000",
+    "chk": "sha256:09707FDE629A8A45",
     "owner": "SLM",
     "public": true
    },
@@ -66,13 +78,13 @@
    },
    {
     "path": "README.t.md",
-    "bytes": 5626,
-    "sha256": "1e0f546217e215cc117c2bf7bdf4926ff75d43294835b6bf4d326544486467ad",
+    "bytes": 5717,
+    "sha256": "e6c48bd43feb40dad476d189f0686074ff29fc9055f54d7a269ede5b17c949d1",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 8,
-    "mod": "20261125112001000",
-    "chk": "sha256:62EAA400DB89EEFD",
+    "ver": 9,
+    "mod": "20261125113650000",
+    "chk": "sha256:89A4D66E6958349D",
     "owner": "SLM",
     "public": true
    },
@@ -262,12 +274,12 @@
   "chk": "sha256 первых 16 hex от {id,head,body,foot} в этом порядке, без сортировки ключей, компактно, UTF-8"
  },
  "T": {
-  "ver": 19,
-  "mod": "20261125113105000",
+  "ver": 20,
+  "mod": "20261125113653000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:F95CADC76C783791",
-  "prev": "sha256:A67A0FCC7696A029"
+  "chk": "sha256:622AC41B92792E58",
+  "prev": "sha256:F95CADC76C783791"
  }
 }

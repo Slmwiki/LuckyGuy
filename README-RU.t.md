@@ -16,6 +16,7 @@
 | `PARADOX.t.md`, `PARADOX-EN.t.md` | Заметка «Парадокс представления данных» (ru, en) |
 | `README.t.md`, `README-RU.t.md` | Это описание на английском и на русском |
 | `NB-esp32/` | Атомарный пакет `Id(a;b;c+t)`, синтетический тест шлюза ESP32, скрипт шлюза, сравнение с Zigbee, отчёт о происхождении кода |
+| `CHANGES.t.md` | Как вносятся изменения: история заливок и как её проверить (англ.) |
 | `INDEX.t.json`, `INDEX.t.md`, `SHA256SUMS` | ‡ Индекс папки и хеши файлов |
 | `tools/tmd.py` | ‡ Проверка хвостов `.t.md` (`chk`), только стандартная библиотека Python |
 | `history/Notebook_OnePearl_v0.1.html` | Первый прототип дизайна с минимальной логикой; исторический документ, не правится |
@@ -42,4 +43,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Атомарный копирайт по частям: SCRIPT — Apache-2.0, PROTOCOL — MIT, FORMAT — CC-BY-4.0, TDM — EXPLICIT_ATTRIBUTION. Схема блока — `NB-esp32/copyright-atom.schema.json`, полные тексты лицензий — `NB-esp32/LICENSES/`.
 
 Copyright (c) 2026 A. Lunev. Записи и код, помеченные ‡, сделаны машиной (Claude, author_type AI) по заказу автора.
-<!--{"d2": ["README", "NB-KOOFR-INDEX", "PARADOX", "ATOM", "JRN-GRANT"], "d3": ["readme", "ru"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "ru", "title": "Notizbuch — открытые материалы", "ver": 7, "mod": "20261125112001000", "chk": "sha256:CD7BF83C64AD0CC3", "prev": "sha256:E472802E9ECA15C8"}}-->
+<!--{"d2": ["README", "NB-KOOFR-INDEX", "PARADOX", "ATOM", "JRN-GRANT"], "d3": ["readme", "ru"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "ru", "title": "Notizbuch — открытые материалы", "ver": 8, "mod": "20261125113650000", "chk": "sha256:09707FDE629A8A45", "prev": "sha256:CD7BF83C64AD0CC3"}}-->

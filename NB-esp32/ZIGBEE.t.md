@@ -1,137 +1,137 @@
-# Атом и Zigbee
+# The atom and Zigbee
 
-Zigbee — целый стек: радио, сеть, безопасность, прикладной словарь. Атом `Id(a;b;c+t)` — формат записи поверх любой передачи. Они не соперники, а слои: Zigbee везёт байты по дому, атом делает из них запись, которая живёт дальше — в журнале, на Pi, в записной книжке. Zigbee подключается к нашей системе через шлюз-адаптер.
+Zigbee is a whole stack: radio, network, security, an application vocabulary. The atom `Id(a;b;c+t)` is a record format on top of any transport. They are not rivals but layers: Zigbee carries bytes around the house, the atom turns them into a record that lives on, in the journal, on the Pi, in the notebook. Zigbee connects to our system through an adapter gateway.
 
 ```
-датчик Zigbee ──802.15.4──> координатор ──адаптер──> Id(a;b;c+t) ──> Pi ──> .t.md
-датчик ESP32  ──ESP-NOW───> NB-gw ──────────────────> Id(a;b;c+t) ──> Pi ──> .t.md
+Zigbee sensor ──802.15.4──> coordinator ──adapter──> Id(a;b;c+t) ──> Pi ──> .t.md
+ESP32 sensor  ──ESP-NOW───> NB-gw ──────────────────> Id(a;b;c+t) ──> Pi ──> .t.md
 ```
 
-## Что есть что
+## What is what
 
-| | Zigbee | Атом `Id(a;b;c+t)` |
+| | Zigbee | Atom `Id(a;b;c+t)` |
 | --- | --- | --- |
-| Что это | Стек протоколов: физический уровень и MAC IEEE 802.15.4, сеть (mesh), безопасность, прикладной уровень, Zigbee Cluster Library (ZCL) [1][2] | Формат записи + протокол чтения (хвост с конца, `T.chk`) + минимальный скрипт |
-| Кто ведёт | Connectivity Standards Alliance (бывший Zigbee Alliance) [1][2] | A. Lunev; лицензии PROTOCOL MIT, FORMAT CC-BY-4.0 |
-| Радио | 2,4 ГГц, 250 кбит/с на канал [1][2] | Не задаёт. Сейчас ESP-NOW (1 Мбит/с по умолчанию [4]), UART к Pi; годится любой канал |
-| Размер | ‡ Кадр 802.15.4 до 127 Б, полезной нагрузки меньше (по стандарту 802.15.4, дословно не сверено) | ≤ 250 Б на ESP-NOW v1, ≤ 1470 Б на v2 [4]; ‡ примеры 66–121 Б |
-| Сеть | Mesh: координатор, роутеры, конечные устройства [2] | Не задаёт. Звезда: датчики → шлюз → Pi |
-| Смысл полей | ZCL: кластеры (температура, вкл/выкл, …) с номерами атрибутов [1][2] | Ключ + три поля + хвост; смысл — в словаре (VOCABULARY) |
-| Безопасность | 128-битные ключи, CCM* (шифрование и целостность), сетевой ключ и ключи связи, счётчик кадров [2][3] | `T.chk`: целостность, но **не** аутентичность. Шифрование и подпись — см. «Для безопасников» |
-| Время | ‡ Атрибуты Time в ZCL есть, но метка на каждом кадре не обязательна | Метку `ts` ставит шлюз, датчик время не знает |
-| Где живёт запись | В устройстве и хабе производителя; наружу — через API хаба | В тексте: хвост копируется вместе с записью и не теряется |
-| Сертификация | Zigbee 3.0: общая программа сертификации [1] | Нет; проверка — тесты и схема |
+| What it is | A protocol stack: IEEE 802.15.4 physical layer and MAC, network (mesh), security, application layer, Zigbee Cluster Library (ZCL) [1][2] | A record format + a reading protocol (tail from the end, `T.chk`) + a minimal script |
+| Who maintains it | Connectivity Standards Alliance (formerly Zigbee Alliance) [1][2] | A. Lunev aka SOLOMON ✶; licences PROTOCOL MIT, FORMAT CC-BY-4.0 |
+| Radio | 2.4 GHz, 250 kbit/s per channel [1][2] | Not set. Currently ESP-NOW (1 Mbit/s by default [4]), UART to the Pi; any channel will do |
+| Size | ‡ An 802.15.4 frame is up to 127 B, the payload less (per the 802.15.4 standard, not checked word for word) | ≤ 250 B on ESP-NOW v1, ≤ 1470 B on v2 [4]; ‡ examples 66–121 B |
+| Network | Mesh: coordinator, routers, end devices [2] | Not set. Star: sensors → gateway → Pi |
+| Meaning of fields | ZCL: clusters (temperature, on/off, …) with attribute numbers [1][2] | A key + three fields + a tail; the meaning is in the vocabulary (VOCABULARY) |
+| Security | 128-bit keys, CCM* (encryption and integrity), network key and link keys, frame counter [2][3] | `T.chk`: integrity but **not** authenticity. Encryption and signature: see "For security people" |
+| Time | ‡ ZCL has Time attributes, but a mark on every frame is not required | The gateway sets the mark `ts`; the sensor does not know the time |
+| Where the record lives | In the device and the vendor's hub; outward through the hub's API | In the text: the tail is copied together with the record and is not lost |
+| Certification | Zigbee 3.0: a common certification programme [1] | None; checking is done by tests and the schema |
 
-Главное отличие: Zigbee отвечает «как доставить команду лампе», атом — «как сохранить и проверить запись о том, что было». Zigbee заканчивается у хаба. Атом начинается у шлюза и доходит до файла, который человек держит у себя (compliance by design: данные в одном файле, переносимость, контроль).
+The main difference: Zigbee answers "how to deliver a command to a lamp", the atom answers "how to keep and check a record of what happened". Zigbee ends at the hub. The atom begins at the gateway and reaches the file the person keeps (compliance by design: data in one file, portability, control).
 
-### Matter, Thread, MQTT кратко
+### Matter, Thread, MQTT in brief
 
-‡ Машинная справка, по источникам в этой сессии не сверялась.
+‡ Machine reference, not checked against sources in this session.
 
-| | Что это | Как стыкуется с атомом |
+| | What it is | How it meets the atom |
 | --- | --- | --- |
-| Thread | IPv6-mesh поверх того же IEEE 802.15.4, без прикладного словаря | Транспорт, как Zigbee: адаптер на пограничном маршрутизаторе |
-| Matter | Прикладной уровень CSA поверх IP (Thread, Wi-Fi, Ethernet), модель данных выросла из ZCL | Адаптер переводит кластер/атрибут в `Id(a;b;c+t)`; хвост сохраняет исходные номера |
-| MQTT | Брокер публикация/подписка поверх TCP, полезная нагрузка любая | Атом кладётся в сообщение как есть: тема = `Id`, тело = строка атома. Самая короткая стыковка |
+| Thread | IPv6 mesh on the same IEEE 802.15.4, without an application vocabulary | Transport, like Zigbee: an adapter on the border router |
+| Matter | The CSA application layer on top of IP (Thread, Wi-Fi, Ethernet); its data model grew out of ZCL | An adapter turns cluster/attribute into `Id(a;b;c+t)`; the tail keeps the original numbers |
+| MQTT | A publish/subscribe broker on top of TCP, any payload | The atom goes into the message as it is: topic = `Id`, body = the atom string. The shortest fit |
 
-### Адаптер Zigbee → атом
+### Zigbee → atom adapter
 
-‡ Машинное предложение, не решение.
+‡ Machine proposal, not a decision.
 
 ```
-Id = адрес устройства или имя из словаря
-a  = значение атрибута
-b  = кластер:атрибут (связь со словарём ZCL)
-c  = теги
+Id = device address or a name from the vocabulary
+a  = attribute value
+b  = cluster:attribute (link to the ZCL vocabulary)
+c  = tags
 t  = {"ts", "src":"zigbee", "ieee":…, "lqi":…}
 ```
 
-Пример: `T-kitchen(21.5;0x0402:0x0000;temp+{"src":"zigbee","ts":"20261124031000000"})` — кластер 0x0402 (Temperature Measurement) ‡ номер по ZCL, не сверен. Незнакомые ключи хвоста не теряются, поэтому всё, что знает Zigbee, едет дальше.
+Example: `T-kitchen(21.5;0x0402:0x0000;temp+{"src":"zigbee","ts":"20261124031000000"})`: cluster 0x0402 (Temperature Measurement), ‡ number per ZCL, not checked. Unknown tail keys are not lost, so everything Zigbee knows travels on.
 
-## Домохозяйства в Германии
+## Households in Germany
 
-Подтверждено (Bitkom Research по заказу Bitkom e.V., телефонный опрос, люди от 16 лет):
+Confirmed (Bitkom Research for Bitkom e.V., telephone survey, people aged 16 and over):
 
-- 2025: 48 % пользуются Smart-Home-приложениями (2022 — 43 %, 2023 — 44 %, 2024 — 46 %); n = 1 156 [5].
-- 2025: у 59 % пользователей шесть и больше приложений дома [5].
-- 2024: в среднем 7 Smart-Home-приложений у пользователя; треть (34 %) — по всему дому; n = 1 193 [6][7].
-- 2024: среди 65–74 лет пользуются 30 %, от 75 лет — 6 % [7].
+- 2025: 48 % use smart-home applications (2022: 43 %, 2023: 44 %, 2024: 46 %); n = 1,156 [5].
+- 2025: 59 % of users have six or more applications at home [5].
+- 2024: on average 7 smart-home applications per user; a third (34 %) across the whole home; n = 1,193 [6][7].
+- 2024: among people aged 65–74, 30 % use them; aged 75 and over, 6 % [7].
 
-Не подтверждено:
+Not confirmed:
 
-- ‡ «Около 6 устройств в среднем» — в найденных источниках Bitkom нет. Есть «7 приложений у пользователя» (2024), а приложение ≠ устройство.
-- ‡ «Продвинутые до 35+ устройств» — ни у Bitkom, ни в открытом доступе не найдено. Statista (платная) не проверялась.
+- ‡ "About 6 devices on average" is not in the Bitkom sources found. There is "7 applications per user" (2024), and an application ≠ a device.
+- ‡ "Advanced users with 35+ devices" was found neither at Bitkom nor in open sources. Statista (paid) was not checked.
 
-Что это значит для нас:
+What this means for us:
 
-- Половина домов уже смешанная: несколько производителей, несколько приложений. Адаптер и общий формат записи здесь нужнее, чем ещё один стек.
-- ‡ 7 приложений даёт порядок величины: десятки датчиков на дом. Симуляция держит 20–30 датчиков на шлюз (см. ATOM.t.md, «Синтетический тест»), с запасом.
-- Пожилые пользуются мало (6 % от 75 лет). Это наша целевая группа: большие кнопки, короткие подписи, данные в одном файле у семьи, а не в облаке производителя.
+- Half of homes are already mixed: several vendors, several applications. An adapter and a common record format are more needed here than yet another stack.
+- ‡ 7 applications gives the order of magnitude: tens of sensors per home. The simulation holds 20–30 sensors per gateway (see ATOM.t.md, "Synthetic test"), with margin.
+- Older people use it little (6 % aged 75 and over). This is our target group: big buttons, short labels, data in one file kept by the family, not in the vendor's cloud.
 
-## Для безопасников
+## For security people
 
-‡ Раздел машинный. Проверено на хосте: `script/sec_check.py`, вывод `script/sec_check.txt`. На ESP32 не запускалось: ESP32 подтверждена только симуляцией.
+‡ Machine-written section. Checked on the host: `script/sec_check.py`, output `script/sec_check.txt`. Not run on an ESP32: the ESP32 is confirmed only by simulation.
 
-### Телеметрия и журнал шлюза
+### Telemetry and the gateway log
 
-| Что | Где | Что внутри | Кто видит |
+| What | Where | What is inside | Who sees it |
 | --- | --- | --- | --- |
-| Данные | очередь в RAM шлюза (64 пакета) → UART → Pi | пакет как пришёл + `ts` (или `ts_gw`), опционально `src` | любой с доступом к Pi или к проводу |
-| LOG `•` | тот же провод, после данных | причина, `ts`, `raw` — пакет целиком, `src` — MAC датчика | то же |
-| stat | раз в 60 с | счётчики rx, ok, bad, chk_ok, chk_bad, drop_q, inq, `ts` | то же |
-| boot | при старте | MAC шлюза, размер очереди | то же |
+| Data | queue in the gateway's RAM (64 packets) → UART → Pi | the packet as it came + `ts` (or `ts_gw`), optionally `src` | anyone with access to the Pi or the wire |
+| LOG `•` | the same wire, after the data | reason, `ts`, `raw` (the whole packet), `src` (the sensor's MAC) | the same |
+| stat | every 60 s | counters rx, ok, bad, chk_ok, chk_bad, drop_q, inq, `ts` | the same |
+| boot | at start | the gateway's MAC, queue size | the same |
 
-- На самом шлюзе ничего не хранится: после перезагрузки очередь пуста. Журнал существует только на Pi.
-- Метка `ts` — время шлюза. До команды `now` с Pi она имеет вид `boot+<мс>`. Часы ставит Pi строкой без подписи.
-- В LOG MAC датчика пишется всегда, даже при `src:false`. ‡ MAC устройства в доме может считаться персональными данными (GDPR): привязан к домохозяйству. Нужно решить, хранить ли его или хэш.
-- Ни данные, ни журнал не шифруются. UART — провод внутри корпуса, не эфир.
+- Nothing is stored on the gateway itself: after a restart the queue is empty. The log exists only on the Pi.
+- The mark `ts` is the gateway's time. Until the `now` command from the Pi it looks like `boot+<ms>`. The Pi sets the clock with an unsigned line.
+- The sensor's MAC is always written in LOG, even with `src:false`. ‡ A device MAC in a home may count as personal data (GDPR): it is tied to the household. It must be decided whether to keep it or a hash.
+- Neither the data nor the log is encrypted. UART is a wire inside the case, not the air.
 
-### Угрозы и что есть сейчас
+### Threats and what exists now
 
-| Угроза | Сейчас в `script/` | Проверка |
+| Threat | Now in `script/` | Check |
 | --- | --- | --- |
-| Перехват в эфире | Открыто. ESP-NOW без ключа не шифруется [4], скрипт ключи не ставит | — |
-| Подмена отправителя | Открыто. Шлюз принимает пакет от любого MAC и с любым `Id`; MAC легко подделать | `sec_check`: чужой `Id` с чужого MAC принят |
-| Подмена содержимого | Открыто для злоумышленника. `T.chk` без ключа: подделал значение — пересчитал `chk` | `sec_check`: поддельный пакет с верным `chk` принят |
-| Пакет без `chk` | Принимается: `chk` необязателен | `sec_check`: принят |
-| Повтор пакета | Открыто. Шлюз ставит новую `ts`, повтор выглядит свежим. В симуляции у пакетов есть счётчик `n`, но шлюз его не проверяет | `sec_check`: повтор принят |
-| DoS на очередь | Частично. Память ограничена (64), падения нет, потери считаются (`drop_q`). Но нет лимита на отправителя: один источник мусора забивает очередь LOG-атомами, и честный пакет отбрасывается | `sec_check`: 100 мусорных → очередь 64, честный отброшен |
-| Глушение эфира | Не решается протоколом (у Zigbee тоже) | — |
-| Физический доступ | Открыто. Строка в UART меняет конфиг без пароля: `chk:off`, `max`, канал. MicroPython-файлы читаются с флеша | `sec_check`: `chk` выключен с провода |
-| Порча пакета в пути | Закрыто: `T.chk`, размер ≤ 250 Б, UTF-8, разбор хвоста с конца; неверное не исправляется и не пересылается | тесты 39/39 |
-| Инъекция через LOG | Закрыто: исходный пакет экранируется в JSON и не ломает строку | тесты 39/39 |
+| Interception in the air | Open. ESP-NOW is not encrypted without a key [4]; the script sets no keys | — |
+| Sender spoofing | Open. The gateway accepts a packet from any MAC and with any `Id`; a MAC is easy to fake | `sec_check`: a foreign `Id` from a foreign MAC is accepted |
+| Content tampering | Open to an attacker. `T.chk` has no key: change the value, recompute `chk` | `sec_check`: a forged packet with a correct `chk` is accepted |
+| Packet without `chk` | Accepted: `chk` is optional | `sec_check`: accepted |
+| Packet replay | Open. The gateway sets a new `ts`, so a replay looks fresh. In the simulation packets carry a counter `n`, but the gateway does not check it | `sec_check`: replay accepted |
+| DoS on the queue | Partly. Memory is limited (64), nothing crashes, losses are counted (`drop_q`). But there is no limit per sender: one source of junk fills the queue with LOG atoms, and an honest packet is dropped | `sec_check`: 100 junk → queue 64, honest one dropped |
+| Jamming the air | Not solvable by a protocol (nor for Zigbee) | — |
+| Physical access | Open. A line on UART changes the configuration without a password: `chk:off`, `max`, channel. MicroPython files can be read from flash | `sec_check`: `chk` switched off from the wire |
+| Corruption in transit | Closed: `T.chk`, size ≤ 250 B, UTF-8, tail parsed from the end; wrong packets are not corrected and not forwarded | tests 38/38 |
+| Injection through LOG | Closed: the original packet is escaped in JSON and does not break the line | tests 38/38 |
 
-### Что даёт `T.chk`
+### What `T.chk` gives
 
-`T.chk` = sha256 канонического JSON, первые 16 hex. Это **целостность, но не аутентичность**: ловит случайную порчу и обрезку при передаче и копировании, но не злоумышленника — ключа нет, пересчитать может любой. 64 бита хэша от случайной порчи хватает с запасом, от подбора коллизии — нет (‡ ~2³² попыток по парадоксу дней рождения). Для доказательства «кто написал» нужна подпись.
+`T.chk` = SHA-256 of the canonical JSON, first 16 hex digits. This is **integrity, not authenticity**: it catches accidental corruption and truncation in transfer and copying, but not an attacker: there is no key, anyone can recompute it. 64 bits of hash are more than enough against accidental corruption, but not against a collision search (‡ about 2³² attempts by the birthday paradox). Proof of "who wrote it" needs a signature.
 
-### Что добавить
+### What to add
 
-‡ Машинное предложение по порядку пользы.
+‡ Machine proposal, in order of usefulness.
 
-1. **Ключ на устройство + подпись в хвосте.** `T.sig` = HMAC-SHA256 (ключ датчика) от тех же полей, что `chk`. Шлюз проверяет по таблице «Id → ключ». Метка `ts` добавляется после подписи и в неё не входит. Годится для любого транспорта, в том числе для адаптера Zigbee и MQTT.
-2. **Счётчик против повтора.** `T.n` растёт на каждом пакете и входит в подпись; шлюз помнит последний `n` каждого `Id` и отбрасывает старые в LOG (`replay`). Счётчик датчик хранит в RTC-памяти/флеше.
-3. **Шифрование ESP-NOW.** CCMP с ключом LMK на пару устройств [4]. Ограничение: зашифрованных пиров не больше 17, по умолчанию 7 (`CONFIG_ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM`), широковещание не шифруется [4]. Для 20–30 датчиков на один шлюз этого не хватает — значит, шифрование в эфире только для части датчиков или на уровне приложения, а подпись (п. 1) обязательна для всех.
-4. **Лимит скорости на отправителя.** Ведро токенов на MAC/`Id`; LOG от одного источника — не чаще раза в N секунд, остальное только в счётчик. Тогда мусор не вытесняет честные пакеты.
-5. **Защита управления.** Строки управления с Pi тоже с HMAC (ключ шлюза) или только при загрузке; `chk:off` и `max` не менять на ходу.
-6. **Железо.** ‡ Flash encryption и secure boot ESP32 (ESP-IDF) — при переходе с MicroPython на C; ключи не в открытом `config.t`.
-7. **Меньше данных в журнале.** `src` хранить как хэш, `raw` в LOG обрезать; срок хранения журнала на Pi задать в хвосте конфига.
+1. **A key per device + a signature in the tail.** `T.sig` = HMAC-SHA256 (the sensor's key) over the same fields as `chk`. The gateway checks it against an "Id → key" table. The mark `ts` is added after signing and is not part of it. Works for any transport, including the Zigbee and MQTT adapters.
+2. **A counter against replay.** `T.n` grows with every packet and is part of the signature; the gateway remembers the last `n` of each `Id` and drops older ones to LOG (`replay`). The sensor keeps the counter in RTC memory/flash.
+3. **ESP-NOW encryption.** CCMP with an LMK key per pair of devices [4]. Limit: at most 17 encrypted peers, 7 by default (`CONFIG_ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM`); broadcast is not encrypted [4]. For 20–30 sensors per gateway this is not enough, so encryption in the air only for some sensors or at application level, while the signature (item 1) is required for all.
+4. **A rate limit per sender.** A token bucket per MAC/`Id`; LOG from one source at most once every N seconds, the rest only in the counter. Then junk does not push out honest packets.
+5. **Protecting control.** Control lines from the Pi also with HMAC (the gateway's key) or only at boot; `chk:off` and `max` not changeable on the fly.
+6. **Hardware.** ‡ ESP32 flash encryption and secure boot (ESP-IDF) when moving from MicroPython to C; keys not in the open `config.t`.
+7. **Less data in the log.** Keep `src` as a hash, trim `raw` in LOG; set the log retention period on the Pi in the configuration tail.
 
-Для сравнения: в Zigbee п. 1–3 уже встроены в стек (ключи, CCM*, счётчик кадров) [2][3]. У нас их делает атом, поэтому защита едет вместе с записью через любой транспорт и проверяется и на Pi, и в файле годы спустя.
+For comparison: in Zigbee items 1–3 are already built into the stack (keys, CCM*, frame counter) [2][3]. For us the atom does them, so protection travels with the record over any transport and can be checked on the Pi and in the file years later.
 
-## Источники
+## Sources
 
 1. Silicon Labs, Zigbee Fundamentals, Overview: https://docs.silabs.com/zigbee/8.2.1/zigbee-fundamentals/01-overview
 2. Wikipedia, Zigbee: https://en.wikipedia.org/wiki/Zigbee
-3. CSA, Zigbee Specification, Revision 23, Doc. 05-3474-23, 15.03.2023 (разделы «Network Frame Counter Requirements», Annex A «CCM* Mode of Operation»): https://csa-iot.org/wp-content/uploads/2023/04/05-3474-23-csg-zigbee-specification-compressed.pdf
+3. CSA, Zigbee Specification, Revision 23, Doc. 05-3474-23, 15.03.2023 (sections "Network Frame Counter Requirements", Annex A "CCM* Mode of Operation"): https://csa-iot.org/wp-content/uploads/2023/04/05-3474-23-csg-zigbee-specification-compressed.pdf
 4. Espressif, ESP-IDF, ESP-NOW: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html
-5. Bitkom, «Knapp die Hälfte der Deutschen nutzt Smart-Home-Geräte», 15.12.2025: https://www.bitkom.org/Presse/Presseinformation/Haelfte-nutzt-Smart-Home-Geraete
-6. Bitkom, «IFA-Start: Smart-Home-Anwendungen bald in noch mehr Haushalten», 06.09.2024: https://www.bitkom.org/Presse/Presseinformation/IFA-Start-Smart-Home-Anwendungen-bald-in-noch-mehr-Haushalten
+5. Bitkom, "Knapp die Hälfte der Deutschen nutzt Smart-Home-Geräte", 15.12.2025: https://www.bitkom.org/Presse/Presseinformation/Haelfte-nutzt-Smart-Home-Geraete
+6. Bitkom, "IFA-Start: Smart-Home-Anwendungen bald in noch mehr Haushalten", 06.09.2024: https://www.bitkom.org/Presse/Presseinformation/IFA-Start-Smart-Home-Anwendungen-bald-in-noch-mehr-Haushalten
 7. Bitkom Research, Smart Home 2024 (Charts), 22.08.2024: https://bitkom.org/sites/main/files/2024-08/240822-Bitkom-Charts-Smart-Home-2024.pdf
 
-## Копирайт
+## Copyright
 
-Copyright (c) 2026 A. Lunev. Текст написан машиной (‡) по заказу и словам автора, поэтому author_type HY; после правок автора может стать HU.
+Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). The text was written by the machine (‡) on the author's request and from the author's words, so author_type is HY; after the author's edits it may become HU.
 
 ```json
 {
@@ -148,4 +148,4 @@ Copyright (c) 2026 A. Lunev. Текст написан машиной (‡) по
   }
 }
 ```
-<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 3, "mod": "20261125002107000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "Атом и Zigbee", "chk": "sha256:8B2E3AC577DED4BE", "prev": "sha256:413431371E79EA57"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 4, "mod": "20261125190000000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "The atom and Zigbee", "prev": "sha256:8B2E3AC577DED4BE", "lang": "en", "chk": "sha256:F5BAA58F37B0ACB3"}}-->

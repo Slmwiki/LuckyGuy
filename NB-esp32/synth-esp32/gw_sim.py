@@ -1,32 +1,32 @@
 #!/usr/bin/env python3
 # ‡ Machine-written code (simulation, not a hardware measurement).
-# Author: Claude (Anthropic AI model), author_type AI; commissioned by A. Lunev.
+# Author: Claude (Anthropic AI model), author_type AI; commissioned by A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 A. Lunev
-"""gw_sim.py — дискретно-событийная СИМУЛЯЦИЯ шлюза ESP32 под нагрузкой N датчиков.
+# Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)
+"""gw_sim.py: discrete-event SIMULATION of an ESP32 gateway under the load of N sensors.
 
-Это не измерение на железе и не эмуляция. Модель собрана из:
-  * паспортных данных ESP32 (ESP32 Series Datasheet v5.3) и значений по умолчанию ESP-IDF v5.4.2
-    (Kconfig, esp_now.h, esp_wifi.h) — см. SPEC ниже, у каждого числа указан источник;
-  * стандартных таймингов IEEE 802.11 (DSSS 1 Мбит/с и ERP-OFDM 2,4 ГГц);
-  * ДОПУЩЕНИЙ о стоимости обработки пакета на CPU шлюза (в паспорте их нет) — задаются профилем
-    и прогоняются диапазоном.
+This is not a measurement on hardware and not an emulation. The model is built from:
+  * ESP32 datasheet values (ESP32 Series Datasheet v5.3) and ESP-IDF v5.4.2 defaults
+    (Kconfig, esp_now.h, esp_wifi.h): see SPEC below, every number names its source;
+  * standard IEEE 802.11 timings (DSSS 1 Mbit/s and ERP-OFDM 2.4 GHz);
+  * ASSUMPTIONS about the CPU cost of processing a packet on the gateway (not in the datasheet): set by a profile
+    and run over a range.
 
-Цепочка: датчики --(ESP-NOW, общий канал, DCF с коллизиями и повторами)--> радио ESP32
-  -> RX-буферы Wi-Fi -> Wi-Fi task (recv cb) -> очередь приложения -> задача шлюза
-  (проверка формата Id(a;b;c+t), метка времени в хвост, пачка) -> TX-очередь Wi-Fi
-  --(Wi-Fi STA, тот же канал, та же DCF)--> точка доступа -> Raspberry Pi.
+Chain: sensors --(ESP-NOW, shared channel, DCF with collisions and retries)--> ESP32 radio
+  -> Wi-Fi RX buffers -> Wi-Fi task (recv cb) -> application queue -> gateway task
+  (format check Id(a;b;c+t), time mark into the tail, batch) -> Wi-Fi TX queue
+  --(Wi-Fi STA, same channel, same DCF)--> access point -> Raspberry Pi.
 
-Только стандартная библиотека Python 3. Детерминировано по seed.
+Python 3 standard library only. Deterministic for a given seed.
 """
 import argparse, heapq, json, math, random, re, sys
 from collections import deque
 
-# ---------------------------------------------------------------- паспорт / ESP-IDF
+# ---------------------------------------------------------------- datasheet / ESP-IDF
 SPEC = {
-    "cpu": "2x Xtensa LX6, до 240 МГц (ESP32 Series Datasheet v5.3)",
+    "cpu": "2x Xtensa LX6, up to 240 MHz (ESP32 Series Datasheet v5.3)",
     "sram_kb": 520,            # Datasheet v5.3: 520 KB on-chip SRAM
-    "wifi": "802.11 b/g/n, 2.4 ГГц, до 150 Мбит/с (Datasheet v5.3)",
+    "wifi": "802.11 b/g/n, 2.4 GHz, up to 150 Mbit/s (Datasheet v5.3)",
     "espnow_default_rate_mbps": 1,       # ESP-IDF esp_now.rst: default bit rate is 1 Mbps
     "espnow_max_data_v1": 250,           # esp_now.h ESP_NOW_MAX_DATA_LEN
     "espnow_max_data_v2": 1470,          # esp_now.h ESP_NOW_MAX_DATA_LEN_V2
@@ -40,10 +40,10 @@ SPEC = {
     "udp_frame_overhead": 24 + 4 + 8 + 20 + 8,  # 802.11 hdr+FCS, LLC/SNAP, IPv4, UDP = 64 B
 }
 
-# IEEE 802.11 тайминги (мкс). DSSS: long preamble 192 мкс; OFDM: preamble 20 мкс, symbol 4 мкс,
-# signal extension 6 мкс (2,4 ГГц). ACK 14 B.
+# IEEE 802.11 timings (us). DSSS: long preamble 192 us; OFDM: preamble 20 us, symbol 4 us,
+# signal extension 6 us (2.4 GHz). ACK 14 B.
 def phy(name):
-    if name == "eth100":  # проводной аплинк (ESP32 имеет Ethernet MAC, Datasheet v5.3): без эфира
+    if name == "eth100":  # wired uplink (the ESP32 has an Ethernet MAC, Datasheet v5.3): no air
         return dict(name=name, kind="eth", rate=100, slot=0, sifs=0, cwmin=0, cwmax=0)
     if name == "dsss1":
         return dict(name=name, kind="dsss", rate=1, slot=20, sifs=10, cwmin=31, cwmax=1023)
@@ -52,7 +52,7 @@ def phy(name):
 
 def airtime(p, nbytes):
     if p["kind"] == "eth":
-        return (nbytes + 38) * 8 / p["rate"]  # преамбула+IFG+заголовок Ethernet
+        return (nbytes + 38) * 8 / p["rate"]  # preamble + IFG + Ethernet header
     if p["kind"] == "dsss":
         return 192 + nbytes * 8 / p["rate"]
     return 20 + math.ceil((16 + 6 + 8 * nbytes) / (4 * p["rate"])) * 4 + 6
@@ -64,7 +64,7 @@ def ack_time(p):
 
 RETRY_LIMIT = 7  # dot11ShortRetryLimit
 
-# ---------------------------------------------------------------- пакеты атома
+# ---------------------------------------------------------------- atom packets
 ATOM_RE = re.compile(r'^([^()]+)\(([^;]*);([^;]*);([^+]*)\+(\{.*\})\)$')
 KINDS = [("temp", "C"), ("hum", "pct"), ("lux", "lx"), ("co2", "ppm"), ("door", "bool")]
 
@@ -73,7 +73,7 @@ def make_packet(rng, sid, seq, lo, hi):
     val = f"{rng.uniform(0, 1000):.2f}"
     base = f'S{sid:02d}({k};{val};{unit}+{{"n":{seq},"v":1}})'
     target = rng.randint(lo, hi)
-    if len(base.encode()) < target:  # добираем до целевого размера полем конфига хвоста
+    if len(base.encode()) < target:  # pad to the target size with a config field in the tail
         pad = target - len(base.encode()) - len(',"cfg":""')
         if pad > 0:
             base = base[:-2] + ',"cfg":"' + "x" * pad + '"})'
@@ -82,18 +82,18 @@ def make_packet(rng, sid, seq, lo, hi):
 def gateway_stamp(pkt, ts):
     m = ATOM_RE.match(pkt)
     if not m:
-        return None  # • неверный пакет: в LOG, не пересылается
+        return None  # • invalid packet: goes to LOG, not forwarded
     return pkt[:-2] + f',"ts":"{ts}"' + "})"
 
-# ---------------------------------------------------------------- профили CPU (ДОПУЩЕНИЯ)
+# ---------------------------------------------------------------- CPU profiles (ASSUMPTIONS)
 CPU = {
-    # c_rx: Wi-Fi task + recv cb (копия в очередь); c_app: разбор + метка времени;
-    # c_send: вызов отправки (sendto/lwIP) на одну пачку. Мкс на 240 МГц. Не из паспорта.
+    # c_rx: Wi-Fi task + recv cb (copy into the queue); c_app: parse + time mark;
+    # c_send: send call (sendto/lwIP) per batch. Microseconds at 240 MHz. Not from the datasheet.
     "fast": dict(c_rx=30, c_app=30, c_send=120),
     "slow": dict(c_rx=150, c_app=300, c_send=600),
 }
 
-# ---------------------------------------------------------------- симулятор
+# ---------------------------------------------------------------- simulator
 class Sta:
     __slots__ = ("sid", "q", "cw", "att", "rem", "fire", "phy", "is_gw")
     def __init__(self, sid, p, is_gw=False):
@@ -128,7 +128,7 @@ def run(cfg):
                 abusy=False, batch=[], batch_bytes=0, blocked=None, txq_bytes=0)
     burst_ids = set()
 
-    # --- генерация нагрузки: одновременный старт (джиттер), пачка, затем периодика
+    # --- load generation: simultaneous start (jitter), a burst, then periodic
     pid = 0
     for s in sensors:
         t0 = rng.uniform(0, cfg["start_jitter_ms"] * 1e3)
@@ -163,7 +163,7 @@ def run(cfg):
         st["peak_tx_q"] = max(st["peak_tx_q"], len(gw.q))
         st["peak_bytes"] = max(st["peak_bytes"], mem_now())
 
-    # --- канал (упрощённая DCF: общий счётчик слотов, коллизия при совпадении слота)
+    # --- channel (simplified DCF: shared slot counter, collision when slots coincide)
     def new_backoff(s):
         s.rem = rng.randint(0, s.cw)
 
@@ -243,7 +243,7 @@ def run(cfg):
             if res == "ok":
                 s.att, s.cw = 0, s.phy["cwmin"]; new_backoff(s)
                 if s.is_gw:
-                    on_tx_end_gw_ok(now)  # место в TX-очереди освободилось
+                    on_tx_end_gw_ok(now)  # a place in the TX queue is free
                 else:
                     f = s.q.popleft(); st["tx_ok"] += 1
                     gw_radio_rx(f, now)
@@ -266,7 +266,7 @@ def run(cfg):
                 new_backoff(s)
         arm(now)
 
-    # --- шлюз
+    # --- gateway
     def gw_radio_rx(f, now):
         p = f["ids"][0]
         if gwst["rx_in_use"] >= cfg["rx_buf"]:
@@ -303,7 +303,7 @@ def run(cfg):
             gwst["abusy"] = False
 
     def on_a_done(now, p):
-        ts = f"{int(now):017d}"  # метка шлюза (в симуляции — модельное время, мкс)
+        ts = f"{int(now):017d}"  # gateway time mark (in the simulation: model time, us)
         out = gateway_stamp(pkts[p]["pkt"], ts)
         if out is None:
             st["drop_bad_format"] += 1; finish_burst(p, now); start_app(now); return
@@ -335,11 +335,11 @@ def run(cfg):
 
     def push_gw_tx(fr, now):
         if len(gw.q) >= cfg["tx_buf"]:
-            gwst["blocked"] = fr; return  # задача шлюза ждёт места (обратное давление)
+            gwst["blocked"] = fr; return  # the gateway task waits for space (back pressure)
         gwst["txq_bytes"] += fr["air"]; enqueue_mac(gw, fr, now); note_mem()
         if not gwst["abusy"]: start_app(now)
 
-    # --- цикл событий
+    # --- event loop
     H = {"tx": on_tx, "tx_end": on_tx_end, "w_done": on_w_done, "a_done": on_a_done,
          "s_done": on_s_done, "eth_end": on_eth_end}
     tlast = 0

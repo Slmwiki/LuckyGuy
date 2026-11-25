@@ -1,41 +1,41 @@
-# ‡ Индекс публичной папки
+# ‡ Index of the public folder
 
-Машинный индекс — `INDEX.t.json` (пути, размеры, sha256, версии и `chk` из хвостов). sha256 — от файла целиком, как он лежит в репозитории; проверка одной командой: `sha256sum -c SHA256SUMS`. Эта страница — его человеческая копия. Индекс собирает скрипт; руками не правится.
+The machine index is `INDEX.t.json` (paths, sizes, sha256, versions and `chk` from the tails). The sha256 is taken over the whole file as it lies in the repository; check in one command: `sha256sum -c SHA256SUMS`. This page is its copy for people. The index is built by a script (`python3 tools/pack.py index .`) and is not edited by hand.
 
-Индекс: ver 20, chk `sha256:622AC41B92792E58`.
+Index: ver 21, chk `sha256:C8F60D31EAF33E94`.
 
-| Файл | Байт | Версия | sha256 (первые 16) |
+| File | Bytes | Version | sha256 (first 16) |
 | --- | --- | --- | --- |
-| `CHANGES.t.md` | 2908 | 1 | 5202f855ce210ece |
-| `JRN-GRANT.t.md` | 59732 | 82 | e99da3d49c0d51f1 |
+| `CHANGES.t.md` | 3611 | 2 | 29ff9e03c56d3b73 |
+| `GLOSSARY.t.md` | 12780 | 10 | 9673183195fa78f2 |
+| `JRN-GRANT.t.md` | 43776 | 83 | c09934f29d48b44e |
+| `PACK.t.md` | 6050 | 5 | 8dd4cfc4e843f50a |
 | `PARADOX-EN.t.md` | 9901 | 2 | 99dda3fbe823210f |
-| `PARADOX.t.md` | 17823 | 2 | 1e698a49db0f9a7c |
-| `README-RU.t.md` | 6254 | 8 | 923ec3d192f55cd2 |
-| `README.md` | 608 | — | a6665b63a77a3763 |
-| `README.t.md` | 5717 | 9 | e6c48bd43feb40da |
+| `README.md` | 660 | 3 | 1f2a3baba361690d |
+| `README.t.md` | 6890 | 10 | 97d95d026b743281 |
 | `SO_avatar_1024.jpg` | 142011 | — | 506ba738ddab1e34 |
-| `NB-esp32/ATOM.t.md` | 24993 | 21 | 5169f845973c7ae5 |
-| `NB-esp32/PROVENANCE.t.md` | 11452 | 7 | d28a4e7a261acfcb |
-| `NB-esp32/README.t.md` | 3529 | 3 | b1f10a53d69e3157 |
-| `NB-esp32/ZIGBEE.t.md` | 17214 | 3 | 37f09f4496cd17e3 |
+| `NB-esp32/ATOM.t.md` | 19060 | 22 | e84e5a22690140d2 |
+| `NB-esp32/PROVENANCE.t.md` | 8415 | 8 | 9fddd5e55a727a5c |
+| `NB-esp32/README.t.md` | 2804 | 4 | 80c6c748b7b1414f |
+| `NB-esp32/ZIGBEE.t.md` | 12283 | 4 | a08eecaebea17842 |
 | `NB-esp32/copyright-atom.schema.json` | 2713 | — | 94fe44fb7d1c229f |
 | `NB-esp32/LICENSES/Apache-2.0.txt` | 10280 | — | 074e6e32c86a4c0e |
 | `NB-esp32/LICENSES/CC-BY-4.0.txt` | 17023 | — | d557539df68e771c |
 | `NB-esp32/LICENSES/MIT.txt` | 1065 | — | 8f9021adf7e84f7c |
-| `NB-esp32/script/README.t.md` | 7968 | 3 | 6cc0e28e3fbbe1c8 |
+| `NB-esp32/script/README.t.md` | 6426 | 4 | 242af2e57b1e52de |
 | `NB-esp32/script/config.t` | 148 | — | 33941fa1a3f77db9 |
 | `NB-esp32/script/main.py` | 2992 | — | 299e54629df178fe |
 | `NB-esp32/script/nbgw.py` | 8091 | — | 11b7bcf29ff8eea2 |
 | `NB-esp32/script/sec_check.py` | 1255 | — | 395ee06cfad5fcf4 |
 | `NB-esp32/script/sec_check.txt` | 215 | — | d8972ff552ac732c |
 | `NB-esp32/script/test_nbgw.py` | 6736 | — | a532aaaf9ca50472 |
-| `NB-esp32/script/test_result.txt` | 1461 | — | 8b800a8b26b13607 |
-| `NB-esp32/synth-esp32/README.t.md` | 2427 | 2 | 424109b44d759fab |
-| `NB-esp32/synth-esp32/gw_sim.py` | 17766 | — | e13caad62d9848c5 |
-| `NB-esp32/synth-esp32/results.json` | 38505 | — | 16da19278ee7ac03 |
-| `NB-esp32/synth-esp32/results.md` | 11003 | — | eed3051b953f9014 |
-| `NB-esp32/synth-esp32/run_tests.py` | 9609 | — | a346999da1d2272b |
+| `NB-esp32/script/test_result.txt` | 1411 | — | 2c27ab6813ec2630 |
+| `NB-esp32/synth-esp32/README.t.md` | 1950 | 3 | 1e07046fee08156c |
+| `NB-esp32/synth-esp32/gw_sim.py` | 16881 | — | 4dc89d9f5d223df7 |
+| `NB-esp32/synth-esp32/results.json` | 38496 | — | 0c9601bf0374465e |
+| `NB-esp32/synth-esp32/results.md` | 8499 | 1 | 4f0240b1674bcd16 |
+| `NB-esp32/synth-esp32/run_tests.py` | 8501 | — | 41305b2e29f94fbb |
 | `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
-| `tools/tmd.py` | 3038 | — | c807d3ea6d764595 |
-
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 20, "mod": "20261125113653000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Индекс публичной папки", "chk": "sha256:DFBCC66FFB4D552E"}}-->
+| `tools/pack.py` | 10812 | — | eb3e38c4a38fa8b0 |
+| `tools/tmd.py` | 2941 | — | ebc0d79c4a99cd23 |
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 21, "mod": "20261125191243000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:DFBCC66FFB4D552E", "lang": "en", "chk": "sha256:B721FCEA6C789445"}}-->

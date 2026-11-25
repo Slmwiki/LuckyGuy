@@ -1,8 +1,8 @@
 {
  "spec": {
-  "cpu": "2x Xtensa LX6, до 240 МГц (ESP32 Series Datasheet v5.3)",
+  "cpu": "2x Xtensa LX6, up to 240 MHz (ESP32 Series Datasheet v5.3)",
   "sram_kb": 520,
-  "wifi": "802.11 b/g/n, 2.4 ГГц, до 150 Мбит/с (Datasheet v5.3)",
+  "wifi": "802.11 b/g/n, 2.4 GHz, up to 150 Mbit/s (Datasheet v5.3)",
   "espnow_default_rate_mbps": 1,
   "espnow_max_data_v1": 250,
   "espnow_max_data_v2": 1470,

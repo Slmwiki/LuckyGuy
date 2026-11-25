@@ -2,7 +2,7 @@
  "id": "NB-KOOFR-INDEX",
  "head": {
   "kind": "index",
-  "title": "Notizbuch: публичная папка (Koofr, Codeberg)",
+  "title": "Notizbuch: open materials (Codeberg; additional materials on Koofr)",
   "machine_mark": "‡",
   "tz": "Europe/Berlin",
   "share": "https://k00.fr/zmw8wn7q",
@@ -12,26 +12,50 @@
   "files": [
    {
     "path": "CHANGES.t.md",
-    "bytes": 2908,
-    "sha256": "5202f855ce210ece49a3cd783c4ff8dd3ba74222d09a22d3b71322beb1d1301c",
+    "bytes": 3611,
+    "sha256": "29ff9e03c56d3b7314135988c844470adaded8b8f0442c61928f0e39394c627c",
     "source": null,
     "title": "How changes are made",
-    "ver": 1,
-    "mod": "20261125113650000",
-    "chk": "sha256:A9AD0FDAE0EA0000",
+    "ver": 2,
+    "mod": "20261125193000000",
+    "chk": "sha256:CB2B38FA7A2CD99B",
     "owner": "HUMAN",
     "public": true
    },
    {
+    "path": "GLOSSARY.t.md",
+    "bytes": 12780,
+    "sha256": "9673183195fa78f284dfa07a618d340f6e7a27942989c7c04da597f80f01c3c2",
+    "source": null,
+    "title": "Glossary of project words",
+    "ver": 10,
+    "mod": "20261125193000000",
+    "chk": "sha256:D5215BD35992960D",
+    "owner": "SLM",
+    "public": true
+   },
+   {
     "path": "JRN-GRANT.t.md",
-    "bytes": 59732,
-    "sha256": "e99da3d49c0d51f12b4239f34197bdffdf2b96c2040828f0f188a2e8aefbfb74",
+    "bytes": 43776,
+    "sha256": "c09934f29d48b44ebc0831efd1c41b25cda9742da8b4872e253c0e0bd6776a25",
     "source": "journal/JRN-GRANT.t.md",
-    "title": "Журнал: заявка на гранты",
-    "ver": 82,
-    "mod": "20261125113431000",
-    "chk": "sha256:CE7A272413AAACE9",
+    "title": "Journal: grant applications",
+    "ver": 83,
+    "mod": "20261125190000000",
+    "chk": "sha256:5A52831DB81555BE",
     "owner": "HUMAN",
+    "public": true
+   },
+   {
+    "path": "PACK.t.md",
+    "bytes": 6050,
+    "sha256": "8dd4cfc4e843f50ab6ad6792f834d2d2fac5d964b4769e2faf2569a215b4b49c",
+    "source": null,
+    "title": "NotizBuch packet: what .t.json means",
+    "ver": 5,
+    "mod": "20261125193000000",
+    "chk": "sha256:61CEC2072D398CF5",
+    "owner": "SLM",
     "public": true
    },
    {
@@ -47,44 +71,26 @@
     "public": true
    },
    {
-    "path": "PARADOX.t.md",
-    "bytes": 17823,
-    "sha256": "1e698a49db0f9a7c3729dc4cb199b6cf341da3c78b5c45ce729859c22e15ac22",
-    "source": "journal/PARADOX.t.md",
-    "title": "Парадокс представления данных",
-    "ver": 2,
-    "mod": "20261125002107000",
-    "chk": "sha256:6266BB07B625CAA6",
-    "owner": "HUMAN",
-    "public": true
-   },
-   {
-    "path": "README-RU.t.md",
-    "bytes": 6254,
-    "sha256": "923ec3d192f55cd28d91089f0bf6dd058dd17acdf552e484fc520e67b4fa0cf4",
+    "path": "README.md",
+    "bytes": 660,
+    "sha256": "1f2a3baba361690ddb29655c8a790b15bd0ae08567e478630772a2e8e557ee3c",
     "source": null,
-    "title": "Notizbuch — открытые материалы",
-    "ver": 8,
-    "mod": "20261125113650000",
-    "chk": "sha256:09707FDE629A8A45",
+    "title": "Notizbuch: open materials (pointer)",
+    "ver": 3,
+    "mod": "20261125172800000",
+    "chk": "sha256:0760CD6CE5D135D2",
     "owner": "SLM",
     "public": true
    },
    {
-    "path": "README.md",
-    "bytes": 608,
-    "sha256": "a6665b63a77a376387c7f2fb07294c9ecae9f1e69541011c6ef7dd0917eb0305",
-    "source": null
-   },
-   {
     "path": "README.t.md",
-    "bytes": 5717,
-    "sha256": "e6c48bd43feb40dad476d189f0686074ff29fc9055f54d7a269ede5b17c949d1",
+    "bytes": 6890,
+    "sha256": "97d95d026b743281ea24fb698a813c99d577ddc135022d873c64224fbe3e846b",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 9,
-    "mod": "20261125113650000",
-    "chk": "sha256:89A4D66E6958349D",
+    "ver": 10,
+    "mod": "20261125173500000",
+    "chk": "sha256:2F695BA36F83BCAF",
     "owner": "SLM",
     "public": true
    },
@@ -96,47 +102,47 @@
    },
    {
     "path": "NB-esp32/ATOM.t.md",
-    "bytes": 24993,
-    "sha256": "5169f845973c7ae57efd885e1e5a9e456f2178cd07522fd9180f7ba68cdf1890",
+    "bytes": 19060,
+    "sha256": "e84e5a22690140d2ba8243600c346a0994e7fb341672918628a3cf7e9f3b164b",
     "source": "NB-esp32/ATOM.t.md",
-    "title": "Атомарный пакет",
-    "ver": 21,
-    "mod": "20261125111941000",
-    "chk": "sha256:A708D0AFA655616D",
+    "title": "Atomic packet",
+    "ver": 22,
+    "mod": "20261125190000000",
+    "chk": "sha256:5B360DD30F5991CC",
     "owner": "HUMAN"
    },
    {
     "path": "NB-esp32/PROVENANCE.t.md",
-    "bytes": 11452,
-    "sha256": "d28a4e7a261acfcb4bb8bc69223a07c128a8fac9bdec86535cf67419f6cac41f",
+    "bytes": 8415,
+    "sha256": "9fddd5e55a727a5c79c7d3141f40b23578d89aa83446ecb6e4a61f8558f5406f",
     "source": "NB-esp32/PROVENANCE.t.md",
-    "title": "Происхождение кода",
-    "ver": 7,
-    "mod": "20261125002338000",
-    "chk": "sha256:D70E30D74B692FDC",
+    "title": "Provenance of the code",
+    "ver": 8,
+    "mod": "20261125190000000",
+    "chk": "sha256:A953987D6BF0BA7B",
     "owner": "SLM"
    },
    {
     "path": "NB-esp32/README.t.md",
-    "bytes": 3529,
-    "sha256": "b1f10a53d69e3157e130d575818bb17900c57b3f23efb9d46db387500fc4257f",
+    "bytes": 2804,
+    "sha256": "80c6c748b7b1414f7f56aacf4003950fc286cbd81eb068865adcf06985a62795",
     "source": "NB-esp32/README.t.md",
     "title": "NB-esp32",
-    "ver": 3,
-    "mod": "20261125002107000",
-    "chk": "sha256:F29C98F083EF0D67",
+    "ver": 4,
+    "mod": "20261125190000000",
+    "chk": "sha256:975B94BC537317B6",
     "owner": "SLM",
     "public": true
    },
    {
     "path": "NB-esp32/ZIGBEE.t.md",
-    "bytes": 17214,
-    "sha256": "37f09f4496cd17e36b2ad28ab23c5d336a6399ff27695f7bc021ff2bbe3c2f64",
+    "bytes": 12283,
+    "sha256": "a08eecaebea17842a081aec979e65febb4c83b356a2b92f21f94c794db7bbef5",
     "source": "NB-esp32/ZIGBEE.t.md",
-    "title": "Атом и Zigbee",
-    "ver": 3,
-    "mod": "20261125002107000",
-    "chk": "sha256:8B2E3AC577DED4BE",
+    "title": "The atom and Zigbee",
+    "ver": 4,
+    "mod": "20261125190000000",
+    "chk": "sha256:F5BAA58F37B0ACB3",
     "owner": "HUMAN"
    },
    {
@@ -165,13 +171,13 @@
    },
    {
     "path": "NB-esp32/script/README.t.md",
-    "bytes": 7968,
-    "sha256": "6cc0e28e3fbbe1c87615b7db8b09f3406574b2bcf524c744002adfc1b4010b05",
+    "bytes": 6426,
+    "sha256": "242af2e57b1e52de7312b501f75af7068f04453ee61b20a9caed3e6e7611a18b",
     "source": "NB-esp32/script/README.t.md",
-    "title": "NB-gateway: скрипт шлюза ESP32",
-    "ver": 3,
-    "mod": "20261125002107000",
-    "chk": "sha256:A8A79670D4285D50",
+    "title": "NB-gateway: the ESP32 gateway script",
+    "ver": 4,
+    "mod": "20261125190000000",
+    "chk": "sha256:509668D628316C24",
     "owner": "SLM",
     "public": true
    },
@@ -213,73 +219,83 @@
    },
    {
     "path": "NB-esp32/script/test_result.txt",
-    "bytes": 1461,
-    "sha256": "8b800a8b26b1360710491cb1552066afff5886b5096d7d89ec2419404c3fceba",
+    "bytes": 1411,
+    "sha256": "2c27ab6813ec2630ec13680ca3cafab99e45f661c06c37e69aa895a68775c58d",
     "source": "NB-esp32/script/test_result.txt"
    },
    {
     "path": "NB-esp32/synth-esp32/README.t.md",
-    "bytes": 2427,
-    "sha256": "424109b44d759fabcbda506f5ca9f9b38ccf3d967f20e1f09c82c716c4306325",
+    "bytes": 1950,
+    "sha256": "1e07046fee08156c17448a4a4c82ee7c03aef3e819ab25ec6a34e0b349d94efe",
     "source": "NB-esp32/synth-esp32/README.t.md",
-    "title": "Синтетический тест шлюза ESP32",
-    "ver": 2,
-    "mod": "20261125002107000",
-    "chk": "sha256:B0EE22C3F307382D",
+    "title": "Synthetic test of the ESP32 gateway",
+    "ver": 3,
+    "mod": "20261125190000000",
+    "chk": "sha256:217DA6568DA76924",
     "owner": "SLM",
     "public": true
    },
    {
     "path": "NB-esp32/synth-esp32/gw_sim.py",
-    "bytes": 17766,
-    "sha256": "e13caad62d9848c599b317dcb757f31658d9b6757a4e682ed9e898a6a7e5fe6f",
+    "bytes": 16881,
+    "sha256": "4dc89d9f5d223df77b9ddf7a13b76116105142fcbcbe6c01f46a9a5873f660ba",
     "source": "NB-esp32/synth-esp32/gw_sim.py"
    },
    {
     "path": "NB-esp32/synth-esp32/results.json",
-    "bytes": 38505,
-    "sha256": "16da19278ee7ac034ec5b763f36e344a36e780c2cd63a87f220300f2b2a2d01f",
+    "bytes": 38496,
+    "sha256": "0c9601bf0374465e8df628f717f3e06b0750904b911de0d15deda244e7b33104",
     "source": "NB-esp32/synth-esp32/results.json"
    },
    {
     "path": "NB-esp32/synth-esp32/results.md",
-    "bytes": 11003,
-    "sha256": "eed3051b953f9014b3c7a066ff1c70c9af03d13ca4352039fb444ce367688fd6",
-    "source": "NB-esp32/synth-esp32/results.md"
+    "bytes": 8499,
+    "sha256": "4f0240b1674bcd169b6436de3aa62b5882e057439b3ecd0a7cfb5209bf657504",
+    "source": "NB-esp32/synth-esp32/results.md",
+    "title": "Results of the synthetic test of the ESP32 gateway",
+    "ver": 1,
+    "chk": "sha256:89F871C633558271",
+    "owner": "SLM",
+    "public": true
    },
    {
     "path": "NB-esp32/synth-esp32/run_tests.py",
-    "bytes": 9609,
-    "sha256": "a346999da1d2272bba8c72e32ab569920956101efea6c60a5c34f7a5fa88db3c",
+    "bytes": 8501,
+    "sha256": "41305b2e29f94fbb10ecc158752ca5d335f8ef60f65b61f0c1306be6ef9cbc05",
     "source": "NB-esp32/synth-esp32/run_tests.py"
    },
    {
     "path": "history/Notebook_OnePearl_v0.1.html",
     "bytes": 37201,
     "sha256": "a1c855604898fa71acd5e67221587706aefeab745819ac4bc3fe377eb672cbd2",
-    "source": "history/Notebook_OnePearl_v0.1.html",
-    "desc": "Первый прототип дизайна с минимальной логикой (слова автора); исторический документ, не правится"
+    "source": "history/Notebook_OnePearl_v0.1.html"
+   },
+   {
+    "path": "tools/pack.py",
+    "bytes": 10812,
+    "sha256": "eb3e38c4a38fa8b0b61d93396361140251ef73a76785fa4cbadb0e9562ebc71f",
+    "source": null
    },
    {
     "path": "tools/tmd.py",
-    "bytes": 3038,
-    "sha256": "c807d3ea6d764595680bb6bfd54652276875ef76fcb51c2c3a9ddf5cca5e9fdb",
+    "bytes": 2941,
+    "sha256": "ebc0d79c4a99cd2394987e6a182c19f00c18ed4885919be19e1ec936e57292e0",
     "source": "tools/tmd.py"
    }
   ]
  },
  "foot": {
-  "build": "tools/koofr_build.py",
+  "build": "tools/pack.py index",
   "hash": "sha256 of the whole file as stored (raw bytes), lower-case hex, as printed by sha256sum; check: sha256sum -c SHA256SUMS",
-  "chk": "sha256 первых 16 hex от {id,head,body,foot} в этом порядке, без сортировки ключей, компактно, UTF-8"
+  "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 20,
-  "mod": "20261125113653000",
+  "ver": 21,
+  "mod": "20261125191243000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:622AC41B92792E58",
-  "prev": "sha256:F95CADC76C783791"
+  "chk": "sha256:C8F60D31EAF33E94",
+  "prev": "sha256:622AC41B92792E58"
  }
 }

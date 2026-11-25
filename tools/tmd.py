@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-# ‡ Хвост .t.md: прочитать, пересчитать chk, поднять версию.
-# Author: Claude (Anthropic AI model), author_type AI; commissioned by A. Lunev.
+# ‡ Tail of a .t.md file: read it, recompute chk, raise the version.
+# Author: Claude (Anthropic AI model), author_type AI; commissioned by A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 A. Lunev
+# Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)
 """Check: python3 tools/tmd.py check FILE.t.md ...  -> OK / MISMATCH / no tail (stdlib only).
 chk is an integrity check, not a signature: it does not protect against forgery.
-python3 tools/tmd.py FILE...  — пересчитать chk (и поднять ver, если текст изменился).
-Как модуль: retail(path, tail=None) — записать хвост (новый или существующий) с верным chk."""
+python3 tools/tmd.py FILE...  - recompute chk (and raise ver if the text changed).
+As a module: retail(path, tail=None) - write a tail (new or existing) with a correct chk."""
 import hashlib, json, os, sys
 from datetime import datetime, timezone, timedelta
 
 def split(text):
-    """Тело и хвост. Перевод строки перед <!-- принадлежит хвосту, в chk не входит."""
+    """Body and tail. The line break before <!-- belongs to the tail and is not part of chk."""
     t = text.rstrip()
     i = t.rfind("<!--{")
     if i < 0 or not t.endswith("}-->"):

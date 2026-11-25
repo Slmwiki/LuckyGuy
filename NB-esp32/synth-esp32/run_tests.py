@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # ‡ Machine-written code (simulation, not a hardware measurement).
-# Author: Claude (Anthropic AI model), author_type AI; commissioned by A. Lunev.
+# Author: Claude (Anthropic AI model), author_type AI; commissioned by A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 A. Lunev
-"""run_tests.py — прогон набора сценариев gw_sim.py (СИМУЛЯЦИЯ, не замер железа).
+# Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)
+"""run_tests.py: runs the gw_sim.py scenario set (SIMULATION, not a hardware measurement).
 
-Запуск:  python3 run_tests.py            -> results.json, results.md рядом со скриптом
-Каждая конфигурация прогоняется на SEEDS сидах; в таблицах: средние потери, худший p99/макс.
+Run:  python3 run_tests.py            -> results.json, results.md next to the script
+Each configuration runs on SEEDS seeds; tables show mean loss, worst p99/max.
 """
 import json, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gw_sim import run, DEFAULT, SPEC, CPU, phy, airtime, ack_time
 
 SEEDS = [1, 2, 3, 4, 5]
-ITEM_BYTES = 256  # элемент очереди приложения: буфер 250 B (ESP-NOW v1) + длина/метка
+ITEM_BYTES = 256  # application queue item: 250 B buffer (ESP-NOW v1) + length/mark
 
 def agg(cfg):
     rs = [run(dict(DEFAULT, **cfg, seed=s)) for s in SEEDS]
@@ -35,19 +35,19 @@ def agg(cfg):
 
 def where(d):
     top = max(d, key=d.get)
-    return "—" if d[top] == 0 else {"sensor_retry": "эфир (повторы датчика)", "rx_buf": "RX-буферы",
-            "app_q": "очередь шлюза", "uplink_retry": "эфир (аплинк)", "bad_format": "формат"}[top]
+    return "—" if d[top] == 0 else {"sensor_retry": "air (sensor retries)", "rx_buf": "RX buffers",
+            "app_q": "gateway queue", "uplink_retry": "air (uplink)", "bad_format": "format"}[top]
 
 def table(rows, cols):
     h = "| " + " | ".join(c[0] for c in cols) + " |\n|" + "---|" * len(cols) + "\n"
     return h + "".join("| " + " | ".join(str(c[1](r)) for c in cols) + " |\n" for r in rows)
 
-PHYS = {"dsss1": "1 Мбит/с (по умолч.)", "ofdm6": "6 Мбит/с", "ofdm24": "24 Мбит/с"}
-UPS = {"ofdm54": "Wi-Fi, тот же эфир", "eth100": "Ethernet"}
+PHYS = {"dsss1": "1 Mbit/s (default)", "ofdm6": "6 Mbit/s", "ofdm24": "24 Mbit/s"}
+UPS = {"ofdm54": "Wi-Fi, same air", "eth100": "Ethernet"}
 
 def main():
     out, md = {}, []
-    # аналитика по таймингам 802.11: эфирное время одного пакета датчика (без коллизий)
+    # analysis from 802.11 timings: air time of one sensor packet (no collisions)
     cap = {}
     for p in PHYS:
         P = phy(p); avg = (66 + 121) / 2 + SPEC["espnow_frame_overhead"]
@@ -55,27 +55,27 @@ def main():
         cap[p] = dict(us_per_pkt=round(t), max_pkt_s=round(1e6 / t))
     out["capacity_estimate"] = cap
 
-    # E1: канал x нагрузка, память шлюза фиксирована (очередь 6, RX 32, TX 32)
+    # E1: channel x load, gateway memory fixed (queue 6, RX 32, TX 32)
     e1 = []
     for up in ["ofdm54", "eth100"]:
         for p in PHYS:
             for r in [0, 1, 2, 5, 10, 20]:
                 e1.append(agg(dict(sensor_phy=p, uplink_phy=up, rate_hz=r)))
     out["E1_channel_x_load"] = e1
-    # E2: память шлюза при фиксированном канале (1 Мбит/с, аплинк по Wi-Fi)
+    # E2: gateway memory on a fixed channel (1 Mbit/s, uplink over Wi-Fi)
     e2 = []
     for r in [1, 5, 10]:
         for q in [6, 16, 64, 256, 1024]:
             e2.append(agg(dict(rate_hz=r, app_q=q)))
     out["E2_memory"] = e2
-    # E3: CPU-профиль (допущение) и пачки на пересылке
+    # E3: CPU profile (assumption) and batches on forwarding
     e3 = []
     for up in ["ofdm54", "eth100"]:
         for c in CPU:
             for b in [1, 20]:
                 e3.append(agg(dict(rate_hz=5, uplink_phy=up, cpu=c, batch_max=b, app_q=64)))
     out["E3_cpu_batch"] = e3
-    # E4: сверка с описанием Andrea: 20/30 датчиков по ~1 КБ (ESP-NOW v2 до 1470 B)
+    # E4: check against the owner's description: 20/30 sensors, ~1 KB each (ESP-NOW v2 up to 1470 B)
     e4 = []
     for up in ["ofdm54", "eth100"]:
         for n in [20, 30, 50]:
@@ -88,44 +88,44 @@ def main():
               open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"),
               ensure_ascii=False, indent=1)
 
-    L = lambda r: f'{r["loss_pct"]}' + (f' (до {r["loss_pct_max"]})' if r["loss_pct_max"] - r["loss_pct"] >= 1 else "")
-    md.append("# Результаты (симуляция, не замер железа)\n")
-    md.append("Эфирная ёмкость по таймингам 802.11, без коллизий (оценка по стандарту):\n")
+    L = lambda r: f'{r["loss_pct"]}' + (f' (up to {r["loss_pct_max"]})' if r["loss_pct_max"] - r["loss_pct"] >= 1 else "")
+    md.append("# Results (simulation, not a hardware measurement)\n")
+    md.append("Air capacity from 802.11 timings, no collisions (estimate from the standard):\n")
     md.append(table([dict(p=k, **v) for k, v in cap.items()],
-                    [("Скорость датчиков", lambda r: PHYS[r["p"]]), ("мкс/пакет", lambda r: r["us_per_pkt"]),
-                     ("макс. пакетов/с на канал", lambda r: r["max_pkt_s"])]))
-    md.append("\n## E1. Канал и нагрузка при фиксированной памяти шлюза (очередь 6, RX 32, TX 32)\n")
-    md.append("50 датчиков, пачка 10 пакетов на старте (джиттер 2 мс), затем частота на датчик, 10 с.\n")
-    md.append(table(e1, [("Аплинк", lambda r: UPS[r["cfg"]["uplink_phy"]]),
-                         ("Скорость датчиков", lambda r: PHYS[r["cfg"]["sensor_phy"]]),
-                         ("Гц/датчик", lambda r: r["cfg"]["rate_hz"] or "только пачка"),
-                         ("Пакетов", lambda r: r["gen"]), ("Потери %", L),
-                         ("Где теряется", lambda r: where(r["drops_sum"])),
-                         ("p50 мс", lambda r: r["p50"]), ("p99 мс", lambda r: r["p99"]),
-                         ("Эфир %", lambda r: r["util"]), ("Пик очереди шлюза", lambda r: r["peak_app_q"]),
-                         ("Пик очереди датчика", lambda r: r["peak_sensor_q"])]))
-    md.append("\n## E2. Память шлюза при фиксированном канале (1 Мбит/с, аплинк по Wi-Fi)\n")
-    md.append(table(e2, [("Гц/датчик", lambda r: r["cfg"]["rate_hz"]), ("Очередь, элементов", lambda r: r["cfg"]["app_q"]),
-                         ("Статически, Б", lambda r: r["app_q_alloc"]), ("Потери %", L),
-                         ("Где теряется", lambda r: where(r["drops_sum"])),
-                         ("p50 мс", lambda r: r["p50"]), ("p99 мс", lambda r: r["p99"]),
-                         ("Пик очереди", lambda r: r["peak_app_q"]), ("Пик байт в шлюзе", lambda r: r["peak_bytes"])]))
-    md.append("\n## E3. CPU шлюза (допущение) и пачки на пересылке, 5 Гц, очередь 64\n")
-    md.append(table(e3, [("Аплинк", lambda r: UPS[r["cfg"]["uplink_phy"]]), ("CPU", lambda r: r["cfg"]["cpu"]),
-                         ("Пачка до", lambda r: r["cfg"]["batch_max"]), ("Потери %", L),
-                         ("Где теряется", lambda r: where(r["drops_sum"])),
-                         ("p50 мс", lambda r: r["p50"]), ("p99 мс", lambda r: r["p99"]),
-                         ("Пик очереди", lambda r: r["peak_app_q"])]))
-    md.append("\n## E4. Пакеты ~1 КБ (ESP-NOW v2), 1 Гц, очередь 64\n")
-    md.append(table(e4, [("Аплинк", lambda r: UPS[r["cfg"]["uplink_phy"]]), ("Датчиков", lambda r: r["cfg"]["sensors"]), ("Скорость", lambda r: PHYS[r["cfg"]["sensor_phy"]]),
-                         ("Потери %", L), ("Где теряется", lambda r: where(r["drops_sum"])),
-                         ("p50 мс", lambda r: r["p50"]), ("p99 мс", lambda r: r["p99"]),
-                         ("Эфир %", lambda r: r["util"]), ("Пик байт в шлюзе", lambda r: r["peak_bytes"])]))
+                    [("Sensor rate", lambda r: PHYS[r["p"]]), ("us/packet", lambda r: r["us_per_pkt"]),
+                     ("max packets/s per channel", lambda r: r["max_pkt_s"])]))
+    md.append("\n## E1. Channel and load with fixed gateway memory (queue 6, RX 32, TX 32)\n")
+    md.append("50 sensors, a burst of 10 packets at start (jitter 2 ms), then a rate per sensor, 10 s.\n")
+    md.append(table(e1, [("Uplink", lambda r: UPS[r["cfg"]["uplink_phy"]]),
+                         ("Sensor rate", lambda r: PHYS[r["cfg"]["sensor_phy"]]),
+                         ("Hz/sensor", lambda r: r["cfg"]["rate_hz"] or "burst only"),
+                         ("Packets", lambda r: r["gen"]), ("Loss %", L),
+                         ("Where lost", lambda r: where(r["drops_sum"])),
+                         ("p50 ms", lambda r: r["p50"]), ("p99 ms", lambda r: r["p99"]),
+                         ("Air %", lambda r: r["util"]), ("Peak gateway queue", lambda r: r["peak_app_q"]),
+                         ("Peak sensor queue", lambda r: r["peak_sensor_q"])]))
+    md.append("\n## E2. Gateway memory on a fixed channel (1 Mbit/s, uplink over Wi-Fi)\n")
+    md.append(table(e2, [("Hz/sensor", lambda r: r["cfg"]["rate_hz"]), ("Queue, items", lambda r: r["cfg"]["app_q"]),
+                         ("Static, B", lambda r: r["app_q_alloc"]), ("Loss %", L),
+                         ("Where lost", lambda r: where(r["drops_sum"])),
+                         ("p50 ms", lambda r: r["p50"]), ("p99 ms", lambda r: r["p99"]),
+                         ("Peak queue", lambda r: r["peak_app_q"]), ("Peak bytes in gateway", lambda r: r["peak_bytes"])]))
+    md.append("\n## E3. Gateway CPU (assumption) and batches on forwarding, 5 Hz, queue 64\n")
+    md.append(table(e3, [("Uplink", lambda r: UPS[r["cfg"]["uplink_phy"]]), ("CPU", lambda r: r["cfg"]["cpu"]),
+                         ("Batch up to", lambda r: r["cfg"]["batch_max"]), ("Loss %", L),
+                         ("Where lost", lambda r: where(r["drops_sum"])),
+                         ("p50 ms", lambda r: r["p50"]), ("p99 ms", lambda r: r["p99"]),
+                         ("Peak queue", lambda r: r["peak_app_q"])]))
+    md.append("\n## E4. Packets ~1 KB (ESP-NOW v2), 1 Hz, queue 64\n")
+    md.append(table(e4, [("Uplink", lambda r: UPS[r["cfg"]["uplink_phy"]]), ("Sensors", lambda r: r["cfg"]["sensors"]), ("Rate", lambda r: PHYS[r["cfg"]["sensor_phy"]]),
+                         ("Loss %", L), ("Where lost", lambda r: where(r["drops_sum"])),
+                         ("p50 ms", lambda r: r["p50"]), ("p99 ms", lambda r: r["p99"]),
+                         ("Air %", lambda r: r["util"]), ("Peak bytes in gateway", lambda r: r["peak_bytes"])]))
     body = "\n".join(md).rstrip("\n")
     tail = {"d2": ["ATOM", "NB-esp32"], "d3": ["results", "simulation", "nb-esp32"],
             "T": {"ver": 1, "owner": "SLM", "nb": "grant", "public": True, "machine_mark": "‡", "fmt": 1,
-                  "title": "Результаты синтетического теста шлюза ESP32"}}
-    # chk по формуле .t.md: id = имя файла, content = текст до перевода строки перед хвостом
+                  "lang": "en", "title": "Results of the synthetic test of the ESP32 gateway"}}
+    # chk by the .t.md recipe: id = file name, content = the text up to the line break before the tail
     o = {"id": "results.md", "title": tail["T"]["title"], "tags": tail["d3"], "content": body, "links": tail["d2"]}
     import hashlib
     tail["T"]["chk"] = "sha256:" + hashlib.sha256(json.dumps(o, separators=(",", ":"),

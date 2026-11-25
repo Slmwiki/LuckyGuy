@@ -1,10 +1,10 @@
 # Notizbuch: open materials
 
-Supplementary materials for the Prototype Fund application "Notizbuch – a personal notebook in one local file" (round 03, line Innovation). The same folder is shared on Koofr (https://k00.fr/zmw8wn7q) and in the repository https://codeberg.org/LuckyGuy/NotizBuch.
+Open materials for the Prototype Fund application "Notizbuch – a personal notebook in one local file" (round 03, line Innovation), in the repository https://codeberg.org/LuckyGuy/NotizBuch. Additional materials are on Koofr: https://k00.fr/zmw8wn7q
 
 ## Who owns what
 
-Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0. The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev), copyright on a user's notes stays with that user.
+Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0. The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)), copyright on a user's notes stays with that user.
 
 **What is not here yet.** The notebook application itself is not published at this stage. `history/Notebook_OnePearl_v0.1.html` is the first design prototype with minimal logic, kept unchanged as a historical document.
 
@@ -13,25 +13,31 @@ For machines: start with `INDEX.t.json`. It lists every file with path, size, sh
 ## Reading order
 
 1. `PARADOX-EN.t.md` – the idea: why an object loses its properties when it moves between systems.
-2. `NB-esp32/ATOM.t.md` – the atomic packet `Id(a;b;c+t)` and the atomic copyright (Russian, with an English section "How It Works").
-3. `NB-esp32/` – the lowest level: ESP32 gateway script, simulated gateway test, comparison with Zigbee, code provenance.
-4. `JRN-GRANT.t.md` – the application journal (Russian): dated entries, versions linked by checksums. This is also the planned form of progress reports.
+2. `GLOSSARY.t.md` – the project's own words: trunk (anchor), body, tail, banks and stream, the flow from the pea field to the funnel.
+3. `NB-esp32/ATOM.t.md` – the atomic packet `1h(2;3;4+t)` = `Id(a;b;c+t)` and the atomic copyright.
+4. `PACK.t.md` – the `.t.json` package: many notes in one file, sealed by one checksum.
+5. `NB-esp32/` – the lowest level: ESP32 gateway script, simulated gateway test, comparison with Zigbee, code provenance.
+6. `JRN-GRANT.t.md` – the application journal: dated entries, versions linked by checksums. This is also the planned form of progress reports.
 
 ## Contents
 
 | Path | What it is | Language |
 | --- | --- | --- |
-| `README.t.md`, `README-RU.t.md` | This description | en, ru |
-| `PARADOX-EN.t.md`, `PARADOX.t.md` | Note "The Data Representation Paradox" | en, ru |
-| `JRN-GRANT.t.md` | Grant application journal; entries marked ‡ were written by the machine | ru |
-| `NB-esp32/` | Atomic packet, ESP32 gateway (MicroPython, host tests), simulation, Zigbee comparison, provenance report, licence texts | mostly ru, code en |
+| `README.md` | Short pointer shown on the repository page | en |
+| `README.t.md` | This description | en |
+| `PARADOX-EN.t.md` | Note "The Data Representation Paradox" | en |
+| `GLOSSARY.t.md` | Glossary of the project's words, with references | en |
+| `PACK.t.md` | What a `.t.json` package is | en |
+| `JRN-GRANT.t.md` | Grant application journal; entries marked ‡ were written by the machine | ru (translation in progress) |
+| `NB-esp32/` | Atomic packet, ESP32 gateway (MicroPython, host tests), simulation, Zigbee comparison, provenance report, licence texts | en |
 | `history/Notebook_OnePearl_v0.1.html` | First design prototype with minimal logic; historical, not edited | ru (interface) |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
 | `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
-| `INDEX.t.json`, `INDEX.t.md`, `SHA256SUMS` | ‡ Index of the folder and file hashes, built by script | ru, json |
-| `tools/tmd.py` | ‡ Checker for `.t.md` tails (`chk`), Python standard library only | en, ru |
+| `INDEX.t.json`, `INDEX.t.md`, `SHA256SUMS` | ‡ Index of the folder and file hashes, built by script | en, json |
+| `tools/tmd.py` | ‡ Checker for `.t.md` tails (`chk`), Python standard library only | en |
+| `tools/pack.py` | ‡ Builds, checks and unpacks `.t.json` packages, Python standard library only | en |
 
-English versions of the Russian files are in progress; they will be added next to the originals with the suffix `-EN`.
+The repository is in English. Other languages will be added later as layers: first the European base languages (German, Italian, Spanish, French), then others.
 
 ## Names
 
@@ -39,9 +45,11 @@ Notizbuch and SlmWiki share one core. SlmWiki is its machine-first surface with 
 
 ## File format
 
-A `.t.md` file is ordinary Markdown with a one-line tail at the end: `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. `d2` are links, `d3` are tags, `T` holds version, time, owner and `chk`. The file reads in any editor or browser, without a server.
+A `.t.md` file is ordinary Markdown with a one-line tail at the end: `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. `d2` are links, `d3` are tags, `T` holds version, time, owner and `chk`. The file reads in any editor or browser, without a server. NotizBuch is not a new file format: it extends Markdown.
 
-`chk` = `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the JSON `{id, title, tags, content, links}`: `id` is the file name without `.t.md`, `title` is `T.title`, `tags` is `d3`, `content` is the text up to the line break before the tail, `links` is `d2`; keys in exactly this order (not sorted), no spaces, UTF-8. `chk` shows that the file arrived whole; it is an integrity check, not a signature and not protection against forgery. Check every tail with `python3 tools/tmd.py check $(find . -name '*.md')` (Python 3, standard library only).
+`chk` = `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the JSON `{id, title, tags, content, links}`: `id` is the file name without `.t.md`, `title` is `T.title`, `tags` is `d3`, `content` is the text up to the line break before the tail, `links` is `d2`; keys in exactly this order (not sorted), no spaces, UTF-8. `chk` shows that the file arrived whole; it is an integrity check, not a signature and not protection against forgery. Check every tail with `python3 tools/tmd.py check $(find . -name '*.md')` (Python 3, standard library only). Some older files were signed with the keys sorted; readers accept such a sum as a dialect for backward compatibility and rewrite nothing.
+
+A `.t.json` package carries many notes (a few, or a hundred) in one JSON file. Its tail, the last members of the file, says who built it, from which sources and which notes it carries; one checksum seals the whole package, and every note keeps its own tail. See `PACK.t.md`; build and check with `tools/pack.py`.
 
 In tails, `T.owner` says whose record it is (HUMAN or SLM, the machine). The copyright block's `author_type` says where the text comes from: HU human, HY human and AI together, AI machine. HY can change to HU after the author's own edits.
 
@@ -53,7 +61,7 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 
 ## Copyright
 
-Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
+Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
-Copyright (c) 2026 A. Lunev. Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["README-RU", "NB-KOOFR-INDEX", "PARADOX-EN", "ATOM", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 9, "mod": "20261125113650000", "chk": "sha256:89A4D66E6958349D", "prev": "sha256:62EAA400DB89EEFD"}}-->
+Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
+<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 10, "mod": "20261125173500000", "chk": "sha256:2F695BA36F83BCAF", "prev": "sha256:89A4D66E6958349D"}}-->

@@ -4,7 +4,7 @@ Open materials for the Prototype Fund application "Notizbuch – a personal note
 
 ## Who owns what
 
-Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0. The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)), copyright on a user's notes stays with that user.
+Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`). The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)), copyright on a user's notes stays with that user.
 
 **What is not here yet.** The notebook application itself is not published at this stage. `history/Notebook_OnePearl_v0.1.html` is the first design prototype with minimal logic, kept unchanged as a historical document.
 
@@ -37,11 +37,13 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | `docs/appendix-e/APPENDIX-E.t.html` | Appendix E to UI-HEX-PROTOCOL, "Perspectives of SlmWiki Evolution": corrected edition (rev. 3), author A. Lunev, references checked | en (translation machine-assisted ‡) |
 | `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | Authorship note for Appendix E: who the author is and what was corrected | ru |
 | `history/appendix-e/Appendix-E_as-received.html` | Appendix E as first received, with a wrong author line naming a language model; evidence, not edited | en |
+| `docs/spec/SPEC-T-FORMATS-v0.t.md` | Specification of the `.t` family (`.t.md`, `.t.txt`, `.t.js`, `.t.html`, `.t.json`, `.t.zip`), format `fmt: 2`; draft taken into work | en (translation machine-assisted ‡) |
+| `ORIGIN.t.md`, `NOTICE` | The author of the atomic packet and the licences of the project (public edition) | en |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
 | `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
 | `llms.txt` | Entry point for machines: raw links to the main files | en |
 | `INDEX.t.json`, `INDEX.t.md`, `SHA256SUMS` | ‡ Index of the folder and file hashes, built by script | en, json |
-| branch `tools` | ‡ `tools/tmd.py` (checker for `.t.md` tails) and `tools/pack.py` (builds, checks and unpacks `.t.json` packages): Python standard library only, written by the machine, kept in their own branch | en |
+| branch `tools` | ‡ `tools/tmd.py` (checker for `.t.md` tails) and `tools/pack.py` (builds, checks and unpacks `.t.json` packages): Python standard library only, written by the machine, kept in their own branch; `t2/`: the reference reader and tests of the specification | en |
 
 The repository is in English. Other languages will be added later as layers: first the European base languages (German, Italian, Spanish, French), then others.
 
@@ -54,7 +56,7 @@ The repository is split into branches; history is kept, nothing was rewritten.
 | `main` | Notizbuch: this description, format, glossary, journal (this branch) |
 | `esp32` | NB-esp32: gateway script, simulated test, Zigbee comparison, provenance, licences (own application) |
 | `slmwiki` | The open base of SlmWiki: the constitution (rules accepted by anyone who starts a notebook; format and protocol are fixed in it), the format `ATOM.t.md` and the licence texts; deliberately almost empty. Its folder `papers/` holds background reading that is not part of the clone: the report on machine psychology and the formal foundations of machine logic |
-| `tools` | Reusable scripts written by the machine (author_type AI): the tail checker and the package tool |
+| `tools` | Reusable scripts: the tail checker and the package tool (written by the machine, author_type AI); `t2/`, the reference reader and tests of the specification (HY) |
 | `knopf` | Knopf 3.0, the last edition for TiddlyWiki 5.x: package, install notes, screenshots |
 | `pages` | The web page for https://luckyguy.codeberg.page/NotizBuch/; for now an empty placeholder, served once the Codeberg Pages webhook is set |
 
@@ -86,7 +88,7 @@ Core, logic and design are versioned separately (in the files: `vL` for logic, `
 
 A `.t.md` file is ordinary Markdown with a one-line tail at the end: `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. `d2` are links, `d3` are tags, `T` holds version, time, owner and `chk`. The file reads in any editor or browser, without a server. NotizBuch is not a new file format: it extends Markdown.
 
-`chk` = `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the JSON `{id, title, tags, content, links}`: `id` is the file name without `.t.md`, `title` is `T.title`, `tags` is `d3`, `content` is the text up to the line break before the tail, `links` is `d2`; keys in exactly this order (not sorted), no spaces, UTF-8. `chk` shows that the file arrived whole; it is an integrity check, not a signature and not protection against forgery. Check every tail with `python3 tools/tmd.py check $(find . -name '*.md')` (Python 3, standard library only; the script is in branch `tools`). Some older files were signed with the keys sorted; readers accept such a sum as a dialect for backward compatibility and rewrite nothing.
+`chk` = `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the JSON `{id, title, tags, content, links}`: `id` is the file name without `.t.md`, `title` is `T.title`, `tags` is `d3`, `content` is the text up to the line break before the tail, `links` is `d2`, sorted (as the core does; from 3 Dec 2026); keys in exactly this order (not sorted), no spaces, UTF-8. The full description of the format family is `docs/spec/SPEC-T-FORMATS-v0.t.md`. `chk` shows that the file arrived whole; it is an integrity check, not a signature and not protection against forgery. Check every tail with `python3 tools/tmd.py check $(find . -name '*.md')` (Python 3, standard library only; the script is in branch `tools`). Older sums (links not sorted: `fmt: 1`; before 25 Nov 2026 the keys sorted) are accepted as a dialect for backward compatibility; readers rewrite nothing, a new version is written by the new rules.
 
 A `.t.json` package carries many notes (a few, or a hundred) in one JSON file. Its tail, the last members of the file, says who built it, from which sources and which notes it carries; one checksum seals the whole package, and every note keeps its own tail. See `PACK.t.md`; build and check with `tools/pack.py` (branch `tools`).
 
@@ -100,7 +102,7 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 
 ## Copyright
 
-Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
+Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`); the author is recorded in `ORIGIN.t.md`. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 18, "mod": "20261203151037000", "chk": "sha256:3ABE4EAE4B4A74CB", "prev": "sha256:B0A2FCF01BE86118"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 19, "mod": "20261203183306000", "chk": "sha256:9FFF3CADA863DA77", "prev": "sha256:3ABE4EAE4B4A74CB"}}-->

@@ -103,4 +103,4 @@ Source: `primitives/PRIMITIVES.t.md` (draft). Entries marked ‡ are machine wor
 ## License
 
 Text: CC-BY-4.0, Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Names and marks (SlmWiki, Notizbuch, Knopf, NB-) are not licensed.
-<!--{"d2": ["ATOM", "PARADOX-EN", "JRN-GRANT", "PACK", "5"], "d3": ["glossary", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Glossary of project words", "src": "HY", "ver": 11, "mod": "20261203095210000", "prev": "sha256:D5215BD35992960D", "chk": "sha256:059B6F05576D142E"}}-->
+<!--{"d2": ["ATOM", "PARADOX-EN", "JRN-GRANT", "PACK", "5"], "d3": ["glossary", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Glossary of project words", "src": "HY", "ver": 12, "mod": "20261203183306000", "prev": "sha256:059B6F05576D142E", "chk": "sha256:CA0095A43991D5B3"}}-->

@@ -90,5 +90,5 @@ No dependencies, Python 3.
 
 ## 9. Licence
 
-Layers as in `ATOM.t.md`: this text is PROTOCOL (MIT) and FORMAT (CC-BY-4.0); `tools/pack.py` is SCRIPT (Apache-2.0). Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
-<!--{"d2": ["ATOM", "GLOSSARY", "README", "INDEX"], "d3": ["spec", "pack", "t-json"], "T": {"owner": "SLM", "nb": "spec", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "src": "HY", "title": "NotizBuch packet: what .t.json means", "ver": 7, "mod": "20261203123020000", "prev": "sha256:48BD34DF61C6C664", "chk": "sha256:5D39586D2B291CE8"}}-->
+Layers as in `ATOM.t.md`: this text is PROTOCOL (MIT) and FORMAT (MIT); `tools/pack.py` is SCRIPT (Apache-2.0). Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
+<!--{"d2": ["ATOM", "GLOSSARY", "README", "INDEX"], "d3": ["spec", "pack", "t-json"], "T": {"owner": "SLM", "nb": "spec", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "src": "HY", "title": "NotizBuch packet: what .t.json means", "ver": 8, "mod": "20261203183306000", "prev": "sha256:5D39586D2B291CE8", "chk": "sha256:C13EEE65270A9CC9"}}-->

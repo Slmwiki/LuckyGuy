@@ -1,82 +1,89 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://slmwiki.org/schemas/copyright-atom.schema.json",
-  "title": "SlmWiki Atomic Copyright Block",
-  "description": "Strict validation schema for the COPYRIGHT block in SlmWiki atoms, enforcing layer licenses (Apache-2.0, MIT, CC-BY-4.0), EU TDM policy, two-letter authorship tags (HU, AI, HY), and immutable T.origin.",
-  "type": "object",
-  "required": [
-    "COPYRIGHT"
-  ],
-  "additionalProperties": false,
-  "properties": {
-    "COPYRIGHT": {
-      "type": "object",
-      "required": [
-        "SCRIPT",
-        "PROTOCOL",
-        "FORMAT",
-        "TDM",
-        "T"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "SCRIPT": {
-          "type": "string",
-          "minLength": 1,
-          "description": "License identifier for executable scripts or engine code (default: Apache-2.0)."
-        },
-        "PROTOCOL": {
-          "type": "string",
-          "minLength": 1,
-          "description": "License identifier for protocol specification (default: MIT)."
-        },
-        "FORMAT": {
-          "type": "string",
-          "minLength": 1,
-          "description": "License identifier for atomic structures and creative/semantic format (default: CC-BY-4.0)."
-        },
-        "TDM": {
-          "type": "string",
-          "enum": [
-            "EXPLICIT_ATTRIBUTION",
-            "OPT_OUT",
-            "ALLOW"
-          ],
-          "description": "Machine-readable EU Text and Data Mining (TDM) and AI pipeline policy."
-        },
-        "T": {
-          "type": "object",
-          "required": [
-            "origin",
-            "author_type",
-            "inheritance"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "origin": {
-              "type": "string",
-              "const": "SOLOMON",
-              "description": "Immutable canonical origin identifier. Must remain SOLOMON across derived atoms. Single-origin universe; generalisation deferred (Second Stage: origin as a pattern plus root_origin with const)."
-            },
-            "author_type": {
-              "type": "string",
-              "enum": [
-                "HU",
-                "AI",
-                "HY"
-              ],
-              "description": "Origin authorship classification: HU (Human), AI (Artificial Intelligence), HY (Hybrid)."
-            },
-            "inheritance": {
-              "type": "string",
-              "enum": [
-                "EXPLICIT"
-              ],
-              "description": "Requires explicit preservation of attribution and copyright metadata upon derivation."
-            }
-          }
-        }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://slmwiki.org/schemas/copyright-atom.schema.json",
+ "title": "SlmWiki Atomic Copyright Block",
+ "description": "Checks the form of the COPYRIGHT block, not its values (3 Dec 2026, fmt 2; SPEC-T-FORMATS-v0, section 3.3). Required: SCRIPT, PROTOCOL, FORMAT, CONTENT, T; TDM optional. A licence value is any SPDX identifier or 'proprietary'. T.origin is any non-empty string: the author of this atom. The project's own values are in ORIGIN.t.md. The older form (FORMAT CC-BY-4.0, TDM required, T.origin the constant SOLOMON) is the previous dialect fmt 1: read, not written.",
+ "type": "object",
+ "required": [
+  "COPYRIGHT"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "COPYRIGHT": {
+   "type": "object",
+   "required": [
+    "SCRIPT",
+    "PROTOCOL",
+    "FORMAT",
+    "CONTENT",
+    "T"
+   ],
+   "properties": {
+    "PROJECT": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Name of the project the atom belongs to (optional)."
+    },
+    "KIND": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Kind of the project, e.g. FOSS (optional)."
+    },
+    "SCRIPT": {
+     "type": "string",
+     "pattern": "^(proprietary|[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*)$",
+     "description": "Licence of executable code: parsers, validators, engines."
+    },
+    "PROTOCOL": {
+     "type": "string",
+     "pattern": "^(proprietary|[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*)$",
+     "description": "Licence of the protocol specification text."
+    },
+    "FORMAT": {
+     "type": "string",
+     "pattern": "^(proprietary|[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*)$",
+     "description": "Licence of the format specification text."
+    },
+    "CONTENT": {
+     "type": "string",
+     "pattern": "^(proprietary|[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*)$",
+     "description": "Licence of the author's own texts: specifications, documentation, records."
+    },
+    "TDM": {
+     "type": "string",
+     "enum": [
+      "EXPLICIT_ATTRIBUTION",
+      "OPT_OUT",
+      "ALLOW"
+     ],
+     "description": "Machine-readable EU Text and Data Mining policy (optional)."
+    },
+    "T": {
+     "type": "object",
+     "required": [
+      "origin",
+      "author_type",
+      "inheritance"
+     ],
+     "properties": {
+      "origin": {
+       "type": "string",
+       "minLength": 1,
+       "description": "The author of this atom: a person, a firm or a user. Not a constant."
+      },
+      "author_type": {
+       "type": "string",
+       "minLength": 1,
+       "description": "Who wrote it: HU human, HY human with a machine, AI machine (the src scale); the long form HUMAN is read as HU."
+      },
+      "inheritance": {
+       "type": "string",
+       "minLength": 1,
+       "description": "How attribution is kept on derivation, e.g. EXPLICIT."
       }
+     }
     }
+   }
   }
+ }
 }

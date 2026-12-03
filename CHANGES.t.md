@@ -25,7 +25,8 @@ All uploads form one line of history. Nothing was overwritten (no force push); e
 | `2db2fdf` | 03.12.2026, 12:31 | 19 | ver 27 | New branches `slmwiki` (open base: constitution, format, licences) and `tools` (the scripts, written by the machine); `MANIFEST.t.md` leaves `main` (the manifest is kept in a closed section); tag `slmwiki-first-mention` on `3536e5e`; links fixed |
 | `d05bc7f` | 03.12.2026, 13:42 | 19 | ver 28 | `PARADOX-EN.t.md` rewritten as a companion to the essay on the third vector; branch `slmwiki` gets the folder `papers/` with the report on machine logic (‡ machine translation), linked from `PARADOX-EN.t.md` and `llms.txt` |
 | `8283219` | 03.12.2026, 15:10 | 22 | ver 29 | Appendix E: corrected edition and authorship note in `docs/appendix-e/`, the original as received (wrong author line) in `history/appendix-e/`, unchanged; tag `appendix-e-v3` |
-| this upload | 03.12.2026 | 22 | ver 30 | Appendix E authorship note, version 2: the permanent link (commit `8283219`), the FreeTSA time stamp, the author's confirmation |
+| `5868827` | 03.12.2026, 15:18 | 22 | ver 30 | Appendix E authorship note, version 2: the permanent link (commit `8283219`), the FreeTSA time stamp, the author's confirmation |
+| this upload | 03.12.2026 | 25 | ver 31 | Specification of the `.t` family (`fmt: 2`) in `docs/spec/`; `ORIGIN.t.md` and `NOTICE`; the checksum sorts the links, as the core: the tails of all `.t` files in every branch rewritten (`ver` + 1, `fmt: 2`); the copyright schema checks the form, not the values; branch `tools` gets `t2/` |
 
 The way a change travels:
 
@@ -43,4 +44,4 @@ The way a change travels:
 - Branches: `git branch -r` lists them; each holds its own `SHA256SUMS`.
 
 `chk` proves that a file arrived whole. It is not a signature and does not protect against deliberate forgery.
-<!--{"d2": ["JRN-GRANT", "NB-KOOFR-INDEX", "README"], "d3": ["changes", "sponsors", "en"], "T": {"owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "How changes are made", "ver": 7, "mod": "20261203151807000", "prev": "sha256:CFE5748C543C4356", "chk": "sha256:88F9146C109F4892"}}-->
+<!--{"d2": ["JRN-GRANT", "NB-KOOFR-INDEX", "README"], "d3": ["changes", "sponsors", "en"], "T": {"owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "How changes are made", "ver": 8, "mod": "20261203183306000", "prev": "sha256:88F9146C109F4892", "chk": "sha256:3BA441C1C2252960"}}-->

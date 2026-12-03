@@ -232,6 +232,10 @@ Get funding to continue work on SlmWiki and on the research. The goal is reached
 - 19:12 · decision · history/Notebook_OnePearl_v0.1.html stays in the repository unchanged, with its Russian interface: a historical artefact that shows the progress made in half a year. · owner
 - 19:12 · decision · The update is committed to Codeberg by the branch that works with the repository (its access key is valid until midnight). · owner
 
+### 2026-12-03
+- 16:26 · decision · The checksum canon sorts the links, as the core; the specification SPEC-T-FORMATS-v0 (fmt 2) goes into main, its reference tools into branch tools (t2/); ORIGIN and NOTICE into main; the copyright schema checks the form, not the values; the project's values SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0. · owner
+- ‡ 16:40 · task · tools/tmd.py, tools/pack.py and the ESP32 gateway sort the links; the tails of every published .t file rewritten (ver + 1, prev = the old chk, fmt 2). · SLM
+
 ## Application materials
 
 | Material | Key | Language |
@@ -248,4 +252,4 @@ Get funding to continue work on SlmWiki and on the research. The goal is reached
 ## Handoff
 
 Done: Card 1, calendar, journal template, the PARADOX note in Russian and English; the Prototype Fund form draft filled in except the line or focus. Next step: choose the line or focus on the portal, decide T.origin, check the comparison table in item 11. Open decisions: budget, amount of the application, submission language.
-<!--{"d2": ["TPL-JOURNAL", "JNR-HEX", "GRANT-C1-SLM-CORE", "PARADOX", "PARADOX-EN", "ATOM", "NB-esp32"], "d3": ["journal", "grant", "☆"], "T": {"ver": 83, "mod": "20261125190000000", "owner": "HUMAN", "nb": "journal", "kind": "grant", "stage": "active", "tz": "Europe/Berlin", "public": true, "prev": "sha256:CE7A272413AAACE9", "machine_mark": "‡", "fmt": 1, "title": "Journal: grant applications", "lang": "en", "chk": "sha256:5A52831DB81555BE"}}-->
+<!--{"d2": ["TPL-JOURNAL", "JNR-HEX", "GRANT-C1-SLM-CORE", "PARADOX", "PARADOX-EN", "ATOM", "NB-esp32"], "d3": ["journal", "grant", "☆"], "T": {"ver": 84, "mod": "20261203183306000", "owner": "HUMAN", "nb": "journal", "kind": "grant", "stage": "active", "tz": "Europe/Berlin", "public": true, "prev": "sha256:5A52831DB81555BE", "machine_mark": "‡", "fmt": 2, "title": "Journal: grant applications", "lang": "en", "chk": "sha256:6F74609CAA25F79E"}}-->

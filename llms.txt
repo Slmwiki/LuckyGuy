@@ -19,6 +19,8 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 ## Format
 
 - [ATOM.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/ATOM.t.md): the atomic packet and the atomic copyright
+- [SPEC-T-FORMATS-v0.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/docs/spec/SPEC-T-FORMATS-v0.t.md): the specification of the .t family, format fmt 2 (‡ machine translation; draft taken into work)
+- [ORIGIN.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/ORIGIN.t.md): the author of the atomic packet and the licences
 
 ## Papers
 
@@ -34,4 +36,4 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 
 ## Licences
 
-- [LICENSES](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/LICENSES): SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0; TDM EXPLICIT_ATTRIBUTION, origin SOLOMON
+- [LICENSES](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/LICENSES): SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0; the author: ORIGIN.t.md

@@ -98,9 +98,9 @@ Source: `primitives/PRIMITIVES.t.md` (draft). Entries marked ‡ are machine wor
 | ‡ Primitive | One row in the interface table: one button with id, glyph, label, kind, act, hint. |
 | ‡ Table of primitives | The table the screen is drawn from (`nb-nav`), instead of designing button by button. |
 | ‡ Zombie button | A button that looks alive but leads nowhere, duplicates another button, or has no explanation. |
-| ‡ Owner | The person whose notebook it is. Only the owner's "decision" entry changes what is accepted. In tails, `T.owner` is HUMAN or SLM (machine). |
+| ‡ Owner | The person whose notebook it is. Only the owner's "decision" entry changes what is accepted. In tails, `T.owner` is the author (`AL` = A. Lunev, or `HUMAN` in older tails); `SLM` (machine) only for files built by a script, such as the index. A machine edit goes into `edited_by`; the machine never becomes the owner. |
 
 ## License
 
 Text: CC-BY-4.0, Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Names and marks (SlmWiki, Notizbuch, Knopf, NB-) are not licensed.
-<!--{"d2": ["ATOM", "PARADOX-EN", "JRN-GRANT", "PACK", "5"], "d3": ["glossary", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Glossary of project words", "src": "HY", "ver": 12, "mod": "20261203183306000", "prev": "sha256:059B6F05576D142E", "chk": "sha256:CA0095A43991D5B3"}}-->
+<!--{"d2": ["ATOM", "PARADOX-EN", "JRN-GRANT", "PACK", "5"], "d3": ["glossary", "en"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Glossary of project words", "src": "HY", "ver": 13, "mod": "20261203214954000", "prev": "sha256:CA0095A43991D5B3", "chk": "sha256:66E8C2AD6CB3CE08", "edited_by": "SLM"}}-->

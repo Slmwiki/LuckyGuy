@@ -28,4 +28,4 @@ This is an architectural approach in the spirit of these laws, not a legal certi
 ## Related
 
 `README.t.md` · `ATOM.t.md` · `docs/spec/SPEC-T-FORMATS-v0.t.md` · `ORIGIN.t.md` · `JRN-GRANT.t.md`
-<!--{"d2": ["README", "ATOM", "SPEC-T-FORMATS-v0", "ORIGIN", "JRN-GRANT"], "d3": ["compliance", "eu-law", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "EU data principles in the data itself", "src": "HY", "ver": 1, "mod": "20261203212121000", "chk": "sha256:036E97750A690625"}}-->
+<!--{"d2": ["README", "ATOM", "SPEC-T-FORMATS-v0", "ORIGIN", "JRN-GRANT"], "d3": ["compliance", "eu-law", "en"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "EU data principles in the data itself", "src": "HY", "ver": 2, "mod": "20261203215001000", "chk": "sha256:036E97750A690625", "edited_by": "SLM", "prev": "sha256:036E97750A690625"}}-->

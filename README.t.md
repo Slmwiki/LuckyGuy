@@ -46,6 +46,7 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | Authorship note for Appendix E: who the author is and what was corrected | ru |
 | `history/appendix-e/Appendix-E_as-received.html` | Appendix E as first received, with a wrong author line naming a language model; evidence, not edited | en |
 | `docs/spec/SPEC-T-FORMATS-v0.t.md` | Specification of the `.t` family (`.t.md`, `.t.txt`, `.t.js`, `.t.html`, `.t.json`, `.t.zip`), format `fmt: 2`; draft taken into work | en (translation machine-assisted ‡) |
+| `docs/reports/RESULT_core-3-0_tests_20261203.t.md` | Test report: 65 of 65 checks in jsdom on core build vL1.3, anchored by file hashes; the code is published later | en ‡ |
 | `ORIGIN.t.md`, `NOTICE` | The author of the atomic packet and the licences of the project (public edition) | en |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
 | `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
@@ -100,7 +101,7 @@ A `.t.md` file is ordinary Markdown with a one-line tail at the end: `<!--{"d2":
 
 A `.t.json` package carries many notes (a few, or a hundred) in one JSON file. Its tail, the last members of the file, says who built it, from which sources and which notes it carries; one checksum seals the whole package, and every note keeps its own tail. See `PACK.t.md`; build and check with `tools/pack.py` (branch `tools`).
 
-In tails, `T.owner` says whose record it is (HUMAN or SLM, the machine). The copyright block's `author_type` says where the text comes from: HU human, HY human and AI together, AI machine. HY can change to HU after the author's own edits.
+In tails, `T.owner` says whose record it is: the author (`AL` = A. Lunev, or `HUMAN` in older tails); `SLM`, the machine, only for files built by a script, such as the index. A machine that edits a record never becomes its owner: its edit is recorded in `edited_by`. The copyright block's `author_type` says where the text comes from: HU human, HY human and AI together, AI machine. HY can change to HU after the author's own edits.
 
 ## Avatar
 
@@ -113,4 +114,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`); the author is recorded in `ORIGIN.t.md`. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "COMPLIANCE", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 20, "mod": "20261203213157000", "chk": "sha256:C37F8EEBE1AF77F6", "prev": "sha256:9FFF3CADA863DA77"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "COMPLIANCE", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 21, "mod": "20261203215022000", "chk": "sha256:B6B16CD63671C366", "prev": "sha256:C37F8EEBE1AF77F6", "edited_by": "SLM"}}-->

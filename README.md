@@ -7,4 +7,4 @@ Start here: [README.t.md](README.t.md) · EU data principles: [COMPLIANCE.t.md](
 Branches: `main` (Notizbuch, this page) · `esp32` · `slmwiki` (constitution; papers) · `tools` (scripts) · `knopf` · `pages`; see README.t.md, section Branches.
 
 Repository: https://codeberg.org/LuckyGuy/NotizBuch · Additional materials (Koofr): https://k00.fr/zmw8wn7q
-<!--{"d2": ["README", "COMPLIANCE", "GLOSSARY", "PACK", "NB-KOOFR-INDEX"], "d3": ["readme", "pointer"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials (pointer)", "ver": 7, "mod": "20261203213157000", "chk": "sha256:94A7CC3F3EF158AA", "prev": "sha256:136356BDB035E513"}}-->
+<!--{"d2": ["README", "COMPLIANCE", "GLOSSARY", "PACK", "NB-KOOFR-INDEX"], "d3": ["readme", "pointer"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials (pointer)", "ver": 8, "mod": "20261203215001000", "chk": "sha256:94A7CC3F3EF158AA", "prev": "sha256:94A7CC3F3EF158AA", "edited_by": "SLM"}}-->

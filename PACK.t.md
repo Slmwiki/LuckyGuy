@@ -91,4 +91,4 @@ No dependencies, Python 3.
 ## 9. Licence
 
 Layers as in `ATOM.t.md`: this text is PROTOCOL (MIT) and FORMAT (MIT); `tools/pack.py` is SCRIPT (Apache-2.0). Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
-<!--{"d2": ["ATOM", "GLOSSARY", "README", "INDEX"], "d3": ["spec", "pack", "t-json"], "T": {"owner": "SLM", "nb": "spec", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "src": "HY", "title": "NotizBuch packet: what .t.json means", "ver": 8, "mod": "20261203183306000", "prev": "sha256:5D39586D2B291CE8", "chk": "sha256:C13EEE65270A9CC9"}}-->
+<!--{"d2": ["ATOM", "GLOSSARY", "README", "INDEX"], "d3": ["spec", "pack", "t-json"], "T": {"owner": "AL", "nb": "spec", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "src": "HY", "title": "NotizBuch packet: what .t.json means", "ver": 9, "mod": "20261203215001000", "prev": "sha256:C13EEE65270A9CC9", "chk": "sha256:C13EEE65270A9CC9", "edited_by": "SLM"}}-->

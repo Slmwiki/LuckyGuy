@@ -28,7 +28,8 @@ All uploads form one line of history. Nothing was overwritten (no force push); e
 | `5868827` | 03.12.2026, 15:18 | 22 | ver 30 | Appendix E authorship note, version 2: the permanent link (commit `8283219`), the FreeTSA time stamp, the author's confirmation |
 | `97201e6` | 03.12.2026, 18:35 | 25 | ver 31 | Specification of the `.t` family (`fmt: 2`) in `docs/spec/`; `ORIGIN.t.md` and `NOTICE`; the checksum sorts the links, as the core: the tails of all `.t` files in every branch rewritten (`ver` + 1, `fmt: 2`); the copyright schema checks the form, not the values; branch `tools` gets `t2/` |
 | `d126a3e` | 03.12.2026, 21:34 | 26 | ver 32 | Accent on EU law, after the submitted application: new `COMPLIANCE.t.md` (principle, mechanism, status); `README.t.md` names the application by its submitted title and opens with EU data principles; `README.md` and `llms.txt` point to it |
-| this upload | 03.12.2026 | 27 | ver 33 | Test report `docs/reports/RESULT_core-3-0_tests_20261203.t.md` (65 of 65 checks in jsdom, build vL1.3; no code); owner set to the author (`AL`) where a model stood as owner, in every branch; `SLM` stays only on files built by a script |
+| `cd717f9` | 03.12.2026, 21:58 | 27 | ver 33 | Test report `docs/reports/RESULT_core-3-0_tests_20261203.t.md` (65 of 65 checks in jsdom, build vL1.3; no code); owner set to the author (`AL`) where a model stood as owner, in every branch; `SLM` stays only on files built by a script |
+| this upload | 03.12.2026 | 27 | ver 34 | `docs/spec/SPEC-T-FORMATS-v0.t.md`: owner set to the author (`AL`); CS, the model that helped write it, recorded in `edited_by` |
 
 The way a change travels:
 
@@ -46,4 +47,4 @@ The way a change travels:
 - Branches: `git branch -r` lists them; each holds its own `SHA256SUMS`.
 
 `chk` proves that a file arrived whole. It is not a signature and does not protect against deliberate forgery.
-<!--{"d2": ["JRN-GRANT", "NB-KOOFR-INDEX", "README"], "d3": ["changes", "sponsors", "en"], "T": {"owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "How changes are made", "ver": 10, "mod": "20261203215013000", "prev": "sha256:DF765EEEAE64BE77", "chk": "sha256:F1102F14601F1B57"}}-->
+<!--{"d2": ["JRN-GRANT", "NB-KOOFR-INDEX", "README"], "d3": ["changes", "sponsors", "en"], "T": {"owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "How changes are made", "ver": 11, "mod": "20261203215927000", "prev": "sha256:F1102F14601F1B57", "chk": "sha256:66F93370B6A65940"}}-->

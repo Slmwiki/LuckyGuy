@@ -23,13 +23,13 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 6313,
-    "sha256": "890c325c6c75a2577ae0f4714e1f216cd345e435b4c88fcd61921193d523cc14",
+    "bytes": 6491,
+    "sha256": "dab46897aafff792fbcb873175c1df8aa371804309ac8c2dce0581da560ac99c",
     "source": null,
     "title": "How changes are made",
-    "ver": 10,
-    "mod": "20261203215013000",
-    "chk": "sha256:F1102F14601F1B57",
+    "ver": 11,
+    "mod": "20261203215927000",
+    "chk": "sha256:66F93370B6A65940",
     "owner": "HUMAN",
     "public": true
    },
@@ -59,13 +59,13 @@
    },
    {
     "path": "JRN-GRANT.t.md",
-    "bytes": 45411,
-    "sha256": "913fa731d3be6d6ccfae901ce52d8ca77595338729e05c0841cd432ede70a0bb",
+    "bytes": 45675,
+    "sha256": "424083a372a51a22b382c2b5ef52891345ae9ff459e50964dfc2787863257d23",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Journal: grant applications",
-    "ver": 86,
-    "mod": "20261203215013000",
-    "chk": "sha256:F64C9524B8606628",
+    "ver": 87,
+    "mod": "20261203215927000",
+    "chk": "sha256:5B52BD2A087C9831",
     "owner": "HUMAN",
     "public": true
    },
@@ -206,14 +206,14 @@
    },
    {
     "path": "docs/spec/SPEC-T-FORMATS-v0.t.md",
-    "bytes": 22279,
-    "sha256": "306ddc17b309ca29fd3c9dd504279d3c47ebd0191262e071cadd4c0cf28c1e77",
+    "bytes": 22299,
+    "sha256": "7632e9e77e5dd1641f4e8d99d0668c258def7c8322f152fcc70fecae05e0a3d8",
     "source": null,
     "title": "Package with a tail: the .t family (draft v0)",
-    "ver": 9,
-    "mod": "20261203183306000",
+    "ver": 10,
+    "mod": "20261203215927000",
     "chk": "sha256:23A522A30BC4567B",
-    "owner": "CS"
+    "owner": "AL"
    },
    {
     "path": "history/Notebook_OnePearl_v0.1.html",
@@ -235,12 +235,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 33,
-  "mod": "20261203205147000",
+  "ver": 34,
+  "mod": "20261203205927000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:8FC5511390FF0300",
-  "prev": "sha256:EA5AD2F63D9E0BEA"
+  "chk": "sha256:629ECE5181D971B0",
+  "prev": "sha256:8FC5511390FF0300"
  }
 }

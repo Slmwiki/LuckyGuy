@@ -2,15 +2,15 @@
 
 The machine index is `INDEX.t.json` (paths, sizes, sha256, versions and `chk` from the tails). The sha256 is taken over the whole file as it lies in the repository; check in one command: `sha256sum -c SHA256SUMS`. This page is its copy for people. The index is built by a script (`python3 tools/pack.py index .`) and is not edited by hand.
 
-Index: ver 33, chk `sha256:8FC5511390FF0300`.
+Index: ver 34, chk `sha256:629ECE5181D971B0`.
 
 | File | Bytes | Version | sha256 (first 16) |
 | --- | --- | --- | --- |
 | `ATOM.t.md` | 19750 | 23 | cb8cc7f224d96075 |
-| `CHANGES.t.md` | 6313 | 10 | 890c325c6c75a257 |
+| `CHANGES.t.md` | 6491 | 11 | dab46897aafff792 |
 | `COMPLIANCE.t.md` | 4023 | 2 | 482e91b8363ee2eb |
 | `GLOSSARY.t.md` | 12958 | 13 | 6b19a272bc3de9f7 |
-| `JRN-GRANT.t.md` | 45411 | 86 | 913fa731d3be6d6c |
+| `JRN-GRANT.t.md` | 45675 | 87 | 424083a372a51a22 |
 | `NOTICE` | 424 | — | 349753880fd74d22 |
 | `ORIGIN.t.md` | 4965 | 2 | e7341e57a94e6166 |
 | `PACK.t.md` | 6123 | 9 | cb09a957bdafb00b |
@@ -26,7 +26,7 @@ Index: ver 33, chk `sha256:8FC5511390FF0300`.
 | `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | 4081 | 3 | d44301a0f5c50e9d |
 | `docs/appendix-e/APPENDIX-E.t.html` | 16324 | 4 | fb6aca9aafdd2163 |
 | `docs/reports/RESULT_core-3-0_tests_20261203.t.md` | 3483 | 1 | 1934c4d24fe1cb16 |
-| `docs/spec/SPEC-T-FORMATS-v0.t.md` | 22279 | 9 | 306ddc17b309ca29 |
+| `docs/spec/SPEC-T-FORMATS-v0.t.md` | 22299 | 10 | 7632e9e77e5dd164 |
 | `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
 | `history/appendix-e/Appendix-E_as-received.html` | 18939 | — | 7c24c565369fc2bb |
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 33, "mod": "20261203215147000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 2, "title": "Index of the public folder", "prev": "sha256:0C62F40F47247CF5", "lang": "en", "chk": "sha256:BCDE2145AE7D6A76"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 34, "mod": "20261203215927000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 2, "title": "Index of the public folder", "prev": "sha256:BCDE2145AE7D6A76", "lang": "en", "chk": "sha256:7096970C1A39F547"}}-->

@@ -36,4 +36,4 @@ The language in which models answer, and other settings of the owner's profile.
 A dated line for every change.
 
 Accepted by: ______ (date, mark)
-<!--{"d2": ["ATOM", "README"], "d3": ["constitution", "base", "en"], "T": {"owner": "HUMAN", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Constitution", "src": "HY", "ver": 1, "mod": "20261203123103000", "chk": "sha256:5AE24CE7EEA87920"}}-->
+<!--{"d2": ["ATOM", "README"], "d3": ["constitution", "base", "en"], "T": {"owner": "HUMAN", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Constitution", "src": "HY", "ver": 2, "mod": "20261203183306000", "chk": "sha256:5AE24CE7EEA87920", "prev": "sha256:5AE24CE7EEA87920"}}-->

@@ -15,7 +15,7 @@ T.chk = "sha256:" + first 16 hex (upper case) of SHA-256 over the compact JSON o
   python3 tools/pack.py unpack PACK.t.json DIR
   python3 tools/pack.py index DIR    (writes DIR/INDEX.t.json and DIR/SHA256SUMS; INDEX.t.md is written from it by hand)
 """
-import argparse, hashlib, json, os, sys, time
+import argparse, hashlib, json, os, re, sys, time
 
 NOTE = (('.t.md', 't.md'), ('.t.txt', 't.txt'), ('.md', 'md'), ('.txt', 'txt'))
 RULE_CHK = ("sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, "
@@ -45,17 +45,22 @@ def split_tail(text):
     return (body[:-1] if body.endswith('\n') else body), json.loads(t[i + 4:-3])
 
 
-def note_chk(id_, content, tail, legacy=False):
+def note_chk(id_, content, tail, legacy=False, sort_links=True):
+    """Sum of a note, as tools/tmd.py: the list of links sorted (fmt 2, from 3.12.2026).
+    sort_links=False: fmt 1 dialect (links as written); legacy=True: the sort_keys dialect before 25.11.2026."""
     T = tail.get('T', {})
+    links = tail.get('d2')
+    if sort_links and not legacy and isinstance(links, list):
+        links = sorted(links)
     o = {'id': id_, 'title': T.get('title'), 'tags': tail.get('d3'), 'content': content,
-         'links': tail.get('d2')}
+         'links': links}
     c = json.dumps(o, ensure_ascii=False, separators=(',', ':'), sort_keys=legacy)
     return 'sha256:' + hashlib.sha256(c.encode('utf-8')).hexdigest()[:16].upper()
 
 
 def note_id(path):
     b = path.replace(os.sep, '/').rsplit('/', 1)[-1]
-    return b[:-5] if b.endswith('.t.md') else b  # README.md -> id "README.md", as tools/tmd.py
+    return re.sub(r'\.t\.(md|txt|html|js|json)$', '', b)  # README.md -> id "README.md", as tools/tmd.py
 
 
 def key_and_kind(path, with_path=False):
@@ -146,6 +151,8 @@ def check(path, members=False):
             mark, why = '▪︎', 'owner %s' % t.get('T', {}).get('owner', '?')
         elif note_chk(nid, body, t) == t.get('T', {}).get('chk'):
             mark, why = '▪︎', 'owner %s, own tail OK' % t.get('T', {}).get('owner', '?')
+        elif note_chk(nid, body, t, sort_links=False) == t.get('T', {}).get('chk'):
+            mark, why = '°', 'fmt 1 sum (links not sorted): accepted as a dialect'
         elif note_chk(nid, body, t, legacy=True) == t.get('T', {}).get('chk'):
             mark, why = '°', 'older sum (keys sorted): accepted as a dialect'
         else:
@@ -188,7 +195,7 @@ def index(root):
     for rel in paths:
         raw = open(os.path.join(root, rel), 'rb').read()
         e = {'path': rel, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'source': src.get(rel)}
-        if rel.endswith('.md'):
+        if rel.endswith('.md') or rel.endswith('.t.html'):
             _, t = split_tail(raw.decode('utf-8'))
             if t:
                 T = t.get('T', {})

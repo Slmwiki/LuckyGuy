@@ -61,7 +61,7 @@ Until 24.11.2026 the project signed with the keys sorted (its own older dialect)
 
 ‡ For a packet the formula is not given in the sources. The gateway applies the same formula through the table in `ATOM.t.md`: `Id→id`, `a(d1)→content`, `b(d2)→links`, `c(d3)→tags`, `T.title→title` (empty if absent). This is a machine proposal; it lives in one function, `chk_packet`.
 
-## What is tested (on the host, CPython 3.13): 38/38 in the public repository
+## What is tested (on the host, CPython 3.13): 31/31 in this branch (38/38 while the folder sat inside `main`, where more `.t.md` files were found)
 
 - Its own JSON serializer matches `json.dumps(sort_keys, compact, ensure_ascii=False)` on 3000 random values.
 - `chk_tmd` reproduces `T.chk` of every `.t.md` file in the repository with the core recipe.
@@ -80,4 +80,4 @@ Until 24.11.2026 the project signed with the keys sorted (its own older dialect)
 - Speed: how many packets per second the gateway holds, and whether 921600 baud is enough for 20–30 sensors.
 - No Ethernet uplink (UART only). The script does not set an ESP-NOW rate above 1 Mbit/s.
 - No protection: the gateway accepts packets from any sensor, without ESP-NOW encryption (see `sec_check.py` and `../ZIGBEE.t.md`).
-<!--{"d2": ["ATOM", "ZIGBEE", "NB-esp32"], "d3": ["readme", "nb-esp32", "script"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "NB-gateway: the ESP32 gateway script", "ver": 4, "mod": "20261125190000000", "prev": "sha256:A8A79670D4285D50", "src": "HY", "chk": "sha256:509668D628316C24"}}-->
+<!--{"d2": ["ATOM", "ZIGBEE", "NB-esp32"], "d3": ["readme", "nb-esp32", "script"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "NB-gateway: the ESP32 gateway script", "ver": 5, "mod": "20261203122937000", "prev": "sha256:509668D628316C24", "src": "HY", "chk": "sha256:5136037DB649AFC7"}}-->

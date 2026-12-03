@@ -98,8 +98,8 @@ What this means for us:
 | DoS on the queue | Partly. Memory is limited (64), nothing crashes, losses are counted (`drop_q`). But there is no limit per sender: one source of junk fills the queue with LOG atoms, and an honest packet is dropped | `sec_check`: 100 junk → queue 64, honest one dropped |
 | Jamming the air | Not solvable by a protocol (nor for Zigbee) | — |
 | Physical access | Open. A line on UART changes the configuration without a password: `chk:off`, `max`, channel. MicroPython files can be read from flash | `sec_check`: `chk` switched off from the wire |
-| Corruption in transit | Closed: `T.chk`, size ≤ 250 B, UTF-8, tail parsed from the end; wrong packets are not corrected and not forwarded | tests 38/38 |
-| Injection through LOG | Closed: the original packet is escaped in JSON and does not break the line | tests 38/38 |
+| Corruption in transit | Closed: `T.chk`, size ≤ 250 B, UTF-8, tail parsed from the end; wrong packets are not corrected and not forwarded | host tests (31/31 in this branch) |
+| Injection through LOG | Closed: the original packet is escaped in JSON and does not break the line | host tests (31/31 in this branch) |
 
 ### What `T.chk` gives
 
@@ -148,4 +148,4 @@ Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). The text was w
   }
 }
 ```
-<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 4, "mod": "20261125190000000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "The atom and Zigbee", "prev": "sha256:8B2E3AC577DED4BE", "lang": "en", "chk": "sha256:F5BAA58F37B0ACB3"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 5, "mod": "20261203122937000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "The atom and Zigbee", "prev": "sha256:F5BAA58F37B0ACB3", "lang": "en", "chk": "sha256:B57E1A0EFACCD992"}}-->

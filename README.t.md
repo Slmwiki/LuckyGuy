@@ -19,7 +19,7 @@ Materials for a separate NLnet application: the lowest level of the atomic struc
   - `nbgw.py`: the core: parsing `Id(a;b;c+t)`, tail from the end, `T.chk`, time mark, queue of 64, LOG `•`;
   - `main.py`: ESP-NOW → UART → Raspberry Pi;
   - `config.t`: the script configuration in the tail of an atom;
-  - `test_nbgw.py`, `test_result.txt`: tests on the host (38/38 in the public repository; the number depends on how many `.t.md` files are found);
+  - `test_nbgw.py`, `test_result.txt`: tests on the host (31/31 in this branch; the number depends on how many `.t.md` files are found next to the script: it was 38/38 while this folder sat inside `main`);
   - `sec_check.py`, `sec_check.txt`: ‡ threat check: what the gateway does not block yet (replay, forged `chk`, spoofing, control over UART, queue flooding).
 
 ## Status
@@ -28,7 +28,7 @@ Materials for a separate NLnet application: the lowest level of the atomic struc
 
 ## Copyright
 
-Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION. Full licence texts are in `LICENSES/`. The machine index of files with hashes is `INDEX.t.json`.
+Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION. Full licence texts are in `LICENSES/`. File hashes: `SHA256SUMS`, check with `sha256sum -c SHA256SUMS`.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 
@@ -38,7 +38,11 @@ Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 | PROTOCOL | MIT |
 | FORMAT | CC-BY-4.0 |
 
+## Other branches
+
+`ATOM.t.md` refers to `GLOSSARY.t.md` and `PACK.t.md`: they are in branch `main` of this repository, together with the project description. The scripts `tools/tmd.py` and `tools/pack.py` mentioned in the texts are in branch `tools`.
+
 ## Open
 
 - Gateway protection: a signature `T.sig` with a key per device, a counter `T.n` against replay, a limit per sender (see `ZIGBEE.t.md`).
-<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "NB-esp32", "ver": 4, "mod": "20261125190000000", "prev": "sha256:F29C98F083EF0D67", "src": "HY", "chk": "sha256:975B94BC537317B6"}}-->
+<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "NB-esp32", "ver": 5, "mod": "20261203122937000", "prev": "sha256:975B94BC537317B6", "src": "HY", "chk": "sha256:4D5869BFEF0BB0F1"}}-->

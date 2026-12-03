@@ -1,11 +1,4 @@
 PASS cjson matches json.dumps on 3000 random values
-PASS chk .t.md CHANGES.t.md
-PASS chk .t.md GLOSSARY.t.md
-PASS chk .t.md INDEX.t.md
-PASS chk .t.md JRN-GRANT.t.md
-PASS chk .t.md PACK.t.md
-PASS chk .t.md PARADOX-EN.t.md
-PASS chk .t.md README.t.md
 PASS chk .t.md ATOM.t.md
 PASS 2000 sim packets parse, stamp only adds ts
 PASS parse S1(t;1;C+{})
@@ -37,4 +30,4 @@ PASS control merges tail, q fixed
 PASS control rejects foreign Id
 PASS stat atom parses
 
-38/38 passed
+31/31 passed

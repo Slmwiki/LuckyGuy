@@ -23,13 +23,13 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 5222,
-    "sha256": "5cd98f2f3fa4716b134d01e9ce5e9342c2661f5ec8950d55b1a7ff9eb128ce03",
+    "bytes": 5400,
+    "sha256": "c552341c6113ddc8df7cfc34388794a57c902532f2f0cc1814f9a8859fe8251f",
     "source": null,
     "title": "How changes are made",
-    "ver": 6,
-    "mod": "20261203151037000",
-    "chk": "sha256:CFE5748C543C4356",
+    "ver": 7,
+    "mod": "20261203151807000",
+    "chk": "sha256:88F9146C109F4892",
     "owner": "HUMAN",
     "public": true
    },
@@ -143,13 +143,13 @@
    },
    {
     "path": "docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md",
-    "bytes": 3039,
-    "sha256": "b96e16da95a83b97ada0e62e7c116c7a10348af40a50828a9a8a95f2b7bd93a2",
+    "bytes": 4081,
+    "sha256": "90109e7cc79e1cf70822b88ff6f6da9a1d9749d8c39c0cf04a6fe0d0287f23bb",
     "source": null,
     "title": "Appendix E: авторство (поправка)",
-    "ver": 1,
-    "mod": "20261203140000000",
-    "chk": "sha256:585449B2F432F719",
+    "ver": 2,
+    "mod": "20261203151754000",
+    "chk": "sha256:ACC83A6AE96FB70C",
     "owner": "AL"
    },
    {
@@ -178,12 +178,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 29,
-  "mod": "20261203141037000",
+  "ver": 30,
+  "mod": "20261203141808000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:AFDC37B1B055B66B",
-  "prev": "sha256:1D7951A9339BD628"
+  "chk": "sha256:7028D7E7AA1BC94A",
+  "prev": "sha256:AFDC37B1B055B66B"
  }
 }

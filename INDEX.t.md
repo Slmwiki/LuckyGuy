@@ -2,12 +2,12 @@
 
 The machine index is `INDEX.t.json` (paths, sizes, sha256, versions and `chk` from the tails). The sha256 is taken over the whole file as it lies in the repository; check in one command: `sha256sum -c SHA256SUMS`. This page is its copy for people. The index is built by a script (`python3 tools/pack.py index .`) and is not edited by hand.
 
-Index: ver 29, chk `sha256:AFDC37B1B055B66B`.
+Index: ver 30, chk `sha256:7028D7E7AA1BC94A`.
 
 | File | Bytes | Version | sha256 (first 16) |
 | --- | --- | --- | --- |
 | `ATOM.t.md` | 19060 | 22 | e84e5a22690140d2 |
-| `CHANGES.t.md` | 5222 | 6 | 5cd98f2f3fa4716b |
+| `CHANGES.t.md` | 5400 | 7 | c552341c6113ddc8 |
 | `GLOSSARY.t.md` | 12762 | 11 | a6eaadbe14e0ae66 |
 | `JRN-GRANT.t.md` | 43776 | 83 | c09934f29d48b44e |
 | `PACK.t.md` | 6110 | 7 | 93b6f8982c28cf89 |
@@ -20,8 +20,8 @@ Index: ver 29, chk `sha256:AFDC37B1B055B66B`.
 | `LICENSES/Apache-2.0.txt` | 10280 | — | 074e6e32c86a4c0e |
 | `LICENSES/CC-BY-4.0.txt` | 17023 | — | d557539df68e771c |
 | `LICENSES/MIT.txt` | 1065 | — | 8f9021adf7e84f7c |
-| `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | 3039 | 1 | b96e16da95a83b97 |
+| `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | 4081 | 2 | 90109e7cc79e1cf7 |
 | `docs/appendix-e/APPENDIX-E.t.html` | 16262 | — | e241650fa7ee9155 |
 | `history/Notebook_OnePearl_v0.1.html` | 37201 | — | a1c855604898fa71 |
 | `history/appendix-e/Appendix-E_as-received.html` | 18939 | — | 7c24c565369fc2bb |
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 29, "mod": "20261203151037000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:DF3EC48F97F501BC", "lang": "en", "chk": "sha256:E764342112633660"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 30, "mod": "20261203151808000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "title": "Index of the public folder", "prev": "sha256:E764342112633660", "lang": "en", "chk": "sha256:DFEEAF6F1967F1FD"}}-->

@@ -18,4 +18,10 @@
 ## Идеи автора в документе
 - Подтверждение намерения веком (eyelid switch): взгляд выбирает шестиугольник, закрытый на 2–3 с глаз и затем второй подтверждают действие. `src: HU`.
 - Отказ от выпадающих меню, переход к пространственным (гексагональным) раскладкам, VR, голос, взгляд и жест.
-<!--{"d2":["COPY-ORIGIN"],"d3":["§","©","authorship"],"T":{"ver":1,"mod":"20261203140000000","chk":"sha256:585449B2F432F719","fmt":1,"owner":"AL","src":"HU","title":"Appendix E: авторство (поправка)"}}-->
+
+## ‡ Где опубликовано
+- Исправленная версия, постоянная ссылка: https://codeberg.org/LuckyGuy/NotizBuch/src/commit/82832191ecca3dfc641c96fd6693ec0404365fb3/docs/appendix-e/APPENDIX-E.t.html (коммит `82832191ecca3dfc641c96fd6693ec0404365fb3`, тег `appendix-e-v3`).
+- Оригинал как получен: https://codeberg.org/LuckyGuy/NotizBuch/src/commit/82832191ecca3dfc641c96fd6693ec0404365fb3/history/appendix-e/Appendix-E_as-received.html
+- Метка времени: FreeTSA (RFC 3161), 03.12.2026 14:11:17 GMT, серийный номер 0x0B03393F, на список сумм трёх файлов (первая версия этой заметки, sha256 `b96e16da95a83b97ada0e62e7c116c7a10348af40a50828a9a8a95f2b7bd93a2`); проверка OK.
+- Хэш коммита подтверждён владельцем 03.12.2026. Та же запись есть в ORIGIN (закрытый раздел).
+<!--{"d2": ["COPY-ORIGIN", "APPENDIX-E"], "d3": ["§", "©", "authorship"], "T": {"ver": 2, "mod": "20261203151754000", "chk": "sha256:ACC83A6AE96FB70C", "fmt": 1, "owner": "AL", "src": "HU", "title": "Appendix E: авторство (поправка)", "prev": "sha256:585449B2F432F719"}}-->

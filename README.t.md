@@ -63,4 +63,4 @@ Screenshots with different design themes are in the folder `screens/`: the Note 
 ## Licence and provenance
 
 Knopf 3.0 is wikitext and CSS that runs inside TiddlyWiki (BSD-3-Clause, Jeremy Ruston and contributors). TiddlyWiki is not copied here. The licence of the Knopf package is not decided yet; names and marks (SlmWiki, Notizbuch, Knopf, NB-) are not licensed. Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
-<!--{"d2": ["README", "GLOSSARY"], "d3": ["knopf", "readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Knopf 3.0 (TiddlyWiki 5.4.x edition)", "src": "HY", "ver": 4, "mod": "20261203183306000", "chk": "sha256:A61AFB874141F184", "prev": "sha256:B868350359C14E79"}}-->
+<!--{"d2": ["README", "GLOSSARY"], "d3": ["knopf", "readme", "en"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Knopf 3.0 (TiddlyWiki 5.4.x edition)", "src": "HY", "ver": 5, "mod": "20261203215038000", "chk": "sha256:A61AFB874141F184", "prev": "sha256:A61AFB874141F184", "edited_by": "SLM"}}-->

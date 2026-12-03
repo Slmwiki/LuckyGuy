@@ -23,13 +23,13 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 4722,
-    "sha256": "153c3efa8fbda82d7363c3841e242341927d28ffd89581f6e5b13e0211eddeca",
+    "bytes": 4997,
+    "sha256": "ca67d7103ce7fc4ab0e85888b56d6586609be2fda644d56dc03a0cd01a3a3693",
     "source": null,
     "title": "How changes are made",
-    "ver": 4,
-    "mod": "20261203123020000",
-    "chk": "sha256:559ECEBFD18A63C0",
+    "ver": 5,
+    "mod": "20261203134233000",
+    "chk": "sha256:F7A8AA09B6CFD96A",
     "owner": "HUMAN",
     "public": true
    },
@@ -71,37 +71,37 @@
    },
    {
     "path": "PARADOX-EN.t.md",
-    "bytes": 9901,
-    "sha256": "99dda3fbe823210f1dbc6b27493d290ff02e4dc091da6df19718e7d314a3b3f6",
+    "bytes": 12634,
+    "sha256": "5e9d20d1b35ef3b60c0b52397f154e5c51bacde94d9a075c770ef45515de0b36",
     "source": "journal/PARADOX-EN.t.md",
     "title": "The Data Representation Paradox",
-    "ver": 2,
-    "mod": "20261125002107000",
-    "chk": "sha256:4007E4978F565715",
+    "ver": 3,
+    "mod": "20261203134226000",
+    "chk": "sha256:6052F9CAB5D8F5B7",
     "owner": "HUMAN",
     "public": true
    },
    {
     "path": "README.md",
-    "bytes": 820,
-    "sha256": "28507d47fd612f2cdeb3369b1ab24c0dd0a947c1cb06cd98f64cdd7a7d84f7c0",
+    "bytes": 828,
+    "sha256": "e4d102a42ba9e06c92e008c8390c76d6b20c0b85337ed57402af432cda311170",
     "source": null,
     "title": "Notizbuch: open materials (pointer)",
-    "ver": 4,
-    "mod": "20261203123020000",
-    "chk": "sha256:F327C89045E18AB1",
+    "ver": 5,
+    "mod": "20261203134226000",
+    "chk": "sha256:143FE1A516B10C20",
     "owner": "SLM",
     "public": true
    },
    {
     "path": "README.t.md",
-    "bytes": 11202,
-    "sha256": "2dd98063aa254bb003432aecdd75be72d1df9d341ec65bc1f21875dc211e81aa",
+    "bytes": 11357,
+    "sha256": "e818a581c6e78daafd64c1ca2fe80d74048e7774292597fcf4bb18d61e7eda50",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 16,
-    "mod": "20261203123041000",
-    "chk": "sha256:0F8701781C15E82C",
+    "ver": 17,
+    "mod": "20261203134226000",
+    "chk": "sha256:B0A2FCF01BE86118",
     "owner": "SLM",
     "public": true
    },
@@ -119,8 +119,8 @@
    },
    {
     "path": "llms.txt",
-    "bytes": 1886,
-    "sha256": "a8c9cc587bbc8ae8db2d2a39a5cd9d9ccbb5ba145a1ba0555cc50a385ec22f3f",
+    "bytes": 2313,
+    "sha256": "631b3344f980ee903a2bdc10b8b459f6539bb977e55601a9b84bd1e4639d669f",
     "source": null
    },
    {
@@ -155,12 +155,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 27,
-  "mod": "20261203113041000",
+  "ver": 28,
+  "mod": "20261203124233000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:F71C2D7806353A7D",
-  "prev": "sha256:DE1F31E0FB653329"
+  "chk": "sha256:1D7951A9339BD628",
+  "prev": "sha256:F71C2D7806353A7D"
  }
 }

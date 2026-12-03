@@ -20,6 +20,11 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 
 - [ATOM.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/ATOM.t.md): the atomic packet and the atomic copyright
 
+## Papers
+
+- [PARADOX-EN.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/PARADOX-EN.t.md): the data representation paradox: why an object loses its properties when it moves between systems
+- [MACHINE-LOGIC-EN.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/slmwiki/papers/MACHINE-LOGIC-EN.t.md): branch `slmwiki`: machine psychology and the formal foundations of machine logic (‡ machine translation)
+
 ## Other branches
 
 - [esp32](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/esp32/README.t.md): ESP32 gateway, simulation, provenance

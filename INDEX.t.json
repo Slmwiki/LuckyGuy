@@ -23,13 +23,13 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 3902,
-    "sha256": "dabb440cb5c39e228cefb98c8d1ceb0d0649d8d067bff2be898f4fcc85ccbd6a",
+    "bytes": 4722,
+    "sha256": "153c3efa8fbda82d7363c3841e242341927d28ffd89581f6e5b13e0211eddeca",
     "source": null,
     "title": "How changes are made",
-    "ver": 3,
-    "mod": "20261203095210000",
-    "chk": "sha256:4C22053B94DDBF2B",
+    "ver": 4,
+    "mod": "20261203123020000",
+    "chk": "sha256:559ECEBFD18A63C0",
     "owner": "HUMAN",
     "public": true
    },
@@ -58,26 +58,14 @@
     "public": true
    },
    {
-    "path": "MANIFEST.t.md",
-    "bytes": 1918,
-    "sha256": "064880793a4eaf0269c924929dbf1705d23f084c585a6935bc0b01f036c8510a",
-    "source": null,
-    "title": "Manifest",
-    "ver": 1,
-    "mod": "20261126004045000",
-    "chk": "sha256:36263DF1D50298A7",
-    "owner": "HUMAN",
-    "public": true
-   },
-   {
     "path": "PACK.t.md",
-    "bytes": 6032,
-    "sha256": "6d2731e433867db12fc7012ae47c22e24f0bffa7080f44a987fe7370181ab291",
+    "bytes": 6110,
+    "sha256": "93b6f8982c28cf892821de461f16a7fe3b1b4a0a58794727421a091795c9c43d",
     "source": null,
     "title": "NotizBuch packet: what .t.json means",
-    "ver": 6,
-    "mod": "20261203095210000",
-    "chk": "sha256:48BD34DF61C6C664",
+    "ver": 7,
+    "mod": "20261203123020000",
+    "chk": "sha256:5D39586D2B291CE8",
     "owner": "SLM",
     "public": true
    },
@@ -95,25 +83,25 @@
    },
    {
     "path": "README.md",
-    "bytes": 660,
-    "sha256": "1f2a3baba361690ddb29655c8a790b15bd0ae08567e478630772a2e8e557ee3c",
+    "bytes": 820,
+    "sha256": "28507d47fd612f2cdeb3369b1ab24c0dd0a947c1cb06cd98f64cdd7a7d84f7c0",
     "source": null,
     "title": "Notizbuch: open materials (pointer)",
-    "ver": 3,
-    "mod": "20261125172800000",
-    "chk": "sha256:0760CD6CE5D135D2",
+    "ver": 4,
+    "mod": "20261203123020000",
+    "chk": "sha256:F327C89045E18AB1",
     "owner": "SLM",
     "public": true
    },
    {
     "path": "README.t.md",
-    "bytes": 10625,
-    "sha256": "ab6adc97d5a38f9f40288d3422d05820793009ccd6cb76e0c07ee7a1a29fb3e2",
+    "bytes": 11202,
+    "sha256": "2dd98063aa254bb003432aecdd75be72d1df9d341ec65bc1f21875dc211e81aa",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 15,
-    "mod": "20261203095859000",
-    "chk": "sha256:7C884B45004DAE8D",
+    "ver": 16,
+    "mod": "20261203123041000",
+    "chk": "sha256:0F8701781C15E82C",
     "owner": "SLM",
     "public": true
    },
@@ -131,8 +119,8 @@
    },
    {
     "path": "llms.txt",
-    "bytes": 1406,
-    "sha256": "eca717a16c3834d763ae9f35a17046e08ae41ee957a6d47b2d47114487cc3e73",
+    "bytes": 1886,
+    "sha256": "a8c9cc587bbc8ae8db2d2a39a5cd9d9ccbb5ba145a1ba0555cc50a385ec22f3f",
     "source": null
    },
    {
@@ -158,18 +146,6 @@
     "bytes": 37201,
     "sha256": "a1c855604898fa71acd5e67221587706aefeab745819ac4bc3fe377eb672cbd2",
     "source": "history/Notebook_OnePearl_v0.1.html"
-   },
-   {
-    "path": "tools/pack.py",
-    "bytes": 10812,
-    "sha256": "eb3e38c4a38fa8b0b61d93396361140251ef73a76785fa4cbadb0e9562ebc71f",
-    "source": null
-   },
-   {
-    "path": "tools/tmd.py",
-    "bytes": 2941,
-    "sha256": "ebc0d79c4a99cd2394987e6a182c19f00c18ed4885919be19e1ec936e57292e0",
-    "source": "tools/tmd.py"
    }
   ]
  },
@@ -179,12 +155,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 26,
-  "mod": "20261203085859000",
+  "ver": 27,
+  "mod": "20261203113041000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:DE1F31E0FB653329",
-  "prev": "sha256:16685DEB5C74A79F"
+  "chk": "sha256:F71C2D7806353A7D",
+  "prev": "sha256:DE1F31E0FB653329"
  }
 }

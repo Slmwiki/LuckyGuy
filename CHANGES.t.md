@@ -17,14 +17,18 @@ All uploads form one line of history. Nothing was overwritten (no force push); e
 | `eaadb37` | 25.11.2026, 11:32 | 34 | ver 19 | "Who owns what", OPT_OUT wording (Art. 4 DSM), single-origin note, terms Notizbuch/SlmWiki, checker `tools/tmd.py` |
 | `7f4308b` | 25.11.2026, 11:40 | 35 | ver 20 | This note `CHANGES.t.md`; the notebook keeps its own versions |
 | web edits | 25.11.2026, about 18:30 | 33 | ver 20 | By the owner in the Codeberg editor: `README.md` and `README.t.md` rewritten for an English-only repository; `README-RU.t.md` and `PARADOX.t.md` removed |
-| this upload | 25.11.2026, evening | 36 | ver 21 | Everything in English: `JRN-GRANT.t.md` and `NB-esp32/` translated (each file ver + 1, `prev` = the old `chk`); new `GLOSSARY.t.md`, `PACK.t.md` (what `.t.json` means) and `tools/pack.py` (builds and checks `.t.json` packets, rebuilds this index) |
-| split | 03.12.2026 | – | rebuilt | The repository is split into branches `main`, `esp32`, `knopf`, `pages` (new, no shared history); `NB-esp32/` moved out of `main` (the atomic packet, its schema and the licence texts stay in `main`); tag `pf-2026-submitted` on `e6fc5f7`. Links fixed |
+| `4046c5c` | 26.11.2026, 00:07 | 36 | ver 21 | Everything in English: `JRN-GRANT.t.md` and `NB-esp32/` translated (each file ver + 1, `prev` = the old `chk`); new `GLOSSARY.t.md`, `PACK.t.md` (what `.t.json` means) and `tools/pack.py` (builds and checks `.t.json` packets, rebuilds this index) |
+| `534313d`, `8e13292` | 26.11.2026, 00:26–00:31 | 37 | ver 21–22 | `llms.txt`, the entry point for machines; raw URLs for machine access |
+| `e6fc5f7` | 26.11.2026, 00:41 | 38 | ver 23 | `MANIFEST.t.md` (rules of conduct); the state of the Prototype Fund application, tag `pf-2026-submitted` |
+| `21cd71d` | 03.12.2026, 09:52 | 22 | ver 24 | The repository is split into branches `main`, `esp32`, `knopf`, `pages` (new, no shared history); `NB-esp32/` moved out of `main` (the atomic packet, its schema and the licence texts stay in `main`) |
+| `6b3c34c`, `1c218d6` | 03.12.2026, 09:54–09:58 | 22 | ver 25–26 | README: layers, names and versions; how the layers fit together |
+| this upload | 03.12.2026 | 19 | ver 27 | New branches `slmwiki` (open base: constitution, format, licences) and `tools` (the scripts, written by the machine); `MANIFEST.t.md` leaves `main` (the manifest is kept in a closed section); tag `slmwiki-first-mention` on `3536e5e`; links fixed |
 
 The way a change travels:
 
 1. The author decides; the decision is written into the journal `JRN-GRANT.t.md` as a dated entry. Entries written by the machine are marked ‡.
 2. The source file is changed. Its tail gets `ver` + 1, a new `chk`, and `prev` = the old `chk`.
-3. A script rebuilds the index: `python3 tools/pack.py index .` writes `INDEX.t.json` and `SHA256SUMS`; `python3 tools/pack.py check INDEX.t.json` stops if the seal or the JSON is wrong.
+3. A script rebuilds the index (the scripts are in branch `tools`): `python3 tools/pack.py index .` writes `INDEX.t.json` and `SHA256SUMS`; `python3 tools/pack.py check INDEX.t.json` stops if the seal or the JSON is wrong.
 4. Checks before upload: `python3 tools/tmd.py check $(find . -name '*.md')`, `sha256sum -c SHA256SUMS`, `python3 tools/pack.py check INDEX.t.json`.
 5. Upload to Codeberg only after the author's "yes", then a fresh clone is checked the same way.
 
@@ -32,7 +36,8 @@ The way a change travels:
 
 - History of the repository: `git log --oneline` shows the commits above, one line, oldest at the bottom.
 - Files as uploaded: `sha256sum -c SHA256SUMS` in a fresh clone.
-- History inside a file: the tail of `JRN-GRANT.t.md` holds its version and the checksum of the previous version; `python3 tools/tmd.py check JRN-GRANT.t.md` recomputes the checksum.
+- History inside a file: the tail of `JRN-GRANT.t.md` holds its version and the checksum of the previous version; `python3 tools/tmd.py check JRN-GRANT.t.md` (script from branch `tools`) recomputes the checksum.
+- Branches: `git branch -r` lists them; each holds its own `SHA256SUMS`.
 
 `chk` proves that a file arrived whole. It is not a signature and does not protect against deliberate forgery.
-<!--{"d2": ["JRN-GRANT", "NB-KOOFR-INDEX", "README"], "d3": ["changes", "sponsors", "en"], "T": {"owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "How changes are made", "ver": 3, "mod": "20261203095210000", "prev": "sha256:CB2B38FA7A2CD99B", "chk": "sha256:4C22053B94DDBF2B"}}-->
+<!--{"d2": ["JRN-GRANT", "NB-KOOFR-INDEX", "README"], "d3": ["changes", "sponsors", "en"], "T": {"owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "How changes are made", "ver": 4, "mod": "20261203123020000", "prev": "sha256:4C22053B94DDBF2B", "chk": "sha256:559ECEBFD18A63C0"}}-->

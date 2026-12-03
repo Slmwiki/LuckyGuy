@@ -27,19 +27,18 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | --- | --- | --- |
 | `README.md` | Short pointer shown on the repository page | en |
 | `README.t.md` | This description | en |
-| `MANIFEST.t.md` | SlmWiki manifest: meaning and rules of conduct (author's text, unchanged) | en |
 | `PARADOX-EN.t.md` | Note "The Data Representation Paradox" | en |
 | `GLOSSARY.t.md` | Glossary of the project's words, with references | en |
 | `PACK.t.md` | What a `.t.json` package is | en |
-| `JRN-GRANT.t.md` | Grant application journal; entries marked ‡ were written by the machine | ru (translation in progress) |
+| `JRN-GRANT.t.md` | Grant application journal; entries marked ‡ were written by the machine | en (translated from the Russian original ‡) |
 | `ATOM.t.md`, `copyright-atom.schema.json` | The atomic packet and the atomic copyright; schema of the copyright block | en, json |
 | `LICENSES/` | Full licence texts: Apache-2.0, MIT, CC-BY-4.0 | en |
 | `history/Notebook_OnePearl_v0.1.html` | First design prototype with minimal logic; historical, not edited | ru (interface) |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
 | `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
+| `llms.txt` | Entry point for machines: raw links to the main files | en |
 | `INDEX.t.json`, `INDEX.t.md`, `SHA256SUMS` | ‡ Index of the folder and file hashes, built by script | en, json |
-| `tools/tmd.py` | ‡ Checker for `.t.md` tails (`chk`), Python standard library only | en |
-| `tools/pack.py` | ‡ Builds, checks and unpacks `.t.json` packages, Python standard library only | en |
+| branch `tools` | ‡ `tools/tmd.py` (checker for `.t.md` tails) and `tools/pack.py` (builds, checks and unpacks `.t.json` packages): Python standard library only, written by the machine, kept in their own branch | en |
 
 The repository is in English. Other languages will be added later as layers: first the European base languages (German, Italian, Spanish, French), then others.
 
@@ -49,12 +48,14 @@ The repository is split into branches; history is kept, nothing was rewritten.
 
 | Branch | What it holds |
 | --- | --- |
-| `main` | Notizbuch: this description, format, glossary, journal, tools (this branch) |
+| `main` | Notizbuch: this description, format, glossary, journal (this branch) |
 | `esp32` | NB-esp32: gateway script, simulated test, Zigbee comparison, provenance, licences (own application) |
+| `slmwiki` | The open base of SlmWiki: the constitution (rules accepted by anyone who starts a notebook; format and protocol are fixed in it), the format `ATOM.t.md` and the licence texts; deliberately almost empty |
+| `tools` | Reusable scripts written by the machine (author_type AI): the tail checker and the package tool |
 | `knopf` | Knopf 3.0, the last edition for TiddlyWiki 5.x: package, install notes, screenshots |
-| `pages` | The page published at https://luckyguy.codeberg.page/NotizBuch/ |
+| `pages` | The web page for https://luckyguy.codeberg.page/NotizBuch/; for now an empty placeholder, served once the Codeberg Pages webhook is set |
 
-The tag `pf-2026-submitted` marks the state of `main` when the Prototype Fund application was submitted (commit e6fc5f7, 25.11.2026); at that time the ESP32 materials were in the folder `NB-esp32/` of `main`.
+The tag `pf-2026-submitted` marks the state of `main` when the Prototype Fund application was submitted (commit e6fc5f7, 26.11.2026, 00:41 Berlin time); at that time the ESP32 materials were in the folder `NB-esp32/` of `main`, and the scripts in `tools/`. The tag `slmwiki-first-mention` marks the first commit that names SlmWiki (commit 3536e5e, 24.11.2026).
 
 ## Names
 
@@ -82,9 +83,9 @@ Core, logic and design are versioned separately (in the files: `vL` for logic, `
 
 A `.t.md` file is ordinary Markdown with a one-line tail at the end: `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. `d2` are links, `d3` are tags, `T` holds version, time, owner and `chk`. The file reads in any editor or browser, without a server. NotizBuch is not a new file format: it extends Markdown.
 
-`chk` = `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the JSON `{id, title, tags, content, links}`: `id` is the file name without `.t.md`, `title` is `T.title`, `tags` is `d3`, `content` is the text up to the line break before the tail, `links` is `d2`; keys in exactly this order (not sorted), no spaces, UTF-8. `chk` shows that the file arrived whole; it is an integrity check, not a signature and not protection against forgery. Check every tail with `python3 tools/tmd.py check $(find . -name '*.md')` (Python 3, standard library only). Some older files were signed with the keys sorted; readers accept such a sum as a dialect for backward compatibility and rewrite nothing.
+`chk` = `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the JSON `{id, title, tags, content, links}`: `id` is the file name without `.t.md`, `title` is `T.title`, `tags` is `d3`, `content` is the text up to the line break before the tail, `links` is `d2`; keys in exactly this order (not sorted), no spaces, UTF-8. `chk` shows that the file arrived whole; it is an integrity check, not a signature and not protection against forgery. Check every tail with `python3 tools/tmd.py check $(find . -name '*.md')` (Python 3, standard library only; the script is in branch `tools`). Some older files were signed with the keys sorted; readers accept such a sum as a dialect for backward compatibility and rewrite nothing.
 
-A `.t.json` package carries many notes (a few, or a hundred) in one JSON file. Its tail, the last members of the file, says who built it, from which sources and which notes it carries; one checksum seals the whole package, and every note keeps its own tail. See `PACK.t.md`; build and check with `tools/pack.py`.
+A `.t.json` package carries many notes (a few, or a hundred) in one JSON file. Its tail, the last members of the file, says who built it, from which sources and which notes it carries; one checksum seals the whole package, and every note keeps its own tail. See `PACK.t.md`; build and check with `tools/pack.py` (branch `tools`).
 
 In tails, `T.owner` says whose record it is (HUMAN or SLM, the machine). The copyright block's `author_type` says where the text comes from: HU human, HY human and AI together, AI machine. HY can change to HU after the author's own edits.
 
@@ -96,7 +97,7 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 
 ## Copyright
 
-Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
+Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "MANIFEST", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 15, "mod": "20261203095859000", "chk": "sha256:7C884B45004DAE8D", "prev": "sha256:4858B806EF367AB6"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 16, "mod": "20261203123041000", "chk": "sha256:0F8701781C15E82C", "prev": "sha256:7C884B45004DAE8D"}}-->

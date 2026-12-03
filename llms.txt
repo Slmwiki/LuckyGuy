@@ -14,11 +14,17 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 
 ## Rules of conduct
 
-- [MANIFEST.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/MANIFEST.t.md): SlmWiki manifest: meaning and the rules of conduct for models
+- [CONSTITUTION.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/slmwiki/CONSTITUTION.t.md): branch `slmwiki`: the base constitution that anyone starting a notebook accepts; format and protocol are fixed, the owner writes the rest
 
 ## Format
 
 - [ATOM.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/ATOM.t.md): the atomic packet and the atomic copyright
+
+## Other branches
+
+- [esp32](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/esp32/README.t.md): ESP32 gateway, simulation, provenance
+- [tools](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/tools/README.t.md): tail checker and package tool (Python, written by the machine)
+- [knopf](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/knopf/README.t.md): Knopf 3.0 for TiddlyWiki 5.x
 
 ## Licences
 

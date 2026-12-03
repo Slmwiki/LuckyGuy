@@ -34,6 +34,9 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | `ATOM.t.md`, `copyright-atom.schema.json` | The atomic packet and the atomic copyright; schema of the copyright block | en, json |
 | `LICENSES/` | Full licence texts: Apache-2.0, MIT, CC-BY-4.0 | en |
 | `history/Notebook_OnePearl_v0.1.html` | First design prototype with minimal logic; historical, not edited | ru (interface) |
+| `docs/appendix-e/APPENDIX-E.t.html` | Appendix E to UI-HEX-PROTOCOL, "Perspectives of SlmWiki Evolution": corrected edition (rev. 3), author A. Lunev, references checked | en (translation machine-assisted ‡) |
+| `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | Authorship note for Appendix E: who the author is and what was corrected | ru |
+| `history/appendix-e/Appendix-E_as-received.html` | Appendix E as first received, with a wrong author line naming a language model; evidence, not edited | en |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
 | `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
 | `llms.txt` | Entry point for machines: raw links to the main files | en |
@@ -100,4 +103,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 17, "mod": "20261203134226000", "chk": "sha256:B0A2FCF01BE86118", "prev": "sha256:0F8701781C15E82C"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 18, "mod": "20261203151037000", "chk": "sha256:3ABE4EAE4B4A74CB", "prev": "sha256:B0A2FCF01BE86118"}}-->

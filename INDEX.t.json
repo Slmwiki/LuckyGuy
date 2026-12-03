@@ -23,13 +23,13 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 4997,
-    "sha256": "ca67d7103ce7fc4ab0e85888b56d6586609be2fda644d56dc03a0cd01a3a3693",
+    "bytes": 5222,
+    "sha256": "5cd98f2f3fa4716b134d01e9ce5e9342c2661f5ec8950d55b1a7ff9eb128ce03",
     "source": null,
     "title": "How changes are made",
-    "ver": 5,
-    "mod": "20261203134233000",
-    "chk": "sha256:F7A8AA09B6CFD96A",
+    "ver": 6,
+    "mod": "20261203151037000",
+    "chk": "sha256:CFE5748C543C4356",
     "owner": "HUMAN",
     "public": true
    },
@@ -95,13 +95,13 @@
    },
    {
     "path": "README.t.md",
-    "bytes": 11357,
-    "sha256": "e818a581c6e78daafd64c1ca2fe80d74048e7774292597fcf4bb18d61e7eda50",
+    "bytes": 11861,
+    "sha256": "9577e0109dbee20c4fac5a119a9e34d2a8a8e19057a29758eee98a04e576c446",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 17,
-    "mod": "20261203134226000",
-    "chk": "sha256:B0A2FCF01BE86118",
+    "ver": 18,
+    "mod": "20261203151037000",
+    "chk": "sha256:3ABE4EAE4B4A74CB",
     "owner": "SLM",
     "public": true
    },
@@ -119,8 +119,8 @@
    },
    {
     "path": "llms.txt",
-    "bytes": 2313,
-    "sha256": "631b3344f980ee903a2bdc10b8b459f6539bb977e55601a9b84bd1e4639d669f",
+    "bytes": 2564,
+    "sha256": "77a22eab8cdcc92bfcdd3afcdb779438ddb08ff3c4e2cec9fb5cc83f46195229",
     "source": null
    },
    {
@@ -142,10 +142,33 @@
     "source": null
    },
    {
+    "path": "docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md",
+    "bytes": 3039,
+    "sha256": "b96e16da95a83b97ada0e62e7c116c7a10348af40a50828a9a8a95f2b7bd93a2",
+    "source": null,
+    "title": "Appendix E: авторство (поправка)",
+    "ver": 1,
+    "mod": "20261203140000000",
+    "chk": "sha256:585449B2F432F719",
+    "owner": "AL"
+   },
+   {
+    "path": "docs/appendix-e/APPENDIX-E.t.html",
+    "bytes": 16262,
+    "sha256": "e241650fa7ee91550f6c702e6d21604358d095bc95f87005f321fe25f17a4437",
+    "source": null
+   },
+   {
     "path": "history/Notebook_OnePearl_v0.1.html",
     "bytes": 37201,
     "sha256": "a1c855604898fa71acd5e67221587706aefeab745819ac4bc3fe377eb672cbd2",
     "source": "history/Notebook_OnePearl_v0.1.html"
+   },
+   {
+    "path": "history/appendix-e/Appendix-E_as-received.html",
+    "bytes": 18939,
+    "sha256": "7c24c565369fc2bb9c2424c0216e562a189161023270b3365e3faf5683945061",
+    "source": null
    }
   ]
  },
@@ -155,12 +178,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 28,
-  "mod": "20261203124233000",
+  "ver": 29,
+  "mod": "20261203141037000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:1D7951A9339BD628",
-  "prev": "sha256:F71C2D7806353A7D"
+  "chk": "sha256:AFDC37B1B055B66B",
+  "prev": "sha256:1D7951A9339BD628"
  }
 }

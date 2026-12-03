@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="A. Lunev (SOLOMON)">
+<title>Appendix E — Perspectives of SlmWiki Evolution</title>
+<style>
+:root {
+  --bg: #18181b;
+  --line: #33333a;
+  --text: #f2f0eb;
+  --text-muted: #a1a19a;
+  --text-strong: #ffffff;
+  --active-bg: #e3dfd3;
+  --serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.7 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px;
+  background: rgba(24, 24, 27, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+header strong { color: var(--text); }
+
+.paper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 28px 120px;
+}
+
+.header-meta {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.header-meta div { margin-bottom: 6px; }
+.header-meta b { color: var(--text); }
+
+h1 {
+  font-family: var(--sans);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+  color: var(--text-strong);
+}
+
+h2 {
+  font-family: var(--sans);
+  font-size: 24px;
+  margin: 64px 0 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 18px;
+  margin: 40px 0 12px;
+  font-weight: 600;
+}
+
+p { margin: 0 0 20px; color: var(--text-muted); }
+ul { margin: 0 0 20px; padding-left: 24px; color: var(--text-muted); }
+li { margin-bottom: 8px; }
+
+em { font-style: italic; color: var(--text); }
+strong { font-weight: 600; color: var(--text); }
+
+.source-block {
+  border-left: 2px solid var(--line);
+  padding: 12px 20px;
+  margin: 24px 0 32px;
+  background: rgba(255,255,255,0.02);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.source-block p { margin: 0 0 8px; color: var(--text-muted); }
+.source-block p:last-child { margin-bottom: 0; }
+.source-block a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  word-break: break-all;
+}
+.source-block a:hover { border-bottom-color: var(--text); }
+.source-block .label { font-weight: 600; color: var(--text); }
+
+.callout {
+  background: rgba(227, 223, 211, 0.05);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--active-bg);
+  padding: 24px;
+  margin: 40px 0;
+  border-radius: 4px;
+  font-size: 18px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 60px 0;
+}
+
+footer {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+
+sup a{color:var(--text);text-decoration:none;font-family:var(--mono);font-size:12px}
+sup a:hover{text-decoration:underline}
+.refs p{scroll-margin-top:80px}
+.refs p:target{color:var(--text);background:rgba(227,223,211,.08)}
+.refs a{color:var(--text);border-bottom:1px solid var(--line);text-decoration:none;word-break:break-all}
+.note{font-family:var(--mono);font-size:13px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div><strong>UI-HEX-PROTOCOL</strong> / Appendix E</div>
+  <div>Evolutionary forecast (rev. 3)</div>
+</header>
+<main class="paper">
+  <div class="header-meta">
+    <div><b>Author:</b> A. Lunev (SOLOMON), human author</div>
+    <div><b>Translation:</b> machine-assisted ‡</div>
+    <div><b>Date:</b> 17 November 2026 · corrected edition 3 December 2026</div>
+    <div><b>Project:</b> SlmWiki / CoRAGos</div>
+    <div><b>Licence:</b> CC BY 4.0 · © 2026 A. Lunev</div>
+  </div>
+
+  <h1>Perspectives of SlmWiki Evolution: From Human Roadmap to Natural Emergence</h1>
+
+  <div class="callout">
+    <strong>Abstract.</strong> This document presents not a human-designed roadmap but an <em>evolutionary forecast</em> of the SlmWiki interface. We argue that the system will grow in directions shaped by mathematics, neuroscience and human evolution, and that our role is to <strong>recognize and accept</strong> these directions. We discuss the decline of dropdown menus, the transition to virtual reality, voice as primary input, and gesture and gaze in place of mouse and finger. This is a forecast: each direction is a hypothesis supported, where noted, by the literature.
+  </div>
+
+  <h2>1. Introduction: From Roadmap to Evolutionary Forecast</h2>
+  <p>Traditional software development assumes that humans design roadmaps and systems follow them. This document takes the <strong>evolutionary perspective</strong>: complex systems evolve according to deep structural laws, and human agency lies in <strong>choosing which branch to follow</strong>.</p>
+  <ul>
+    <li><strong>Self-organized criticality</strong>: complex systems evolve toward critical states<sup><a href="#ref-bak">[1]</a></sup>.</li>
+    <li><strong>Media shape interaction</strong>: “the medium is the message”<sup><a href="#ref-mcluhan">[2]</a></sup>.</li>
+    <li><strong>Niche construction</strong>: organisms, humans included, shape their own evolutionary pressures<sup><a href="#ref-odling">[3]</a></sup>.</li>
+  </ul>
+  <p><strong>Our thesis:</strong> the SlmWiki interface will evolve toward (1) the end of dropdown menus, (2) VR, (3) voice as primary input, and (4) gesture and gaze as primary navigation.</p>
+
+  <h2>2. The Decline of Dropdown Menus</h2>
+  <h3>2.1. Historical context</h3>
+  <p>Menus and overlapping windows grew out of the work at Xerox PARC in the 1970s, at a time of small screens<sup><a href="#ref-kay">[4]</a></sup>. Dropdowns were a pragmatic compromise for scarce screen space.</p>
+  <h3>2.2. Evidence</h3>
+  <p><strong>Hidden context.</strong> A dropdown hides its options until opened, while direct manipulation asks for objects that stay visible<sup><a href="#ref-shneiderman">[5]</a></sup>.</p>
+  <p><strong>Fitts's law.</strong> Movement time grows with distance and falls with target size<sup><a href="#ref-fitts">[6]</a></sup>. Pie menus, which place items at equal distance around the pointer, were found faster and with fewer errors than linear menus<sup><a href="#ref-callahan">[8]</a></sup>.</p>
+  <p><strong>Practice.</strong> The Nielsen Norman Group describes dropdowns as overused and clunky, useful only in narrow cases<sup><a href="#ref-nngroup">[7]</a></sup>.</p>
+  <h3>2.3. The replacement: spatial interfaces</h3>
+  <p>As screen space becomes unlimited (VR, AR), the original reason for dropdowns disappears. Spatial interfaces (hexagonal, radial, volumetric) can take the place of linear lists.</p>
+
+  <h2>3. Transition to Virtual Reality</h2>
+  <h3>3.1. Grid cells and spatial navigation</h3>
+  <p>Grid cells in the entorhinal cortex fire in a hexagonal pattern as an animal moves through space<sup><a href="#ref-hafting">[9]</a></sup>. The Nobel Prize in Physiology or Medicine 2014 was awarded for the discovery of this positioning system in the brain.</p>
+  <h3>3.2. Hexagonal layouts</h3>
+  <p>Hexagonal geometry is the most economical way to divide a plane into equal cells<sup><a href="#ref-hales">[19]</a></sup>. For interfaces the evidence is still narrow: one study of icons on small displays found hexagonal layouts faster only when many icons shared the target's colour<sup><a href="#ref-bouwman">[10]</a></sup>. Effects on cognitive load and fatigue remain to be tested.</p>
+  <h3>3.3. Toward VR</h3>
+  <p>As VR hardware becomes lighter, cheaper and sharper, the interface may move from 2D screens to 3D space<sup><a href="#ref-slater">[11]</a></sup>.</p>
+
+  <h2>4. Voice as Primary Input</h2>
+  <h3>4.1. The oldest channel</h3>
+  <p>Speech is the oldest human channel of communication, far older than writing<sup><a href="#ref-fitch">[12]</a></sup>.</p>
+  <h3>4.2. Speed</h3>
+  <p>On smartphones, speech recognition entered English text about three times faster than the touch keyboard (153 vs. 52 words per minute), with a lower error rate<sup><a href="#ref-ruan">[13]</a></sup>.</p>
+
+  <h2>5. Gestures and Gaze</h2>
+  <h3>5.1. The mouse</h3>
+  <p>The mouse was developed at SRI in the 1960s and shown publicly in 1968<sup><a href="#ref-engelbart">[14]</a></sup> as a pointer for 2D screens. In 3D interfaces it fits the task less well.</p>
+  <h3>5.2. Gaze as pointer</h3>
+  <p>Eye tracking lets an interface respond to where the user looks rather than to a manual pointer<sup><a href="#ref-jacob">[15]</a></sup>; vision-based recognition does the same for hand gestures<sup><a href="#ref-rautaray">[16]</a></sup>.</p>
+  <h3>5.3. Intent confirmation: the eyelid switch</h3>
+  <p class="note">Author's proposal.</p>
+  <p>Gaze must distinguish <em>looking</em> from <em>intending to act</em>. We propose a biological confirmation:</p>
+  <ol>
+    <li>The user focuses on a hexagonal element (hover).</li>
+    <li>The user deliberately closes one eye (e.g. the left) and holds it for 2–3 seconds.</li>
+    <li>Closing the second eye (or a set blink pattern) confirms the intent (click).</li>
+  </ol>
+  <p>Like a dead man's switch, this makes accidental activation unlikely while keeping the hands free.</p>
+  <h3>5.4. Brain-computer interfaces</h3>
+  <p>BCIs let neural signals control an interface directly, bypassing the motor system<sup><a href="#ref-wolpaw">[17]</a></sup>: the far end of this line of development.</p>
+
+  <h2>6. Synthesis</h2>
+  <p>The four directions converge on one interface: spatial hexagonal layouts, volumetric space, natural speech and natural motor control. This resembles the evo-devo model<sup><a href="#ref-carroll">[18]</a></sup>: a rigid embryonic structure (hexagonal geometry) differentiates under the pressures of the environment. We do not so much <strong>develop</strong> this interface as <strong>recognize</strong> it.</p>
+
+  <h2>7. Conclusion: Evolution, Not Design</h2>
+  <div class="callout" style="border-left-color: var(--text-muted);">
+    <strong>Final statement:</strong> We do not create the future; we <strong>recognize the future that is already emerging</strong> and choose to align with it. Our task is to <strong>choose to follow evolution</strong>, not to fight it.
+  </div>
+
+  <hr>
+  <h2>8. References</h2>
+  <div class="refs" style="font-size:14px;line-height:1.8;color:var(--text-muted);">
+    <p id="ref-bak">1. Bak, P. (1996). <em>How Nature Works: The Science of Self-Organized Criticality</em>. Copernicus.</p>
+    <p id="ref-mcluhan">2. McLuhan, M. (1964). <em>Understanding Media: The Extensions of Man</em>. McGraw-Hill.</p>
+    <p id="ref-odling">3. Odling-Smee, F. J., Laland, K. N., &amp; Feldman, M. W. (2003). <em>Niche Construction: The Neglected Process in Evolution</em>. Princeton University Press.</p>
+    <p id="ref-kay">4. Kay, A. C. (1993). The early history of Smalltalk. <em>HOPL-II</em>, 69–95. <a href="https://doi.org/10.1145/154766.155364">doi:10.1145/154766.155364</a></p>
+    <p id="ref-shneiderman">5. Shneiderman, B. (1983). Direct manipulation: A step beyond programming languages. <em>Computer</em>, 16(8), 57–69. <a href="https://doi.org/10.1109/MC.1983.1654471">doi:10.1109/MC.1983.1654471</a></p>
+    <p id="ref-fitts">6. Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. <em>Journal of Experimental Psychology</em>, 47(6), 381–391. <a href="https://doi.org/10.1037/h0055392">doi:10.1037/h0055392</a></p>
+    <p id="ref-nngroup">7. Nielsen Norman Group. Drop-down menus (article). <a href="https://www.nngroup.com/articles/drop-down-menus/">nngroup.com/articles/drop-down-menus/</a></p>
+    <p id="ref-callahan">8. Callahan, J., Hopkins, D., Weiser, M., &amp; Shneiderman, B. (1988). An empirical comparison of pie vs. linear menus. <em>CHI '88</em>, 95–100. <a href="https://doi.org/10.1145/57167.57182">doi:10.1145/57167.57182</a></p>
+    <p id="ref-hafting">9. Hafting, T., Fyhn, M., Molden, S., Moser, M.-B., &amp; Moser, E. I. (2005). Microstructure of a spatial map in the entorhinal cortex. <em>Nature</em>, 436, 801–806. <a href="https://doi.org/10.1038/nature03721">doi:10.1038/nature03721</a></p>
+    <p id="ref-bouwman">10. Bouwman, T., &amp; Brumby, D. P. (2020). Arranging icons on small displays: Do hexagonal layouts improve search performance? <em>Proceedings of the HFES Annual Meeting</em>, 64(1), 1022–1026. <a href="https://doi.org/10.1177/1071181320641245">doi:10.1177/1071181320641245</a></p>
+    <p id="ref-slater">11. Slater, M., &amp; Sanchez-Vives, M. V. (2016). Enhancing our lives with immersive virtual reality. <em>Frontiers in Robotics and AI</em>, 3, 74. <a href="https://doi.org/10.3389/frobt.2016.00074">doi:10.3389/frobt.2016.00074</a></p>
+    <p id="ref-fitch">12. Fitch, W. T. (2010). <em>The Evolution of Language</em>. Cambridge University Press.</p>
+    <p id="ref-ruan">13. Ruan, S., Wobbrock, J. O., Liou, K., Ng, A., &amp; Landay, J. A. (2017). Comparing speech and keyboard text entry for short messages in two languages on touchscreen phones. <em>Proc. ACM IMWUT</em>, 1(4), 159. <a href="https://doi.org/10.1145/3161187">doi:10.1145/3161187</a></p>
+    <p id="ref-engelbart">14. Engelbart, D. C., &amp; English, W. K. (1968). A research center for augmenting human intellect. <em>AFIPS Fall Joint Computer Conference</em>, 33, 395–410. <a href="https://dougengelbart.org/content/view/140">dougengelbart.org/content/view/140</a></p>
+    <p id="ref-jacob">15. Jacob, R. J. K., &amp; Karn, K. S. (2003). Eye tracking in human-computer interaction and usability research: Ready to deliver the promises. In <em>The Mind's Eye</em>. Elsevier. <a href="https://doi.org/10.1016/B978-044451020-4/50031-1">doi:10.1016/B978-044451020-4/50031-1</a></p>
+    <p id="ref-rautaray">16. Rautaray, S. S., &amp; Agrawal, A. (2015). Vision based hand gesture recognition for human computer interaction: a survey. <em>Artificial Intelligence Review</em>, 43(1), 1–54. <a href="https://doi.org/10.1007/s10462-012-9356-9">doi:10.1007/s10462-012-9356-9</a></p>
+    <p id="ref-wolpaw">17. Wolpaw, J. R., et al. (2002). Brain-computer interfaces for communication and control. <em>Clinical Neurophysiology</em>, 113(6), 767–791. <a href="https://doi.org/10.1016/S1388-2457(02)00057-3">doi:10.1016/S1388-2457(02)00057-3</a></p>
+    <p id="ref-carroll">18. Carroll, S. B. (2005). <em>Endless Forms Most Beautiful</em>. W. W. Norton.</p>
+    <p id="ref-hales">19. Hales, T. C. (2001). The honeycomb conjecture. <em>Discrete &amp; Computational Geometry</em>, 25, 1–22. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></p>
+  </div>
+
+  <h2>9. Editorial note</h2>
+  <p class="note">The text was first circulated with a header naming a language model as author; that attribution was wrong (see APPENDIX-E-AUTHORSHIP). The original is kept unchanged (sha256 7c24c565369fc2bb9c2424c0216e562a189161023270b3365e3faf5683945061). In this edition, references were checked on 3 Dec 2026: two that could not be found were removed (“The GUI crash of '99”, “The economics of voice interfaces”) and replaced with verified sources; the Smalltalk, Engelbart and gesture references were corrected; the claim about hexagonal search speed was narrowed to what the study found.</p>
+</main>
+<footer>
+  <div>Appendix E to UI-HEX-PROTOCOL · © 2026 A. Lunev · CC BY 4.0</div>
+</footer>
+
+</body>
+</html>
+<!--{"d2":["APPENDIX-E-AUTHORSHIP","COPY-ORIGIN"],"d3":["©","appendix","forecast"],"T":{"ver":3,"mod":"20261203141500000","chk":"sha256:EAA75ACA140EAE8E","fmt":1,"owner":"AL","src":"HU","title":"Appendix E — Perspectives of SlmWiki Evolution","lic":"CC-BY-4.0","copy":"(c) 2026 A. Lunev","orig":"Appendix-E_as-received.html@sha256:7c24c565369fc2bb9c2424c0216e562a189161023270b3365e3faf5683945061"}}-->

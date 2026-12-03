@@ -24,6 +24,7 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 
 - [PARADOX-EN.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/PARADOX-EN.t.md): the data representation paradox: why an object loses its properties when it moves between systems
 - [MACHINE-LOGIC-EN.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/slmwiki/papers/MACHINE-LOGIC-EN.t.md): branch `slmwiki`: machine psychology and the formal foundations of machine logic (‡ machine translation)
+- [APPENDIX-E.t.html](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/docs/appendix-e/APPENDIX-E.t.html): Appendix E, perspectives of SlmWiki evolution (corrected edition, author A. Lunev); the original as received is in `history/appendix-e/`
 
 ## Other branches
 

@@ -60,6 +60,22 @@ The tag `pf-2026-submitted` marks the state of `main` when the Prototype Fund ap
 
 Notizbuch and SlmWiki share one core. SlmWiki is its machine-first surface with minimum presentation; Notizbuch is the same core with layers for people (CSS, themes, panels, templates).
 
+## Layers, names and versions
+
+The project is built in layers, and each layer has its own version. This is the reason for two kinds of confusion that a reader will meet in the files: the same notebook appears under different names, and the version numbers do not run in one line.
+
+**Layers.**
+- The **core** holds the data and the rules: the atomic packet `Id(a;b;c+t)`, the tail, the checksum, the log.
+- The **logic** is what the interface does on top of the core: which actions exist, how a record is created, searched, linked.
+- The **design** is how that looks and feels: shapes, themes, palettes, sizes, sides for the left or right hand.
+
+Core, logic and design are versioned separately (in the files: `vL` for logic, `vD` for design, and the core has its own number). A new theme raises only the design number; a new action raises only the logic number; a change of the packet rules raises the core number. Example: the prototype `history/Notebook_OnePearl_v0.1.html` is logic 0.1 and design 0.1; the last TiddlyWiki edition of Knopf (branch `knopf`) is logic 3.0 and design 3.0, while the core was already further on.
+
+**Why the names differ.** One core is shown through different surfaces, and each surface got its own name at the time it was made: SlmWiki (the machine-first surface), Notizbuch (the same core with layers for people), the button Knopf, the prototype OnePearl, and the `NB-` prefix for shared concepts (NB-gateway, NB-server, NB-taker, NB-logs, NB-esp32). They are views of one structure, not separate products. In older files the notebook is still called by the name it had then; those files are kept unchanged as history.
+
+**Why the versions differ.** A version number in a file name or title (`v0.1`, `3.0`) belongs to one layer, not to the project as a whole. The `ver` in a `.t.md` tail is a third, unrelated counter: how many times that one file was changed, linked by `prev` and `chk` (see File format). The index `INDEX.t.json` has its own `ver` too. When two numbers look contradictory, check which layer each belongs to.
+
+
 ## File format
 
 A `.t.md` file is ordinary Markdown with a one-line tail at the end: `<!--{"d2":[…],"d3":[…],"T":{…}}-->`. `d2` are links, `d3` are tags, `T` holds version, time, owner and `chk`. The file reads in any editor or browser, without a server. NotizBuch is not a new file format: it extends Markdown.
@@ -81,4 +97,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "MANIFEST", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 13, "mod": "20261203095210000", "chk": "sha256:44884280718E21BC", "prev": "sha256:A4DD2A2914E10EA1"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "MANIFEST", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 14, "mod": "20261203095443000", "chk": "sha256:4858B806EF367AB6", "prev": "sha256:44884280718E21BC"}}-->

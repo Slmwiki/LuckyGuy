@@ -1,6 +1,6 @@
 # NotizBuch
 
-> Notizbuch is a personal notebook in one local file. Every record is an atomic packet Id(a;b;c+t): a key, three values and a tail that carries version, checksum and links. Code, format and protocol are open.
+> Notizbuch is a personal notebook in one local file. Every record is an atomic packet Id(a;b;c+t): a key, three values and a tail that carries version, checksum and links. Code, format and protocol are open. European data-protection principles (GDPR portability, data protection by design, erasure; AI Act transparency; TDM reservation) are built into the data itself, not into settings: see COMPLIANCE.t.md.
 
 Files ending in .t.md are Markdown with a one-line JSON tail at the end (<!--{"d2":[…],"d3":[…],"T":{…}}-->). Read the tail first; keep unknown keys.
 
@@ -9,6 +9,7 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 ## Start here
 
 - [README.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/README.t.md): what the repository holds and the reading order
+- [COMPLIANCE.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/COMPLIANCE.t.md): EU data principles mapped to mechanisms and their status (in the repository now, draft, planned)
 - [INDEX.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/INDEX.t.md): index of all files for people
 - [INDEX.t.json](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/INDEX.t.json): machine index with paths, sizes, sha256 and checksums
 

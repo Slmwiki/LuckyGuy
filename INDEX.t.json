@@ -23,14 +23,26 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 5739,
-    "sha256": "25014942cc52d12a2b602b8a586fc23d6bfc415e7d7b7e694b256c82681b3ed3",
+    "bytes": 6027,
+    "sha256": "6170943703cb9551596ed29899b65b4b4bf1d9983d434e9ce127920c12b17526",
     "source": null,
     "title": "How changes are made",
-    "ver": 8,
-    "mod": "20261203183306000",
-    "chk": "sha256:3BA441C1C2252960",
+    "ver": 9,
+    "mod": "20261203213157000",
+    "chk": "sha256:DF765EEEAE64BE77",
     "owner": "HUMAN",
+    "public": true
+   },
+   {
+    "path": "COMPLIANCE.t.md",
+    "bytes": 3969,
+    "sha256": "31bd7bf1f46b489756e171c94e51f9f399ddc95a4a7e2aa43740136abffb77c4",
+    "source": null,
+    "title": "EU data principles in the data itself",
+    "ver": 1,
+    "mod": "20261203212121000",
+    "chk": "sha256:036E97750A690625",
+    "owner": "SLM",
     "public": true
    },
    {
@@ -47,13 +59,13 @@
    },
    {
     "path": "JRN-GRANT.t.md",
-    "bytes": 44327,
-    "sha256": "c9022ccf131673278366d2e9ffa4eeec2f16fe41e09fda2c9b66b1600e18853d",
+    "bytes": 44767,
+    "sha256": "7bc3c9cc0969dec1eb8c15388329aded3dc49aa51c5c4f36666bbf28b18f4d6d",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Journal: grant applications",
-    "ver": 84,
-    "mod": "20261203183306000",
-    "chk": "sha256:6F74609CAA25F79E",
+    "ver": 85,
+    "mod": "20261203213157000",
+    "chk": "sha256:B332B15C6A2B917C",
     "owner": "HUMAN",
     "public": true
    },
@@ -100,25 +112,25 @@
    },
    {
     "path": "README.md",
-    "bytes": 973,
-    "sha256": "79a117c607720710037f2dcc36c7bb115cb8a0e98d6bbf7f54c221ff7cb97d27",
+    "bytes": 1194,
+    "sha256": "d5fa294746ac8b386da4a6f50ab9395f68870ebf38af5f9ee23cf1b59c42ed8d",
     "source": null,
     "title": "Notizbuch: open materials (pointer)",
-    "ver": 6,
-    "mod": "20261203183306000",
-    "chk": "sha256:136356BDB035E513",
+    "ver": 7,
+    "mod": "20261203213157000",
+    "chk": "sha256:94A7CC3F3EF158AA",
     "owner": "SLM",
     "public": true
    },
    {
     "path": "README.t.md",
-    "bytes": 12568,
-    "sha256": "1e50bcee0ce85e38a10be92aa9706ceca99bc97a69032173d4d0ad3efec21065",
+    "bytes": 13926,
+    "sha256": "880c9e10bbd492991bab0f28d1cc4c28c69c9f542e825bd364e890b41aa23060",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 19,
-    "mod": "20261203183306000",
-    "chk": "sha256:9FFF3CADA863DA77",
+    "ver": 20,
+    "mod": "20261203213157000",
+    "chk": "sha256:C37F8EEBE1AF77F6",
     "owner": "SLM",
     "public": true
    },
@@ -136,8 +148,8 @@
    },
    {
     "path": "llms.txt",
-    "bytes": 2911,
-    "sha256": "b4d4b9cba592f881ecf0c21e0537fa73bf47709bf66a78567866361ad82c4c71",
+    "bytes": 3303,
+    "sha256": "8e6a0f95c286469e84a2cc0dd2818a158444aa5d8c7ade424cb0899c52f54461",
     "source": null
    },
    {
@@ -211,12 +223,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 31,
-  "mod": "20261203173320000",
+  "ver": 32,
+  "mod": "20261203203203000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:C371C7431AAF1041",
-  "prev": "sha256:7028D7E7AA1BC94A"
+  "chk": "sha256:EA5AD2F63D9E0BEA",
+  "prev": "sha256:C371C7431AAF1041"
  }
 }

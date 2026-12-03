@@ -1,8 +1,10 @@
 # Notizbuch: open materials
 
-Start here: [README.t.md](README.t.md) · glossary: [GLOSSARY.t.md](GLOSSARY.t.md) · package format: [PACK.t.md](PACK.t.md) · machine index: [INDEX.t.json](INDEX.t.json) · format specification: [docs/spec/SPEC-T-FORMATS-v0.t.md](docs/spec/SPEC-T-FORMATS-v0.t.md) · author and licences: [ORIGIN.t.md](ORIGIN.t.md).
+A personal data architecture built on EU law: GDPR portability, data protection by design and erasure, AI transparency, carried in the data itself.
+
+Start here: [README.t.md](README.t.md) · EU data principles: [COMPLIANCE.t.md](COMPLIANCE.t.md) · glossary: [GLOSSARY.t.md](GLOSSARY.t.md) · package format: [PACK.t.md](PACK.t.md) · machine index: [INDEX.t.json](INDEX.t.json) · format specification: [docs/spec/SPEC-T-FORMATS-v0.t.md](docs/spec/SPEC-T-FORMATS-v0.t.md) · author and licences: [ORIGIN.t.md](ORIGIN.t.md).
 
 Branches: `main` (Notizbuch, this page) · `esp32` · `slmwiki` (constitution; papers) · `tools` (scripts) · `knopf` · `pages`; see README.t.md, section Branches.
 
 Repository: https://codeberg.org/LuckyGuy/NotizBuch · Additional materials (Koofr): https://k00.fr/zmw8wn7q
-<!--{"d2": ["README", "GLOSSARY", "PACK", "NB-KOOFR-INDEX"], "d3": ["readme", "pointer"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials (pointer)", "ver": 6, "mod": "20261203183306000", "chk": "sha256:136356BDB035E513", "prev": "sha256:143FE1A516B10C20"}}-->
+<!--{"d2": ["README", "COMPLIANCE", "GLOSSARY", "PACK", "NB-KOOFR-INDEX"], "d3": ["readme", "pointer"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials (pointer)", "ver": 7, "mod": "20261203213157000", "chk": "sha256:94A7CC3F3EF158AA", "prev": "sha256:136356BDB035E513"}}-->

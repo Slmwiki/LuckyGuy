@@ -1,6 +1,12 @@
 # Notizbuch: open materials
 
-Open materials for the Prototype Fund application "Notizbuch – a personal notebook in one local file" (round 03, line Innovation), in the repository https://codeberg.org/LuckyGuy/NotizBuch. Additional materials are on Koofr: https://k00.fr/zmw8wn7q
+Open materials for the Prototype Fund application "Notizbuch – a personal data architecture built on EU law" (round 03, line Innovation, submitted 29.11.2026), in the repository https://codeberg.org/LuckyGuy/NotizBuch. Additional materials are on Koofr: https://k00.fr/zmw8wn7q
+
+## EU data principles in the data itself
+
+Notizbuch is not another note-taking app but an architecture that embeds European data-protection principles into the data itself, rather than relying on settings or contractual promises: portability (GDPR Art. 20, Data Act), data protection by design (GDPR Art. 25), erasure (GDPR Art. 17, planned as cryptographic erasure), transparency of AI-made content (AI Act Art. 50, marks HU/HY/AI and ‡), human oversight of AI, and a machine-readable text and data mining reservation (DSM Directive, Art. 4). Each record carries its version, checksum, licence and origin in its tail, so these properties travel with the data and are not lost on export or migration.
+
+This repository follows the same rules: machine entries are marked ‡, every version links to the previous one by checksum, and nothing is published without the author's decision. The map of principle, mechanism and current status is `COMPLIANCE.t.md`. This is an architectural approach in the spirit of these laws, not a legal certification and not legal advice.
 
 ## Who owns what
 
@@ -14,12 +20,13 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 
 ## Reading order
 
-1. `PARADOX-EN.t.md` – the idea: why an object loses its properties when it moves between systems.
-2. `GLOSSARY.t.md` – the project's own words: trunk (anchor), body, tail, banks and stream, the flow from the pea field to the funnel.
-3. `ATOM.t.md` – the atomic packet `1h(2;3;4+t)` = `Id(a;b;c+t)` and the atomic copyright.
-4. `PACK.t.md` – the `.t.json` package: many notes in one file, sealed by one checksum.
-5. Branch `esp32` – the lowest level: ESP32 gateway script, simulated gateway test, comparison with Zigbee, code provenance (see Branches below).
-6. `JRN-GRANT.t.md` – the application journal: dated entries, versions linked by checksums. This is also the planned form of progress reports.
+1. `COMPLIANCE.t.md` – EU data principles in the data itself: principle, mechanism, status.
+2. `PARADOX-EN.t.md` – the idea: why an object loses its properties when it moves between systems.
+3. `GLOSSARY.t.md` – the project's own words: trunk (anchor), body, tail, banks and stream, the flow from the pea field to the funnel.
+4. `ATOM.t.md` – the atomic packet `1h(2;3;4+t)` = `Id(a;b;c+t)` and the atomic copyright.
+5. `PACK.t.md` – the `.t.json` package: many notes in one file, sealed by one checksum.
+6. Branch `esp32` – the lowest level: ESP32 gateway script, simulated gateway test, comparison with Zigbee, code provenance (see Branches below).
+7. `JRN-GRANT.t.md` – the application journal: dated entries, versions linked by checksums. This is also the planned form of progress reports.
 
 ## Contents
 
@@ -27,6 +34,7 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | --- | --- | --- |
 | `README.md` | Short pointer shown on the repository page | en |
 | `README.t.md` | This description | en |
+| `COMPLIANCE.t.md` | EU data principles in the data itself: GDPR Art. 17, 20, 25, Data Act, AI Act, DSM Art. 4 mapped to mechanisms and status | en |
 | `PARADOX-EN.t.md` | Note "The Data Representation Paradox" | en |
 | `GLOSSARY.t.md` | Glossary of the project's words, with references | en |
 | `PACK.t.md` | What a `.t.json` package is | en |
@@ -105,4 +113,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`); the author is recorded in `ORIGIN.t.md`. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 19, "mod": "20261203183306000", "chk": "sha256:9FFF3CADA863DA77", "prev": "sha256:3ABE4EAE4B4A74CB"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "COMPLIANCE", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 20, "mod": "20261203213157000", "chk": "sha256:C37F8EEBE1AF77F6", "prev": "sha256:9FFF3CADA863DA77"}}-->

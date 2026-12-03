@@ -95,4 +95,4 @@ Reason: the author gave models links to GitHub. The list of these repositories i
 ```
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy) (‡ report compiled by the machine).
-<!--{"d2": ["ATOM", "NB-esp32"], "d3": ["provenance", "license", "◆"], "T": {"ver": 9, "mod": "20261203183306000", "owner": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 2, "title": "Provenance of the code", "prev": "sha256:A953987D6BF0BA7B", "lang": "en", "chk": "sha256:4DEFF3C257E84689"}}-->
+<!--{"d2": ["ATOM", "NB-esp32"], "d3": ["provenance", "license", "◆"], "T": {"ver": 10, "mod": "20261203215038000", "owner": "AL", "nb": "grant", "machine_mark": "‡", "fmt": 2, "title": "Provenance of the code", "prev": "sha256:4DEFF3C257E84689", "lang": "en", "chk": "sha256:4DEFF3C257E84689", "edited_by": "SLM"}}-->

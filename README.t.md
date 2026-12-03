@@ -46,4 +46,4 @@ Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 ## Open
 
 - Gateway protection: a signature `T.sig` with a key per device, a counter `T.n` against replay, a limit per sender (see `ZIGBEE.t.md`).
-<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "NB-esp32", "ver": 6, "mod": "20261203183306000", "prev": "sha256:4D5869BFEF0BB0F1", "src": "HY", "chk": "sha256:129EDA2AA4E2E5AE"}}-->
+<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "NB-esp32", "ver": 7, "mod": "20261203215038000", "prev": "sha256:129EDA2AA4E2E5AE", "src": "HY", "chk": "sha256:129EDA2AA4E2E5AE", "edited_by": "SLM"}}-->

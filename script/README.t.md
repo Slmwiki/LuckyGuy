@@ -80,4 +80,4 @@ Until 24.11.2026 the project signed with the keys sorted (its own older dialect)
 - Speed: how many packets per second the gateway holds, and whether 921600 baud is enough for 20–30 sensors.
 - No Ethernet uplink (UART only). The script does not set an ESP-NOW rate above 1 Mbit/s.
 - No protection: the gateway accepts packets from any sensor, without ESP-NOW encryption (see `sec_check.py` and `../ZIGBEE.t.md`).
-<!--{"d2": ["ATOM", "ZIGBEE", "NB-esp32"], "d3": ["readme", "nb-esp32", "script"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "NB-gateway: the ESP32 gateway script", "ver": 6, "mod": "20261203183306000", "prev": "sha256:5136037DB649AFC7", "src": "HY", "chk": "sha256:AF6AEFAE686F0BBC"}}-->
+<!--{"d2": ["ATOM", "ZIGBEE", "NB-esp32"], "d3": ["readme", "nb-esp32", "script"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "NB-gateway: the ESP32 gateway script", "ver": 7, "mod": "20261203215038000", "prev": "sha256:AF6AEFAE686F0BBC", "src": "HY", "chk": "sha256:AF6AEFAE686F0BBC", "edited_by": "SLM"}}-->

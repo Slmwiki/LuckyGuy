@@ -16,4 +16,4 @@ SlmWiki as the author's own place where language models and the human work toget
 The first mention of SlmWiki in this repository is commit `3536e5e` (24.11.2026), marked by the tag `slmwiki-first-mention`.
 
 Names and marks (SlmWiki, Notizbuch, Knopf, NB-) are not licensed. Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
-<!--{"d2": ["CONSTITUTION", "ATOM", "MACHINE-LOGIC-EN"], "d3": ["readme", "slmwiki", "en"], "T": {"owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "SlmWiki: the base clone", "src": "HY", "ver": 3, "mod": "20261203183306000", "chk": "sha256:4588851131066059", "prev": "sha256:291C3F691C99FFE9"}}-->
+<!--{"d2": ["CONSTITUTION", "ATOM", "MACHINE-LOGIC-EN"], "d3": ["readme", "slmwiki", "en"], "T": {"owner": "AL", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "SlmWiki: the base clone", "src": "HY", "ver": 4, "mod": "20261203215038000", "chk": "sha256:4588851131066059", "prev": "sha256:4588851131066059", "edited_by": "SLM"}}-->

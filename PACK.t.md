@@ -1,6 +1,6 @@
 # NotizBuch packet: what `.t.json` means
 
-Status: draft. Written 25.11.2026 from the author's words. Related: `NB-esp32/ATOM.t.md` (the atomic packet), `GLOSSARY.t.md`, `README.t.md` (format and tail), `INDEX.t.json`, `tools/tmd.py` (note checker), `tools/pack.py` (packet builder and checker).
+Status: draft. Written 25.11.2026 from the author's words. Related: `ATOM.t.md` (the atomic packet), `GLOSSARY.t.md`, `README.t.md` (format and tail), `INDEX.t.json`, `tools/tmd.py` (note checker), `tools/pack.py` (packet builder and checker).
 
 ## 1. Not a new format
 
@@ -88,5 +88,5 @@ No dependencies, Python 3.
 
 ## 9. Licence
 
-Layers as in `NB-esp32/ATOM.t.md`: this text is PROTOCOL (MIT) and FORMAT (CC-BY-4.0); `tools/pack.py` is SCRIPT (Apache-2.0). Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
-<!--{"d2": ["ATOM", "GLOSSARY", "README", "INDEX"], "d3": ["spec", "pack", "t-json"], "T": {"owner": "SLM", "nb": "spec", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "src": "HY", "title": "NotizBuch packet: what .t.json means", "ver": 5, "mod": "20261125193000000", "prev": "sha256:F7CA1BAAED7EA551", "chk": "sha256:61CEC2072D398CF5"}}-->
+Layers as in `ATOM.t.md`: this text is PROTOCOL (MIT) and FORMAT (CC-BY-4.0); `tools/pack.py` is SCRIPT (Apache-2.0). Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
+<!--{"d2": ["ATOM", "GLOSSARY", "README", "INDEX"], "d3": ["spec", "pack", "t-json"], "T": {"owner": "SLM", "nb": "spec", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "src": "HY", "title": "NotizBuch packet: what .t.json means", "ver": 6, "mod": "20261203095210000", "prev": "sha256:61CEC2072D398CF5", "chk": "sha256:48BD34DF61C6C664"}}-->

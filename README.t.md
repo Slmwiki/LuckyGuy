@@ -16,9 +16,9 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 
 1. `PARADOX-EN.t.md` – the idea: why an object loses its properties when it moves between systems.
 2. `GLOSSARY.t.md` – the project's own words: trunk (anchor), body, tail, banks and stream, the flow from the pea field to the funnel.
-3. `NB-esp32/ATOM.t.md` – the atomic packet `1h(2;3;4+t)` = `Id(a;b;c+t)` and the atomic copyright.
+3. `ATOM.t.md` – the atomic packet `1h(2;3;4+t)` = `Id(a;b;c+t)` and the atomic copyright.
 4. `PACK.t.md` – the `.t.json` package: many notes in one file, sealed by one checksum.
-5. `NB-esp32/` – the lowest level: ESP32 gateway script, simulated gateway test, comparison with Zigbee, code provenance.
+5. Branch `esp32` – the lowest level: ESP32 gateway script, simulated gateway test, comparison with Zigbee, code provenance (see Branches below).
 6. `JRN-GRANT.t.md` – the application journal: dated entries, versions linked by checksums. This is also the planned form of progress reports.
 
 ## Contents
@@ -32,7 +32,8 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | `GLOSSARY.t.md` | Glossary of the project's words, with references | en |
 | `PACK.t.md` | What a `.t.json` package is | en |
 | `JRN-GRANT.t.md` | Grant application journal; entries marked ‡ were written by the machine | ru (translation in progress) |
-| `NB-esp32/` | Atomic packet, ESP32 gateway (MicroPython, host tests), simulation, Zigbee comparison, provenance report, licence texts | en |
+| `ATOM.t.md`, `copyright-atom.schema.json` | The atomic packet and the atomic copyright; schema of the copyright block | en, json |
+| `LICENSES/` | Full licence texts: Apache-2.0, MIT, CC-BY-4.0 | en |
 | `history/Notebook_OnePearl_v0.1.html` | First design prototype with minimal logic; historical, not edited | ru (interface) |
 | `SO_avatar_1024.jpg` | Project avatar (caption below) | – |
 | `CHANGES.t.md` | How changes are made: the history of uploads and how to check it | en |
@@ -41,6 +42,19 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | `tools/pack.py` | ‡ Builds, checks and unpacks `.t.json` packages, Python standard library only | en |
 
 The repository is in English. Other languages will be added later as layers: first the European base languages (German, Italian, Spanish, French), then others.
+
+## Branches
+
+The repository is split into branches; history is kept, nothing was rewritten.
+
+| Branch | What it holds |
+| --- | --- |
+| `main` | Notizbuch: this description, format, glossary, journal, tools (this branch) |
+| `esp32` | NB-esp32: gateway script, simulated test, Zigbee comparison, provenance, licences (own application) |
+| `knopf` | Knopf 3.0, the last edition for TiddlyWiki 5.x: package, install notes, screenshots |
+| `pages` | The page published at https://luckyguy.codeberg.page/NotizBuch/ |
+
+The tag `pf-2026-submitted` marks the state of `main` when the Prototype Fund application was submitted (commit e6fc5f7, 25.11.2026); at that time the ESP32 materials were in the folder `NB-esp32/` of `main`.
 
 ## Names
 
@@ -67,4 +81,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION, origin SOLOMON. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `NB-esp32/copyright-atom.schema.json`; full licence texts: `NB-esp32/LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "MANIFEST", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 12, "mod": "20261126004045000", "chk": "sha256:A4DD2A2914E10EA1", "prev": "sha256:6EBF393CDF9023C1"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "MANIFEST", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Notizbuch: open materials", "ver": 13, "mod": "20261203095210000", "chk": "sha256:44884280718E21BC", "prev": "sha256:A4DD2A2914E10EA1"}}-->

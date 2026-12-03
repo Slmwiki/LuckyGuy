@@ -4,7 +4,7 @@ Words we use in Notizbuch, SlmWiki and NB-esp32 that need a short explanation. E
 
 ## Core structure
 
-Source: `NB-esp32/ATOM.t.md` (section "Vocabulary").
+Source: `ATOM.t.md` (section "Vocabulary").
 
 | Term | Meaning |
 | --- | --- |
@@ -71,7 +71,7 @@ Source: the author's words, 25.11.2026; `5.md` (Crystal, Glass, Funnel). Data pa
 
 ## Markers and conventions
 
-Sources: `JRN-GRANT.t.md`, `NB-esp32/ATOM.t.md` (atomic copyright).
+Sources: `JRN-GRANT.t.md`, `ATOM.t.md` (atomic copyright).
 
 | Term | Meaning |
 | --- | --- |
@@ -103,4 +103,4 @@ Source: `primitives/PRIMITIVES.t.md` (draft). Entries marked ‡ are machine wor
 ## License
 
 Text: CC-BY-4.0, Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Names and marks (SlmWiki, Notizbuch, Knopf, NB-) are not licensed.
-<!--{"d2": ["ATOM", "PARADOX-EN", "JRN-GRANT", "PACK", "5"], "d3": ["glossary", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Glossary of project words", "src": "HY", "ver": 10, "mod": "20261125193000000", "prev": "sha256:02A4E7E5F727C701", "chk": "sha256:D5215BD35992960D"}}-->
+<!--{"d2": ["ATOM", "PARADOX-EN", "JRN-GRANT", "PACK", "5"], "d3": ["glossary", "en"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "Glossary of project words", "src": "HY", "ver": 11, "mod": "20261203095210000", "prev": "sha256:D5215BD35992960D", "chk": "sha256:059B6F05576D142E"}}-->

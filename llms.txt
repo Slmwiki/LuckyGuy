@@ -18,8 +18,8 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 
 ## Format
 
-- [ATOM.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/NB-esp32/ATOM.t.md): the atomic packet and the atomic copyright
+- [ATOM.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/ATOM.t.md): the atomic packet and the atomic copyright
 
 ## Licences
 
-- [LICENSES](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/NB-esp32/LICENSES): SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0; TDM EXPLICIT_ATTRIBUTION, origin SOLOMON
+- [LICENSES](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/LICENSES): SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0; TDM EXPLICIT_ATTRIBUTION, origin SOLOMON

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slmwiki.org/schemas/copyright-atom.schema.json",
+  "title": "SlmWiki Atomic Copyright Block",
+  "description": "Strict validation schema for the COPYRIGHT block in SlmWiki atoms, enforcing layer licenses (Apache-2.0, MIT, CC-BY-4.0), EU TDM policy, two-letter authorship tags (HU, AI, HY), and immutable T.origin.",
+  "type": "object",
+  "required": [
+    "COPYRIGHT"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "COPYRIGHT": {
+      "type": "object",
+      "required": [
+        "SCRIPT",
+        "PROTOCOL",
+        "FORMAT",
+        "TDM",
+        "T"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "SCRIPT": {
+          "type": "string",
+          "minLength": 1,
+          "description": "License identifier for executable scripts or engine code (default: Apache-2.0)."
+        },
+        "PROTOCOL": {
+          "type": "string",
+          "minLength": 1,
+          "description": "License identifier for protocol specification (default: MIT)."
+        },
+        "FORMAT": {
+          "type": "string",
+          "minLength": 1,
+          "description": "License identifier for atomic structures and creative/semantic format (default: CC-BY-4.0)."
+        },
+        "TDM": {
+          "type": "string",
+          "enum": [
+            "EXPLICIT_ATTRIBUTION",
+            "OPT_OUT",
+            "ALLOW"
+          ],
+          "description": "Machine-readable EU Text and Data Mining (TDM) and AI pipeline policy."
+        },
+        "T": {
+          "type": "object",
+          "required": [
+            "origin",
+            "author_type",
+            "inheritance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "origin": {
+              "type": "string",
+              "const": "SOLOMON",
+              "description": "Immutable canonical origin identifier. Must remain SOLOMON across derived atoms. Single-origin universe; generalisation deferred (Second Stage: origin as a pattern plus root_origin with const)."
+            },
+            "author_type": {
+              "type": "string",
+              "enum": [
+                "HU",
+                "AI",
+                "HY"
+              ],
+              "description": "Origin authorship classification: HU (Human), AI (Artificial Intelligence), HY (Hybrid)."
+            },
+            "inheritance": {
+              "type": "string",
+              "enum": [
+                "EXPLICIT"
+              ],
+              "description": "Requires explicit preservation of attribution and copyright metadata upon derivation."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# SlmWiki: the base clone
+
+SlmWiki is the machine-first surface of the project's core (see `README.t.md` in branch `main`, section Names). This branch is its open base and is deliberately almost empty. It is the base from which a notebook starts: a clone of the core with a constitution in place of a manifest, and the two things without which nothing works, the format and the protocol.
+
+## What is here
+
+- `CONSTITUTION.t.md`: the set of rules that anyone who starts using the notebook accepts. Part A is fixed. Part B (laws, manifest, declarations, agreement on markers) is empty and is written by the owner from scratch. After that the notebook lives by its own rules.
+- `ATOM.t.md`, `copyright-atom.schema.json`: the format, the atomic packet `Id(a;b;c+t)` and the atomic copyright. The same file as in branch `main`; the `GLOSSARY.t.md` and `PACK.t.md` it refers to are there.
+- `LICENSES/`: the licence texts. SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0.
+
+## What is not here
+
+SlmWiki as the author's own place where language models and the human work together, as it grew historically, is a closed section for now and is not part of this branch. The open parts are in the other branches: `main` (Notizbuch), `esp32`, `knopf`, `tools`.
+
+The first mention of SlmWiki in this repository is commit `3536e5e` (24.11.2026), marked by the tag `slmwiki-first-mention`.
+
+Names and marks (SlmWiki, Notizbuch, Knopf, NB-) are not licensed. Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
+<!--{"d2": ["CONSTITUTION", "ATOM"], "d3": ["readme", "slmwiki", "en"], "T": {"owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "SlmWiki: the base clone", "src": "HY", "ver": 1, "mod": "20261203123103000", "chk": "sha256:9B5D4D4F239D1BAC"}}-->

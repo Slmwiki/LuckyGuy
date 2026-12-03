@@ -55,11 +55,11 @@ The Pi can change the configuration on the fly with a line `NB-gw(…+{key: valu
 
 ## T.chk
 
-The agreed recipe for `.t.md` (as in `00-READ-ME-FIRST` and `PACK.t.md`): `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the compact JSON `{"id","title","tags","content","links"}` **in exactly this key order**, keys not sorted, `links` as given (not sorted), UTF-8, non-ASCII kept.
+The agreed recipe for `.t.md` (as in `00-READ-ME-FIRST` and `PACK.t.md`): `sha256:` + the first 16 hex digits (upper case) of SHA-256 over the compact JSON `{"id","title","tags","content","links"}` **in exactly this key order**, keys not sorted, the list `links` sorted (from 3 Dec 2026, as the core and `docs/spec/SPEC-T-FORMATS-v0.t.md` in branch `main`; from 25.11 to 3.12 the links were taken as given: the older dialect `fmt: 1`), UTF-8, non-ASCII kept.
 
 Until 24.11.2026 the project signed with the keys sorted (its own older dialect); `T.prev` of the first version after the switch still holds a sum in that dialect (see `tools/tmd.py`).
 
-‡ For a packet the formula is not given in the sources. The gateway applies the same formula through the table in `ATOM.t.md`: `Id→id`, `a(d1)→content`, `b(d2)→links`, `c(d3)→tags`, `T.title→title` (empty if absent). This is a machine proposal; it lives in one function, `chk_packet`.
+‡ For a packet the formula is not given in the sources. The gateway applies the same formula through the table in `ATOM.t.md`: `Id→id`, `a(d1)→content`, `b(d2)→links`, `c(d3)→tags`, `T.title→title` (empty if absent); a list of links is sorted, a string `b` is taken as it is. This is a machine proposal; it lives in one function, `chk_packet`.
 
 ## What is tested (on the host, CPython 3.13): 31/31 in this branch (38/38 while the folder sat inside `main`, where more `.t.md` files were found)
 
@@ -80,4 +80,4 @@ Until 24.11.2026 the project signed with the keys sorted (its own older dialect)
 - Speed: how many packets per second the gateway holds, and whether 921600 baud is enough for 20–30 sensors.
 - No Ethernet uplink (UART only). The script does not set an ESP-NOW rate above 1 Mbit/s.
 - No protection: the gateway accepts packets from any sensor, without ESP-NOW encryption (see `sec_check.py` and `../ZIGBEE.t.md`).
-<!--{"d2": ["ATOM", "ZIGBEE", "NB-esp32"], "d3": ["readme", "nb-esp32", "script"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "NB-gateway: the ESP32 gateway script", "ver": 5, "mod": "20261203122937000", "prev": "sha256:509668D628316C24", "src": "HY", "chk": "sha256:5136037DB649AFC7"}}-->
+<!--{"d2": ["ATOM", "ZIGBEE", "NB-esp32"], "d3": ["readme", "nb-esp32", "script"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "NB-gateway: the ESP32 gateway script", "ver": 6, "mod": "20261203183306000", "prev": "sha256:5136037DB649AFC7", "src": "HY", "chk": "sha256:AF6AEFAE686F0BBC"}}-->

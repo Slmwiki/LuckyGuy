@@ -148,4 +148,4 @@ Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). The text was w
   }
 }
 ```
-<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 5, "mod": "20261203122937000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 1, "title": "The atom and Zigbee", "prev": "sha256:F5BAA58F37B0ACB3", "lang": "en", "chk": "sha256:B57E1A0EFACCD992"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "ATOM", "NB-gateway"], "d3": ["comparison", "security", "zigbee", "◆"], "T": {"ver": 6, "mod": "20261203183306000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "machine_mark": "‡", "fmt": 2, "title": "The atom and Zigbee", "prev": "sha256:B57E1A0EFACCD992", "lang": "en", "chk": "sha256:68879698414803B5"}}-->

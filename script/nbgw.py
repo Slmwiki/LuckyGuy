@@ -101,8 +101,11 @@ def chk16(obj):
 
 
 def chk_tmd(id_, title, tags, content, links):
-    # Core recipe (from 25.11.2026): keys in the fixed order id, title, tags, content, links,
-    # no sorting. Built by hand because MicroPython dicts do not promise insertion order.
+    # Core recipe (from 3.12.2026, SPEC-T-FORMATS-v0 3.2): keys in the fixed order id, title, tags,
+    # content, links (the keys are not sorted); a list of links is sorted (25.11-3.12: as given, fmt 1).
+    # Built by hand because MicroPython dicts do not promise insertion order.
+    if isinstance(links, list):
+        links = sorted(links)
     s = ("{" + '"id":' + cjson(id_) + ',"title":' + cjson(title) + ',"tags":' + cjson(tags)
          + ',"content":' + cjson(content) + ',"links":' + cjson(links) + "}")
     h = hashlib.sha256(s.encode()).digest()

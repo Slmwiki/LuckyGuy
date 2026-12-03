@@ -126,7 +126,7 @@ def main():
             "T": {"ver": 1, "owner": "SLM", "nb": "grant", "public": True, "machine_mark": "‡", "fmt": 1,
                   "lang": "en", "title": "Results of the synthetic test of the ESP32 gateway"}}
     # chk by the .t.md recipe: id = file name, content = the text up to the line break before the tail
-    o = {"id": "results.md", "title": tail["T"]["title"], "tags": tail["d3"], "content": body, "links": tail["d2"]}
+    o = {"id": "results.md", "title": tail["T"]["title"], "tags": tail["d3"], "content": body, "links": sorted(tail["d2"])}
     import hashlib
     tail["T"]["chk"] = "sha256:" + hashlib.sha256(json.dumps(o, separators=(",", ":"),
                                                              ensure_ascii=False).encode("utf-8")).hexdigest()[:16].upper()

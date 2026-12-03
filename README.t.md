@@ -28,7 +28,7 @@ Materials for a separate NLnet application: the lowest level of the atomic struc
 
 ## Copyright
 
-Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT CC-BY-4.0, TDM EXPLICIT_ATTRIBUTION. Full licence texts are in `LICENSES/`. File hashes: `SHA256SUMS`, check with `sha256sum -c SHA256SUMS`.
+Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0; the author and the licences are recorded in `ORIGIN.t.md` (branch `main`). Full licence texts are in `LICENSES/`. File hashes: `SHA256SUMS`, check with `sha256sum -c SHA256SUMS`.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 
@@ -36,7 +36,8 @@ Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 | --- | --- |
 | SCRIPT | Apache-2.0 |
 | PROTOCOL | MIT |
-| FORMAT | CC-BY-4.0 |
+| FORMAT | MIT |
+| CONTENT | CC-BY-4.0 |
 
 ## Other branches
 
@@ -45,4 +46,4 @@ Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy).
 ## Open
 
 - Gateway protection: a signature `T.sig` with a key per device, a counter `T.n` against replay, a limit per sender (see `ZIGBEE.t.md`).
-<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 1, "lang": "en", "title": "NB-esp32", "ver": 5, "mod": "20261203122937000", "prev": "sha256:975B94BC537317B6", "src": "HY", "chk": "sha256:4D5869BFEF0BB0F1"}}-->
+<!--{"d2": ["ATOM", "ZIGBEE", "PROVENANCE", "NB-KOOFR-INDEX"], "d3": ["readme", "nb-esp32"], "T": {"owner": "SLM", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "NB-esp32", "ver": 6, "mod": "20261203183306000", "prev": "sha256:4D5869BFEF0BB0F1", "src": "HY", "chk": "sha256:129EDA2AA4E2E5AE"}}-->

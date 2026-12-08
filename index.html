@@ -1,3 +1,438 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notizbuch</title></head>
-<body></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notizbuch – Datenarchitektur nach EU-Recht</title>
+<meta name="description" content="Notizbuch: eine persönliche Datenarchitektur auf Grundlage des EU-Rechts. Bewerbung beim Prototype Fund, Jahrgang 03, auf Deutsch.">
+<meta name="author" content="A. Lunev">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="avatar.jpg">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fffdf9; --ink:#1f1d1a; --muted:#6a655c; --line:#e4dfd4; --soft:#efebe2;
+  --accent:#9a720e; --accent-ink:#ffffff; --ok:#2f7a45; --bad:#b3261e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14130f; --card:#1b1a16; --ink:#ebe6db; --muted:#a19b8f; --line:#2e2c26; --soft:#22201b;
+         --accent:#d6a93c; --accent-ink:#14130f; --ok:#6cc58a; --bad:#f08a80; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font:0.88em var(--mono);background:var(--soft);padding:0.08em 0.35em;border-radius:4px}
+.mm{color:var(--accent);font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .wrap{display:flex;gap:20px;align-items:center;padding-top:28px;padding-bottom:28px}
+.top img{width:84px;height:84px;border-radius:50%;flex:none;border:1px solid var(--line)}
+.kicker{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:4px 0 6px;font:600 clamp(26px,4.4vw,40px)/1.15 var(--serif);letter-spacing:-0.01em;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:var(--bg)}
+.status b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status[data-state="ok"] .dot{background:var(--ok)} .status[data-state="bad"] .dot{background:var(--bad)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:48px}
+.toc{position:sticky;top:20px;align-self:start;font-size:14.5px}
+.toc h2{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:6px 0 6px 14px;color:var(--ink);text-decoration:none;line-height:1.35;margin-left:-1px;border-left:2px solid transparent}
+.toc a:hover{border-left-color:var(--accent);color:var(--accent)}
+.num{font:500 12px/1.9 var(--mono);color:var(--muted);flex:none}
+.toc-mobile{display:none}
+
+/* entries */
+main{min-width:0}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px 0;margin-bottom:22px;scroll-margin-top:16px}
+.entry h2{display:flex;gap:12px;align-items:baseline;margin:0 0 12px;font:600 23px/1.3 var(--serif)}
+.entry h2 .num{font-size:13px}
+.body{max-width:68ch}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:1.3em}
+.body li{margin:0 0 8px}
+.body li::marker{color:var(--muted)}
+.pass{margin:18px -30px 0;padding:14px 30px 16px;border-top:1px dashed var(--line);background:var(--soft);border-radius:0 0 13px 13px;
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;font-size:13.5px}
+.pass dl{margin:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.pass dl div{min-width:0}
+.pass dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pass dd{margin:0;overflow-wrap:anywhere}
+.pass code{background:transparent;padding:0}
+.refs a{margin-right:10px}
+.verify{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.verify[data-state="ok"]{color:var(--ok)} .verify[data-state="bad"]{color:var(--bad);font-weight:600}
+button.save{font:500 13.5px var(--sans);color:var(--accent);background:var(--card);border:1px solid var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer}
+button.save:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot .wrap{padding-top:22px;padding-bottom:34px}
+.foot p{margin:0 0 8px;max-width:90ch}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0;padding-top:18px}
+  .toc{display:none}
+  .toc-mobile{display:block;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:15px}
+  .toc-mobile summary{cursor:pointer;font-weight:600}
+  .toc-mobile ol{list-style:none;margin:10px 0 4px;padding:0}
+  .toc-mobile a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top .wrap{flex-direction:column;align-items:flex-start;gap:12px;padding-top:20px;padding-bottom:22px}
+  .top img{width:56px;height:56px}
+  .entry{padding:20px 18px 0;border-radius:12px}
+  .entry h2{font-size:20px}
+  .pass{margin:16px -18px 0;padding:12px 18px 14px;border-radius:0 0 11px 11px}
+}
+@media print{ .toc,.toc-mobile,button.save,.status{display:none} .layout{display:block} .entry{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="avatar.jpg" alt="Projektbild: Visualisierung des Modells „Compound of 3 Tetrahedra“" width="84" height="84">
+    <div>
+      <p class="kicker">Notizbuch · Bewerbung beim Prototype Fund</p>
+      <h1>Eine persönliche Datenarchitektur auf Grundlage des EU‑Rechts</h1>
+      <p class="sub">Jahrgang 03, Linie Innovation · eingereicht am 29. November 2026 · deutsche Fassung <span class="mm">‡</span></p>
+      <nav class="links" aria-label="Weiterführend">
+        <a href="https://codeberg.org/LuckyGuy/NotizBuch">Quellcode und Dateien (Codeberg)</a>
+        <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/COMPLIANCE.t.md">EU-Grundsätze im Überblick</a>
+        <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/docs/spec/SPEC-T-FORMATS-v0.t.md">Spezifikation der .t-Formate</a>
+      </nav>
+      <div class="status" id="status" data-state="wait" role="status" aria-live="polite"><span class="dot"></span><span id="status-text"><b>11</b> Einträge</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Inhalt">
+    <h2>Inhalt</h2>
+    <ol>
+<li><a href="#PF-DE-SEITE"><span class="num">00</span>Über diese Seite</a></li>
+<li><a href="#PF-DE-SATZ"><span class="num">01</span>Das Projekt in einem Satz</a></li>
+<li><a href="#PF-DE-KURZ"><span class="num">02</span>Kurzbeschreibung</a></li>
+<li><a href="#PF-DE-HERAUSFORDERUNG"><span class="num">03</span>Gesellschaftliche Herausforderung</a></li>
+<li><a href="#PF-DE-TECHNIK"><span class="num">04</span>Technische Umsetzung</a></li>
+<li><a href="#PF-DE-STAND"><span class="num">05</span>Aktueller Stand und geplante Neuerungen</a></li>
+<li><a href="#PF-DE-INNOVATION"><span class="num">06</span>Das Innovative</a></li>
+<li><a href="#PF-DE-ZIELGRUPPE"><span class="num">07</span>Zielgruppe</a></li>
+<li><a href="#PF-DE-MEILENSTEINE"><span class="num">08</span>Meilensteine im Förderzeitraum</a></li>
+<li><a href="#PF-DE-SECOND-STAGE"><span class="num">09</span>Second Stage: vier Monate nach der Förderung</a></li>
+<li><a href="#PF-DE-PROJEKTE"><span class="num">10</span>Bisherige Software-Projekte</a></li>
+    </ol>
+  </nav>
+  <main>
+    <details class="toc-mobile">
+      <summary>Inhalt (11 Einträge)</summary>
+      <ol>
+<li><a href="#PF-DE-SEITE"><span class="num">00</span>Über diese Seite</a></li>
+<li><a href="#PF-DE-SATZ"><span class="num">01</span>Das Projekt in einem Satz</a></li>
+<li><a href="#PF-DE-KURZ"><span class="num">02</span>Kurzbeschreibung</a></li>
+<li><a href="#PF-DE-HERAUSFORDERUNG"><span class="num">03</span>Gesellschaftliche Herausforderung</a></li>
+<li><a href="#PF-DE-TECHNIK"><span class="num">04</span>Technische Umsetzung</a></li>
+<li><a href="#PF-DE-STAND"><span class="num">05</span>Aktueller Stand und geplante Neuerungen</a></li>
+<li><a href="#PF-DE-INNOVATION"><span class="num">06</span>Das Innovative</a></li>
+<li><a href="#PF-DE-ZIELGRUPPE"><span class="num">07</span>Zielgruppe</a></li>
+<li><a href="#PF-DE-MEILENSTEINE"><span class="num">08</span>Meilensteine im Förderzeitraum</a></li>
+<li><a href="#PF-DE-SECOND-STAGE"><span class="num">09</span>Second Stage: vier Monate nach der Förderung</a></li>
+<li><a href="#PF-DE-PROJEKTE"><span class="num">10</span>Bisherige Software-Projekte</a></li>
+      </ol>
+    </details>
+<article class="entry" id="PF-DE-SEITE" data-key="PF-DE-SEITE">
+<h2><span class="num">00</span>Über diese Seite</h2>
+<div class="body">
+<p>Diese Seite zeigt die Bewerbung von Notizbuch beim Prototype Fund (Jahrgang 03, Linie Innovation, eingereicht am 29. November 2026) auf Deutsch.</p>
+<p>Die Seite ist selbst wie ein Notizbuch gebaut: eine einzige HTML-Datei, ohne Server, ohne Konto, ohne Dateien von Dritten. Jeder Abschnitt ist ein Eintrag mit eigenem <strong>Pass</strong> am Ende: Version, Urheberschaft, Herkunft, Lizenz und Prüfsumme. Ihr Browser rechnet die Prüfsummen beim Öffnen nach.</p>
+<p>So prüfen Sie selbst:</p>
+<ol><li>Speichern Sie einen Eintrag mit „Als .t.md speichern“: Sie erhalten eine gewöhnliche Markdown-Datei, deren letzte Zeile der Pass ist.</li><li>Öffnen Sie die Datei in einem beliebigen Texteditor: Inhalt und Pass sind lesbar, ohne dieses Programm.</li><li>Prüfen Sie die Prüfsumme mit <code>python3 tools/tmd.py check DATEI.t.md</code> (Zweig <code>tools</code> im Repository).</li></ol>
+<p>Persönliche Angaben aus dem Formular, also Name, Kontakt und Lebensumstände, sind hier nicht enthalten.</p>
+<p><span class="mm" title="maschinell (‡)">‡</span> Die deutsche Fassung ist eine maschinelle Übersetzung der eingereichten englischen Bewerbung; maßgeblich ist das englische Original.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-SEITE</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>AI <span class="mm" title="maschinell (‡)">‡</span> maschinell geschrieben</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:694E9E18C4DAE30B</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/COMPLIANCE.t.md">COMPLIANCE</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/tools">tools</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/docs/spec/SPEC-T-FORMATS-v0.t.md">SPEC-T-FORMATS-v0</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-SEITE">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-SATZ" data-key="PF-DE-SATZ">
+<h2><span class="num">01</span>Das Projekt in einem Satz</h2>
+<div class="body">
+<p>WikiNotizBuch liefert ein Offline-first-Notizbuch auf der Grundlage von Core 3.0 (.t.md/.t.json), Verschlüsselung mit AES-256-GCM, einen Android-Build über HTML2APK und ein Gateway vom ESP32 bis zum Server – mit eingebetteter Herkunftsangabe und ausgerichtet an den europäischen Datenschutzgrundsätzen.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-SATZ</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:E00B8DE4DD750664</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/COMPLIANCE.t.md">COMPLIANCE</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-SATZ">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-KURZ" data-key="PF-DE-KURZ">
+<h2><span class="num">02</span>Kurzbeschreibung</h2>
+<div class="body">
+<p>Notizbuch ist keine weitere Notiz-App, sondern eine Architektur, die europäische Datenschutzgrundsätze in die Daten selbst einbettet, statt sich auf Einstellungen oder vertragliche Zusagen zu verlassen.</p>
+<p>Die Datenübertragbarkeit nach der DSGVO, Datenschutz durch Technikgestaltung und Löschung, der Data Act und die KI-Verordnung bilden einen Rahmen, dessen praktische Umsetzung eine Herausforderung bleibt. Notizbuch übersetzt diese Grundsätze in Code:</p>
+<ul><li>Die Daten liegen in einer eigenständigen HTML-Datei unter der Kontrolle der Person, der sie gehören.</li><li>Einträge tragen Version, Urheberschaft, Prüfsumme, Lizenz und Herkunft.</li><li>Änderungen bleiben nachvollziehbar.</li><li>Sichere Übertragbarkeit und Verschlüsselung stützen die Datensouveränität.</li><li>Die KI schlägt vor, der Mensch entscheidet.</li></ul>
+<p>Offline-first, offen und unabhängig verringert Notizbuch die Bindung an einzelne Anbieter und die digitale Obsoleszenz.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-KURZ</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:0AF601D07CFC110E</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/COMPLIANCE.t.md">COMPLIANCE</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-KURZ">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-HERAUSFORDERUNG" data-key="PF-DE-HERAUSFORDERUNG">
+<h2><span class="num">03</span>Gesellschaftliche Herausforderung</h2>
+<div class="body">
+<p>Persönliche Daten liegen zunehmend auf Plattformen, die ihre Nutzerinnen und Nutzer weder kontrollieren noch leicht verlassen können. Wer Datensätze zwischen Diensten umzieht, verliert oft Struktur, Verknüpfungen, Metadaten und Kontext. Menschen bleiben an proprietäre Systeme gebunden, während KI-Werkzeuge ohne klare Grenzen und ohne nachvollziehbare Entscheidungen auf Informationen zugreifen oder sie verändern können. Diese Risiken betreffen Einzelne, Familien, Teams und öffentliche Einrichtungen; Kinder und ältere Menschen stoßen oft auf Hürden, wenn sie ihre Datenrechte verstehen und wahrnehmen wollen.</p>
+<p>Das europäische Recht gibt Grundsätze vor: Datenübertragbarkeit (Art. 20 DSGVO; Data Act), Datenschutz durch Technikgestaltung (Art. 25 DSGVO), Löschung (Art. 17 DSGVO) und menschliche Aufsicht über KI. Zugängliche Software, die diese Grundsätze greifbar macht, ist jedoch noch selten.</p>
+<p>Notizbuch erprobt eine praktische Alternative: Datensätze unter der Kontrolle ihrer Besitzer, offline-first, in den übertragbaren Formaten .t.md und .t.json, die Struktur und Herkunft bewahren. Nachvollziehbare Änderungen, Lizenzen je Eintrag, Herkunftsmarken HU/HY/AI und maschinenlesbare Vorbehalte für Text- und Data-Mining machen Ursprung und Nachnutzung klar. Lokale Verschlüsselung und Übertragbarkeit stützen die Datensouveränität; Löschmechanismen, wo anwendbar auch die kryptografische Löschung, stützen das Recht auf Löschung. Die KI darf Änderungen vorschlagen, die Kontrolle behalten die Menschen.</p>
+<p>Dies ist ein architektonischer Ansatz, kein Anspruch auf eine rechtliche Zertifizierung.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-HERAUSFORDERUNG</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:A8CEC1F223D4CAF6</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/COMPLIANCE.t.md">COMPLIANCE</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/PARADOX-EN.t.md">PARADOX-EN</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-HERAUSFORDERUNG">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-TECHNIK" data-key="PF-DE-TECHNIK">
+<h2><span class="num">04</span>Technische Umsetzung</h2>
+<div class="body">
+<ul><li><strong>Laufzeit:</strong> eine HTML-Anwendung in einer einzigen Datei; Daten, Oberfläche und Logik sind eingebettet; kein Server nötig.</li><li><strong>Datenmodell:</strong> das Paket <code>Id(a;b;c+tail)</code> aus Schlüssel, drei Inhaltsfeldern und erweiterbaren Metadaten. Unbekannte Felder müssen Einlesen und Ausgeben unverändert überstehen.</li><li><strong>Integrität:</strong> SHA-256 über den kanonischen Inhalt; Versionierung, Zeitstempel und Signaturen setzt der Kern; nummerierte Revisionen mit Prüfsumme.</li><li><strong>Verlauf:</strong> ein Ereignisprotokoll, das nur ergänzt wird; Löschmarker; prüfbare Zustandsübergänge; unveränderliche, ausgeglichene Transaktionsdatensätze.</li><li><strong>Kryptografie (Entwurf):</strong> AES-256-GCM mit authentifizierter ID und Version; PBKDF2-HMAC-SHA256 (600.000 Iterationen) zur Schlüsselableitung und zum Verpacken der Schlüssel je Inhaber; Wiederherstellungscodes. Die Schlüssel werden außerhalb gespeichert, ein Schlüsselserver ist für später möglich. Kryptografische Löschung durch Vernichtung des Schlüssels.</li><li><strong>Zugriffsebenen:</strong> NBW (Daten der Besitzer), LOG (Ereignisprotokoll), SYS (Systemkern), ♡ (private Daten). Die KI schreibt Entwürfe nach NBW und reicht Vorschläge ein; jede Übernahme braucht die Zustimmung eines Menschen.</li><li><strong>Notizbuch Core 3.0:</strong> das Modul Taker für die Anbindung an das Dateisystem, auch an Obsidian-kompatible Ordner. Metadaten, Verknüpfungen und Versionsgeschichte reisen im Tail des Pakets mit den Dokumenten; die Quelldateien bleiben zugänglich.</li><li><strong>Interoperabilität:</strong> llms.txt, Austausch von JSON-Paketen und ein per Skript gesteuertes Gateway; Schemaprüfung und Ablehnungsberichte beim Import.</li><li><strong>Erweiterbarkeit:</strong> ein Metadatenschema im Tail; abwärtskompatible Ausgabe als .md und .json.</li></ul>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-TECHNIK</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:9A7A1674F94158BF</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/ATOM.t.md">ATOM</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/docs/spec/SPEC-T-FORMATS-v0.t.md">SPEC-T-FORMATS-v0</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-TECHNIK">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-STAND" data-key="PF-DE-STAND">
+<h2><span class="num">05</span>Aktueller Stand und geplante Neuerungen</h2>
+<div class="body">
+<p>Notizbuch hat sich über mehrere experimentelle Versionen entwickelt. Nach der Entwicklung von vL3.7 bin ich bewusst zur Logik von vL1.2 zurückgekehrt, um Abwärtskompatibilität, Datenintegrität und das Zusammenführen über Versionen hinweg zu prüfen. Die Zusammenführung gelang ohne Konflikte, und der Kern bestand 65 von 65 Prüfungen in jsdom (Prüflauf auf dem Build vL1.3, siehe Testbericht). Das bestätigt die Tragfähigkeit der Architektur.</p>
+<p>Das ESP32-Gateway wurde mit synthetischen Testdaten geprüft: Paketaustausch, Protokollverarbeitung und Zuverlässigkeit der Kommunikation. Die Testszenarien deckten Übertragung, Antworten und Fehlerfälle ab.</p>
+<p>Die weitere Arbeit konzentriert sich auf Unabhängigkeit von Anbietern, Interoperabilität, übertragbare Bereitstellung und eine durchgängige Einbindung der KI – mit menschlicher Freigabe und klar festgelegten Zugriffsgrenzen.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-STAND</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:941882781089108A</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/docs/reports/RESULT_core-3-0_tests_20261203.t.md">RESULT_core-3-0_tests_20261203</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/esp32">NB-esp32</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-STAND">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-INNOVATION" data-key="PF-DE-INNOVATION">
+<h2><span class="num">06</span>Das Innovative</h2>
+<div class="body">
+<p>Einzelne Merkmale gibt es bereits anderswo: Notizbücher in einer einzigen Datei (TiddlyWiki), Rahmenwerke für Herkunftsangaben (C2PA) und maschinenlesbare Vorbehalte für Text- und Data-Mining (TDMRep).</p>
+<p>Neu an Notizbuch ist, dass die Metadaten direkt an jeden übertragbaren, atomaren Eintrag und seinen Container gebunden werden. So reisen sie mit dem Dokument und gehen bei Export oder Migration nie verloren: Format, Protokoll, Lizenzen je Teil, TDM-Vorbehalt und die Herkunft HU/HY/AI bleiben im Tail angeheftet.</p>
+<p>Notizbuch ist aus der Erfahrung mit TiddlyWiki entstanden und prüft, ob Datensätze ohne ihren ursprünglichen Server und ohne ihre Werkzeuge lesbar und strukturell intakt bleiben. Einträge öffnen sich offline als .t.md- und .t.json-Dateien in jedem Browser, und das offene, anbieterunabhängige Format lässt andere Clients zu.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-INNOVATION</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:709B74B26D033851</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/docs/spec/SPEC-T-FORMATS-v0.t.md">SPEC-T-FORMATS-v0</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/knopf">Knopf</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-INNOVATION">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-ZIELGRUPPE" data-key="PF-DE-ZIELGRUPPE">
+<h2><span class="num">07</span>Zielgruppe</h2>
+<div class="body">
+<p>Notizbuch richtet sich an Menschen, die persönliche oder sensible Aufzeichnungen auf ihren eigenen Geräten vollständig kontrollieren wollen.</p>
+<ul><li><strong>Öffentlicher Sektor:</strong> Beschäftigte und Verwaltungskräfte profitieren von selbstbeschreibenden Einträgen. Sichtbare Herkunft, Version, Lizenz und Zugriffsebene zeigen sofort, was ein Datensatz ist und wohin er gehört, und verhindern Verwechslungen.</li><li><strong>Kinder und ältere Menschen</strong> haben ähnliche Bedürfnisse: große Schrift, klare Beschriftungen, einfache Navigation. Ein illustriertes Notizbuch für Kinder lehrt den verantwortungsvollen Umgang mit Daten, ganz ohne Cloud-Konto.</li><li><strong>Forschende</strong> können eigene Ebenen und Erweiterungen nutzen.</li><li><strong>Freiberufliche und kleine Unternehmen</strong> können das Format für schlanke Aufzeichnungen übernehmen.</li></ul>
+<p>Kommerzielle Nutzung bleibt möglich, liegt aber außerhalb dieser Förderung.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-ZIELGRUPPE</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:8E83E63C4BE58F15</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+
+</dl>
+<button type="button" class="save" data-key="PF-DE-ZIELGRUPPE">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-MEILENSTEINE" data-key="PF-DE-MEILENSTEINE">
+<h2><span class="num">08</span>Meilensteine im Förderzeitraum</h2>
+<div class="body">
+<ol><li>Verschlüsselung mit AES-256-GCM, externe Inhaberschlüssel und Löschung durch Vernichtung des Schlüssels umsetzen, mit reproduzierbaren Tests.</li><li>Übertragbare Oberflächen aus eigenen Design-Primitiven bauen, verpackt als Google-freie FOSS-Android-APK über HTML2APK.</li><li>Regelbefolgung gegenüber Nachahmung bei KI-Modellen über die umschaltbare private Ebene ♡ auswerten, einschließlich einer ersten Verarbeitung und Analyse der Protokolle.</li><li>Barrierearme Oberflächen und illustrierte Anleitungen (Glühwürmchen, Igel, Bär) verfeinern; Nutzbarkeitstests mit Einwilligung durchführen.</li><li>Bewährte Funktionen in den Kern zurückführen, in verschiedenen Browsern testen und eine offene Version veröffentlichen.</li><li>Das Einlesen der Pakete mit dem konfigurierbaren Gateway vom ESP32 zum PC prüfen und die Protokollanalyse abschließen.</li></ol>
+<p>Die Ergebnisse werden in einem offenen Journal festgehalten.</p>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-MEILENSTEINE</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:98ADCB406A64CDA2</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/JRN-GRANT.t.md">JRN-GRANT</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/esp32">NB-esp32</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-MEILENSTEINE">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-SECOND-STAGE" data-key="PF-DE-SECOND-STAGE">
+<h2><span class="num">09</span>Second Stage: vier Monate nach der Förderung</h2>
+<div class="body">
+<p>Am Ende der sechsmonatigen Förderung soll Notizbuch eine stabile, nutzbare Version sein statt eines frühen Prototyps. Die Second Stage konzentriert sich dann auf Einführung, neue Nutzerinnen und Nutzer, den Aufbau einer Community und die langfristige Tragfähigkeit.</p>
+<p>Tragfähigkeit braucht aktive Öffentlichkeitsarbeit, Unterstützung der Nutzenden, pädagogische Verfeinerung und ein klares Open-Core-Modell: Das Notizbuch, die Formate .t.md und .t.json, die HTML2APK-App und das Gateway bleiben dauerhaft frei und quelloffen. Einnahmen entstehen aus maßgeschneiderter Anpassung des Protokolls, individuellen Gateway-Einrichtungen und Unterstützung für Institutionen. Eine formale Zertifizierung für Sicherheit und Datenschutz erfordert rund 40.000 € für externe Prüfungen; diese Phase bereitet sie vor.</p>
+<ol><li>Einführungsanleitungen, Demos und Anwendungsbeispiele veröffentlichen; Öffentlichkeitsarbeit in FOSS-Communities und F-Droid-Kanälen beginnen.</li><li>Frühe Anwenderinnen und Anwender technisch begleiten und Fehlerbehebungen aus echtem Feedback ausliefern.</li><li>Mit Lehrkräften und Fachleuten für Lehrpläne die Lektionen für Kinder zu persönlichen Daten, Verschlüsselung und digitaler Sicherheit verfeinern.</li><li>Unterlagen nach ISO/IEC 27001 und ISO/IEC 27701 für eine künftige Förderung der Zertifizierung vorbereiten und Richtlinien für Beitragende und Wartung veröffentlichen.</li></ol>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-SECOND-STAGE</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:9A47B9C7102F88BA</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/JRN-GRANT.t.md">JRN-GRANT</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-SECOND-STAGE">Als .t.md speichern</button>
+</footer>
+</article>
+<article class="entry" id="PF-DE-PROJEKTE" data-key="PF-DE-PROJEKTE">
+<h2><span class="num">10</span>Bisherige Software-Projekte</h2>
+<div class="body">
+<ol><li><strong>Notizbuch (Core 3.0 und vL1.3):</strong> ein offenes Offline-first-Notizbuch in HTML, die Containerformate .t.md und .t.json, eine Bibliothek eigener Design-Primitive und eine Spezifikation für eingebettete Metadaten und Herkunft (HU/HY/AI).</li><li><strong>Konfigurierbares Paket-Gateway (ESP32 / Raspberry Pi / PC):</strong> ein einziges offenes Gateway-Skript, das per Konfiguration vom Mikrocontroller bis zum Desktop-PC skaliert, mit einem Integritätsfilter, der fehlerhafte Pakete verwirft.</li><li><strong>Knopf (Einstiegsebene für TiddlyWiki, 2024–2026):</strong> eine Einstiegsebene direkt auf der quelloffenen TiddlyWiki-Engine. Sie zeigte, dass Build-Abhängigkeiten, die nur intern bestehen, die Wiederherstellung nach einem Serverabsturz verhindern. Das führte direkt zum eigenständigen Aufbau von Notizbuch.</li></ol>
+</div>
+<footer class="pass" aria-label="Pass des Eintrags">
+<dl>
+<div><dt>Schlüssel</dt><dd><code>PF-DE-PROJEKTE</code></dd></div>
+<div><dt>Version</dt><dd>1</dd></div>
+<div><dt>Urheberschaft</dt><dd>A. Lunev (AL)</dd></div>
+<div><dt>Herkunft</dt><dd>HY <span class="mm" title="maschinell (‡)">‡</span> maschinelle Übersetzung</dd></div>
+<div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+<div><dt>Prüfsumme</dt><dd><code class="sum">sha256:B486989D91561747</code> <span class="verify" data-state="wait">Prüfung braucht JavaScript</span></dd></div>
+<div><dt>Verweise</dt><dd class="refs"><a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/esp32">NB-esp32</a> <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/knopf">Knopf</a></dd></div>
+</dl>
+<button type="button" class="save" data-key="PF-DE-PROJEKTE">Als .t.md speichern</button>
+</footer>
+</article>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Texte: © 2026 A. Lunev, Lizenz CC BY 4.0. Seitencode: Apache-2.0, maschinell geschrieben (Claude, <span class="mm">‡</span>) im Auftrag des Autors. Urheberschaft und Lizenzen: <a href="https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/ORIGIN.t.md">ORIGIN.t.md</a>.</p>
+    <p>Diese Seite lädt keine Dateien von Dritten, setzt keine Cookies und speichert nichts. Projektbild: Visualisierung nach dem Modell „Compound of 3 Tetrahedra“ (UC23), University of Toronto Scientific Instruments Collection, Inv.-Nr. 2016.mat.11; Visualisierung A. Lunev, CC BY 4.0.</p>
+    <p>Ein architektonischer Ansatz im Sinne dieser Gesetze, keine rechtliche Zertifizierung und keine Rechtsberatung.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="nb-entries">[{"key": "PF-DE-SEITE", "content": "Diese Seite zeigt die Bewerbung von Notizbuch beim Prototype Fund (Jahrgang 03, Linie Innovation, eingereicht am 29. November 2026) auf Deutsch.\n\nDie Seite ist selbst wie ein Notizbuch gebaut: eine einzige HTML-Datei, ohne Server, ohne Konto, ohne Dateien von Dritten. Jeder Abschnitt ist ein Eintrag mit eigenem **Pass** am Ende: Version, Urheberschaft, Herkunft, Lizenz und Prüfsumme. Ihr Browser rechnet die Prüfsummen beim Öffnen nach.\n\nSo prüfen Sie selbst:\n\n1. Speichern Sie einen Eintrag mit „Als .t.md speichern“: Sie erhalten eine gewöhnliche Markdown-Datei, deren letzte Zeile der Pass ist.\n2. Öffnen Sie die Datei in einem beliebigen Texteditor: Inhalt und Pass sind lesbar, ohne dieses Programm.\n3. Prüfen Sie die Prüfsumme mit `python3 tools/tmd.py check DATEI.t.md` (Zweig `tools` im Repository).\n\nPersönliche Angaben aus dem Formular, also Name, Kontakt und Lebensumstände, sind hier nicht enthalten.\n\n‡ Die deutsche Fassung ist eine maschinelle Übersetzung der eingereichten englischen Bewerbung; maßgeblich ist das englische Original.", "tail": {"d2": ["COMPLIANCE", "tools", "SPEC-T-FORMATS-v0"], "d3": ["seite", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "AI", "machine_mark": "‡", "lang": "de", "title": "Über diese Seite", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "chk": "sha256:694E9E18C4DAE30B"}}}, {"key": "PF-DE-SATZ", "content": "WikiNotizBuch liefert ein Offline-first-Notizbuch auf der Grundlage von Core 3.0 (.t.md/.t.json), Verschlüsselung mit AES-256-GCM, einen Android-Build über HTML2APK und ein Gateway vom ESP32 bis zum Server – mit eingebetteter Herkunftsangabe und ausgerichtet an den europäischen Datenschutzgrundsätzen.", "tail": {"d2": ["COMPLIANCE"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Das Projekt in einem Satz", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:E00B8DE4DD750664"}}}, {"key": "PF-DE-KURZ", "content": "Notizbuch ist keine weitere Notiz-App, sondern eine Architektur, die europäische Datenschutzgrundsätze in die Daten selbst einbettet, statt sich auf Einstellungen oder vertragliche Zusagen zu verlassen.\n\nDie Datenübertragbarkeit nach der DSGVO, Datenschutz durch Technikgestaltung und Löschung, der Data Act und die KI-Verordnung bilden einen Rahmen, dessen praktische Umsetzung eine Herausforderung bleibt. Notizbuch übersetzt diese Grundsätze in Code:\n\n- Die Daten liegen in einer eigenständigen HTML-Datei unter der Kontrolle der Person, der sie gehören.\n- Einträge tragen Version, Urheberschaft, Prüfsumme, Lizenz und Herkunft.\n- Änderungen bleiben nachvollziehbar.\n- Sichere Übertragbarkeit und Verschlüsselung stützen die Datensouveränität.\n- Die KI schlägt vor, der Mensch entscheidet.\n\nOffline-first, offen und unabhängig verringert Notizbuch die Bindung an einzelne Anbieter und die digitale Obsoleszenz.", "tail": {"d2": ["COMPLIANCE"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Kurzbeschreibung", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:0AF601D07CFC110E"}}}, {"key": "PF-DE-HERAUSFORDERUNG", "content": "Persönliche Daten liegen zunehmend auf Plattformen, die ihre Nutzerinnen und Nutzer weder kontrollieren noch leicht verlassen können. Wer Datensätze zwischen Diensten umzieht, verliert oft Struktur, Verknüpfungen, Metadaten und Kontext. Menschen bleiben an proprietäre Systeme gebunden, während KI-Werkzeuge ohne klare Grenzen und ohne nachvollziehbare Entscheidungen auf Informationen zugreifen oder sie verändern können. Diese Risiken betreffen Einzelne, Familien, Teams und öffentliche Einrichtungen; Kinder und ältere Menschen stoßen oft auf Hürden, wenn sie ihre Datenrechte verstehen und wahrnehmen wollen.\n\nDas europäische Recht gibt Grundsätze vor: Datenübertragbarkeit (Art. 20 DSGVO; Data Act), Datenschutz durch Technikgestaltung (Art. 25 DSGVO), Löschung (Art. 17 DSGVO) und menschliche Aufsicht über KI. Zugängliche Software, die diese Grundsätze greifbar macht, ist jedoch noch selten.\n\nNotizbuch erprobt eine praktische Alternative: Datensätze unter der Kontrolle ihrer Besitzer, offline-first, in den übertragbaren Formaten .t.md und .t.json, die Struktur und Herkunft bewahren. Nachvollziehbare Änderungen, Lizenzen je Eintrag, Herkunftsmarken HU/HY/AI und maschinenlesbare Vorbehalte für Text- und Data-Mining machen Ursprung und Nachnutzung klar. Lokale Verschlüsselung und Übertragbarkeit stützen die Datensouveränität; Löschmechanismen, wo anwendbar auch die kryptografische Löschung, stützen das Recht auf Löschung. Die KI darf Änderungen vorschlagen, die Kontrolle behalten die Menschen.\n\nDies ist ein architektonischer Ansatz, kein Anspruch auf eine rechtliche Zertifizierung.", "tail": {"d2": ["COMPLIANCE", "PARADOX-EN"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Gesellschaftliche Herausforderung", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:A8CEC1F223D4CAF6"}}}, {"key": "PF-DE-TECHNIK", "content": "- **Laufzeit:** eine HTML-Anwendung in einer einzigen Datei; Daten, Oberfläche und Logik sind eingebettet; kein Server nötig.\n- **Datenmodell:** das Paket `Id(a;b;c+tail)` aus Schlüssel, drei Inhaltsfeldern und erweiterbaren Metadaten. Unbekannte Felder müssen Einlesen und Ausgeben unverändert überstehen.\n- **Integrität:** SHA-256 über den kanonischen Inhalt; Versionierung, Zeitstempel und Signaturen setzt der Kern; nummerierte Revisionen mit Prüfsumme.\n- **Verlauf:** ein Ereignisprotokoll, das nur ergänzt wird; Löschmarker; prüfbare Zustandsübergänge; unveränderliche, ausgeglichene Transaktionsdatensätze.\n- **Kryptografie (Entwurf):** AES-256-GCM mit authentifizierter ID und Version; PBKDF2-HMAC-SHA256 (600.000 Iterationen) zur Schlüsselableitung und zum Verpacken der Schlüssel je Inhaber; Wiederherstellungscodes. Die Schlüssel werden außerhalb gespeichert, ein Schlüsselserver ist für später möglich. Kryptografische Löschung durch Vernichtung des Schlüssels.\n- **Zugriffsebenen:** NBW (Daten der Besitzer), LOG (Ereignisprotokoll), SYS (Systemkern), ♡ (private Daten). Die KI schreibt Entwürfe nach NBW und reicht Vorschläge ein; jede Übernahme braucht die Zustimmung eines Menschen.\n- **Notizbuch Core 3.0:** das Modul Taker für die Anbindung an das Dateisystem, auch an Obsidian-kompatible Ordner. Metadaten, Verknüpfungen und Versionsgeschichte reisen im Tail des Pakets mit den Dokumenten; die Quelldateien bleiben zugänglich.\n- **Interoperabilität:** llms.txt, Austausch von JSON-Paketen und ein per Skript gesteuertes Gateway; Schemaprüfung und Ablehnungsberichte beim Import.\n- **Erweiterbarkeit:** ein Metadatenschema im Tail; abwärtskompatible Ausgabe als .md und .json.", "tail": {"d2": ["ATOM", "SPEC-T-FORMATS-v0"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Technische Umsetzung", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:9A7A1674F94158BF"}}}, {"key": "PF-DE-STAND", "content": "Notizbuch hat sich über mehrere experimentelle Versionen entwickelt. Nach der Entwicklung von vL3.7 bin ich bewusst zur Logik von vL1.2 zurückgekehrt, um Abwärtskompatibilität, Datenintegrität und das Zusammenführen über Versionen hinweg zu prüfen. Die Zusammenführung gelang ohne Konflikte, und der Kern bestand 65 von 65 Prüfungen in jsdom (Prüflauf auf dem Build vL1.3, siehe Testbericht). Das bestätigt die Tragfähigkeit der Architektur.\n\nDas ESP32-Gateway wurde mit synthetischen Testdaten geprüft: Paketaustausch, Protokollverarbeitung und Zuverlässigkeit der Kommunikation. Die Testszenarien deckten Übertragung, Antworten und Fehlerfälle ab.\n\nDie weitere Arbeit konzentriert sich auf Unabhängigkeit von Anbietern, Interoperabilität, übertragbare Bereitstellung und eine durchgängige Einbindung der KI – mit menschlicher Freigabe und klar festgelegten Zugriffsgrenzen.", "tail": {"d2": ["RESULT_core-3-0_tests_20261203", "NB-esp32"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Aktueller Stand und geplante Neuerungen", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:941882781089108A"}}}, {"key": "PF-DE-INNOVATION", "content": "Einzelne Merkmale gibt es bereits anderswo: Notizbücher in einer einzigen Datei (TiddlyWiki), Rahmenwerke für Herkunftsangaben (C2PA) und maschinenlesbare Vorbehalte für Text- und Data-Mining (TDMRep).\n\nNeu an Notizbuch ist, dass die Metadaten direkt an jeden übertragbaren, atomaren Eintrag und seinen Container gebunden werden. So reisen sie mit dem Dokument und gehen bei Export oder Migration nie verloren: Format, Protokoll, Lizenzen je Teil, TDM-Vorbehalt und die Herkunft HU/HY/AI bleiben im Tail angeheftet.\n\nNotizbuch ist aus der Erfahrung mit TiddlyWiki entstanden und prüft, ob Datensätze ohne ihren ursprünglichen Server und ohne ihre Werkzeuge lesbar und strukturell intakt bleiben. Einträge öffnen sich offline als .t.md- und .t.json-Dateien in jedem Browser, und das offene, anbieterunabhängige Format lässt andere Clients zu.", "tail": {"d2": ["SPEC-T-FORMATS-v0", "Knopf"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Das Innovative", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:709B74B26D033851"}}}, {"key": "PF-DE-ZIELGRUPPE", "content": "Notizbuch richtet sich an Menschen, die persönliche oder sensible Aufzeichnungen auf ihren eigenen Geräten vollständig kontrollieren wollen.\n\n- **Öffentlicher Sektor:** Beschäftigte und Verwaltungskräfte profitieren von selbstbeschreibenden Einträgen. Sichtbare Herkunft, Version, Lizenz und Zugriffsebene zeigen sofort, was ein Datensatz ist und wohin er gehört, und verhindern Verwechslungen.\n- **Kinder und ältere Menschen** haben ähnliche Bedürfnisse: große Schrift, klare Beschriftungen, einfache Navigation. Ein illustriertes Notizbuch für Kinder lehrt den verantwortungsvollen Umgang mit Daten, ganz ohne Cloud-Konto.\n- **Forschende** können eigene Ebenen und Erweiterungen nutzen.\n- **Freiberufliche und kleine Unternehmen** können das Format für schlanke Aufzeichnungen übernehmen.\n\nKommerzielle Nutzung bleibt möglich, liegt aber außerhalb dieser Förderung.", "tail": {"d2": [], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Zielgruppe", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:8E83E63C4BE58F15"}}}, {"key": "PF-DE-MEILENSTEINE", "content": "1. Verschlüsselung mit AES-256-GCM, externe Inhaberschlüssel und Löschung durch Vernichtung des Schlüssels umsetzen, mit reproduzierbaren Tests.\n2. Übertragbare Oberflächen aus eigenen Design-Primitiven bauen, verpackt als Google-freie FOSS-Android-APK über HTML2APK.\n3. Regelbefolgung gegenüber Nachahmung bei KI-Modellen über die umschaltbare private Ebene ♡ auswerten, einschließlich einer ersten Verarbeitung und Analyse der Protokolle.\n4. Barrierearme Oberflächen und illustrierte Anleitungen (Glühwürmchen, Igel, Bär) verfeinern; Nutzbarkeitstests mit Einwilligung durchführen.\n5. Bewährte Funktionen in den Kern zurückführen, in verschiedenen Browsern testen und eine offene Version veröffentlichen.\n6. Das Einlesen der Pakete mit dem konfigurierbaren Gateway vom ESP32 zum PC prüfen und die Protokollanalyse abschließen.\n\nDie Ergebnisse werden in einem offenen Journal festgehalten.", "tail": {"d2": ["JRN-GRANT", "NB-esp32"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Meilensteine im Förderzeitraum", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:98ADCB406A64CDA2"}}}, {"key": "PF-DE-SECOND-STAGE", "content": "Am Ende der sechsmonatigen Förderung soll Notizbuch eine stabile, nutzbare Version sein statt eines frühen Prototyps. Die Second Stage konzentriert sich dann auf Einführung, neue Nutzerinnen und Nutzer, den Aufbau einer Community und die langfristige Tragfähigkeit.\n\nTragfähigkeit braucht aktive Öffentlichkeitsarbeit, Unterstützung der Nutzenden, pädagogische Verfeinerung und ein klares Open-Core-Modell: Das Notizbuch, die Formate .t.md und .t.json, die HTML2APK-App und das Gateway bleiben dauerhaft frei und quelloffen. Einnahmen entstehen aus maßgeschneiderter Anpassung des Protokolls, individuellen Gateway-Einrichtungen und Unterstützung für Institutionen. Eine formale Zertifizierung für Sicherheit und Datenschutz erfordert rund 40.000 € für externe Prüfungen; diese Phase bereitet sie vor.\n\n1. Einführungsanleitungen, Demos und Anwendungsbeispiele veröffentlichen; Öffentlichkeitsarbeit in FOSS-Communities und F-Droid-Kanälen beginnen.\n2. Frühe Anwenderinnen und Anwender technisch begleiten und Fehlerbehebungen aus echtem Feedback ausliefern.\n3. Mit Lehrkräften und Fachleuten für Lehrpläne die Lektionen für Kinder zu persönlichen Daten, Verschlüsselung und digitaler Sicherheit verfeinern.\n4. Unterlagen nach ISO/IEC 27001 und ISO/IEC 27701 für eine künftige Förderung der Zertifizierung vorbereiten und Richtlinien für Beitragende und Wartung veröffentlichen.", "tail": {"d2": ["JRN-GRANT"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Second Stage: vier Monate nach der Förderung", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:9A47B9C7102F88BA"}}}, {"key": "PF-DE-PROJEKTE", "content": "1. **Notizbuch (Core 3.0 und vL1.3):** ein offenes Offline-first-Notizbuch in HTML, die Containerformate .t.md und .t.json, eine Bibliothek eigener Design-Primitive und eine Spezifikation für eingebettete Metadaten und Herkunft (HU/HY/AI).\n2. **Konfigurierbares Paket-Gateway (ESP32 / Raspberry Pi / PC):** ein einziges offenes Gateway-Skript, das per Konfiguration vom Mikrocontroller bis zum Desktop-PC skaliert, mit einem Integritätsfilter, der fehlerhafte Pakete verwirft.\n3. **Knopf (Einstiegsebene für TiddlyWiki, 2024–2026):** eine Einstiegsebene direkt auf der quelloffenen TiddlyWiki-Engine. Sie zeigte, dass Build-Abhängigkeiten, die nur intern bestehen, die Wiederherstellung nach einem Serverabsturz verhindern. Das führte direkt zum eigenständigen Aufbau von Notizbuch.", "tail": {"d2": ["NB-esp32", "Knopf"], "d3": ["bewerbung", "prototype-fund", "de"], "T": {"ver": 1, "mod": "20261208103633000", "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Bisherige Software-Projekte", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "chk": "sha256:B486989D91561747"}}}]</script>
+<script>
+(function () {
+  "use strict";
+  var entries = JSON.parse(document.getElementById("nb-entries").textContent);
+  var byKey = {};
+  entries.forEach(function (e) { byKey[e.key] = e; });
+
+  function canon(e) {
+    var T = e.tail.T;
+    return JSON.stringify({ id: e.key, title: T.title, tags: e.tail.d3, content: e.content, links: e.tail.d2.slice().sort() });
+  }
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function tmd(e) { return e.content + "\n<" + "!--" + JSON.stringify(e.tail) + "-->\n"; }
+
+  // Save one entry as an ordinary .t.md file: Markdown body, the passport (tail) in the last line.
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button.save");
+    if (!b) return;
+    var e = byKey[b.getAttribute("data-key")];
+    var url = URL.createObjectURL(new Blob([tmd(e)], { type: "text/markdown;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = e.key + ".t.md";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  // Recompute every checksum in the browser: sha256 over {id,title,tags,content,links}, links sorted.
+  var status = document.getElementById("status"), text = document.getElementById("status-text");
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)) {
+    text.innerHTML = "<b>" + entries.length + "</b> Einträge · Prüfung in diesem Browser nicht möglich";
+    document.querySelectorAll(".verify").forEach(function (s) { s.textContent = "nicht geprüft"; });
+    return;
+  }
+  var enc = new TextEncoder(), good = 0;
+  Promise.all(entries.map(function (e) {
+    var span = document.querySelector('#' + e.key + ' .verify');
+    span.textContent = "wird geprüft …";
+    return crypto.subtle.digest("SHA-256", enc.encode(canon(e))).then(function (h) {
+      var got = "sha256:" + hex(h).slice(0, 16).toUpperCase(), ok = got === e.tail.T.chk;
+      if (ok) good++;
+      span.setAttribute("data-state", ok ? "ok" : "bad");
+      span.textContent = ok ? "✓ stimmt" : "✗ weicht ab (" + got + ")";
+    });
+  })).then(function () {
+    var all = good === entries.length;
+    status.setAttribute("data-state", all ? "ok" : "bad");
+    text.innerHTML = "<b>" + entries.length + "</b> Einträge · Prüfsummen: <b>" + good + " von " + entries.length + "</b> stimmen";
+  });
+})();
+</script>
+</body>
+</html>
+<!--{"d2": ["COMPLIANCE", "ORIGIN", "SPEC-T-FORMATS-v0"], "d3": ["pages", "site", "de"], "T": {"ver": 1, "fmt": 2, "owner": "AL", "edited_by": "SLM", "src": "HY", "machine_mark": "‡", "lang": "de", "title": "Notizbuch: Bewerbung beim Prototype Fund (deutsche Fassung)", "lic": "Apache-2.0 AND CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "orig": "Prototype Fund application (English), submitted 29.11.2026", "mod": "20261208103633000", "chk": "sha256:F58C6ED80506AC6F"}}-->

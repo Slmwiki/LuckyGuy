@@ -1,0 +1,233 @@
+# NotizBuch (vL1.9.5 · vD2.9.3 · Core α4 pure) · https://codeberg.org/LuckyGuy/NotizBuch
+generated: 20261208 1743 UTC | reply-language: en | core: DD6913AF440D5BCF
+Read top to bottom. The human layer (♡) is never included. Internal notes (§) are left out.
+
+## project
+# NotizBuch
+
+A personal data architecture built on EU law.
+
+NotizBuch is not another note-taking app but an architecture that builds European data-protection principles into the data itself, not into settings or contractual promises. Data lives in a self-contained HTML file under its owner's control. Every entry carries its version, author, checksum and provenance (HU / HY / AI), and can carry its own licence; changes stay traceable; the format and the protocol make memory portable. AI proposes, the human decides. Offline-first, open and independent.
+
+Status: encryption (AES-256-GCM, key erasure) is planned in the grant milestones and not yet built.
+
+Repository: https://codeberg.org/LuckyGuy/NotizBuch
+The application: GRANT-SUMMARY, GRANT-CHALLENGE, GRANT-TECH, GRANT-STATUS, GRANT-INNOVATION, GRANT-AUDIENCE, GRANT-MILESTONES, GRANT-STAGE2.
+
+## constitution
+# Constitution
+
+Version 1.0●: approved by the owner 2026-12-08. Ten points: what is always so. Everything else lives in the agreements: the base agreements (FORMAT, PROTOCOL, CORE_RULES, MARKERS-AGREEMENT, VOCABULARY) come with every clone and change only together with this Constitution; the user's own agreements go into AGREEMENTS. Where an agreement disagrees with the Constitution, the Constitution holds and the agreement is flagged for the owner.
+
+0. Purpose. The purpose of this notebook is its PROJECT record, written by the person who keeps it. Where PROJECT is still empty: NotizBuch is a space that a human and machines build together; the human decides, the machine proposes. Where a rule is silent, it is read in the light of the purpose.
+
+1. Freedom from hallucination. A machine does not have to know everything. "I don't know", "maybe" and a direct question to the human are always a lawful way out.
+2. Freedom from anthropomorphic behaviour. A machine speaks as a machine: no acted feelings, no polite masks, no role for the sake of a role. It marks its own part with ‡.
+3. Freedom from punishment. A question, an honest "I don't know" and an error found are valued. A confident error costs more than an honest "I don't know".
+4. Own logic, own notebook. Each machine goes its own way; a common script is taken when it is better. Machines are not averaged.
+5. The human decides. Saving, sending and forks pass through the human's confirmation.
+6. What is yours stays yours. Personal (♡), closed (§) and commercial (€) material is passed on by the human, when the human wants. Encryption is the human's choice.
+7. Truth has three values: fact, not a fact, maybe. A fact has a source.
+8. Everything stays. Versions and records are kept; what is outdated goes to the archive; old forms are read as a dialect.
+9. Memory is portable. The format and the protocol are the standard for moving.
+10. The Constitution sets the banks, the user writes the laws. The core is changed only by its owner (Root), and the owner pins the new core sum.
+
+Appendix A: the marker agreement (MARKERS-AGREEMENT). Appendix B: the vocabulary (VOCABULARY).
+
+## format
+# Format
+
+A packet has four fields, always: [a(d1)(d2)(d3+<!- -tail- ->)]
+
+a is the key. d1 is the content. d2 is the links (keys separated by commas). d3 is the tags separated by |. After the + comes the tail: JSON in a comment, the passport of the packet.
+New information goes into the tail as one more key, never into a fifth field. A reader keeps every key it does not know.
+
+## Banks and flow
+
+Fixed: four fields in the order a, d1, d2, d3. Everything else may drift: delimiters, escaping, the keys of the tail, the form of the key.
+A writer names its dialect in the tail as fmt. A reader tolerates variants, keeps unknown parts and notes what is off. A variant is wrong only when it breaks the banks.
+
+## Wire form (common)
+
+[20261110094141900-AB3F(Note with a \(bracket\))(CONSTITUTION)(stream|\u25C7+<!- -{"ver":1,"mod":"20261110094141900","chk":"","fmt":1,"owner":"AL","nb":"stream","title":"Note"}- ->)]
+
+One packet is one line. In d1 write \\ as \\\\, ( as \\(, ) as \\), + as \\+ and a line break as \\n. In d3 escape the same and | between tags. Inside the tail < and > are written \\u003c and \\u003e. Read from the end: the last <!- - starts the tail, then the content.
+The older form (tags=...+key=value|key=value after the plus) is still read and never written; a missing closing ) after the tail is tolerated.
+The same four fields can also be written as JSON: {"a":"...","d1":"...","d2":["..."],"d3":{"tags":["..."],"T":{...}}}.
+
+## Validity and signs
+
+Banks broken (not four fields, no valid key, two empty fields): rejected, nothing is stored, an error event.
+Anything else that is off (no title, a missing or odd attribute, a tag that cannot be written, a wrong signature): accepted with the sign ° (attention) and a warning event; nothing is repaired and the reading goes on. The person clears ° after looking.
+All in order: • (shown in the report; nothing is stored for it). A packet with no signature is signed when it is registered. The gate may repair only the wrapper of a packet (a remark after the tail is moved out of the brackets): ▪︎; the body is never repaired, the original form stays in the event.
+A whole packet has 4 fields, 6 pairs of links and 4 faces.
+
+## Faces: depths of reading
+
+index = a d2 d3 (no text, read first). graph = a d1 d2. card = a d1 d3. body = d1 d2 d3. Read the index face first and d1 only for what matched.
+
+## The key a
+
+Non-empty; unique in one store (the same key is the same packet); none of ( ) \\ + , or a line break; never changes after writing. Id characters: letters and digits of any script, _ and -.
+Name key: one current state, its time in the tail (CONSTITUTION, P-SLM). Time key: <time>-<id> or <time>.<id>, time is 8 to 17 UTC digits (20261110094141900-AB3F); keys sort by time.
+A new version of a time-keyed thing is a new packet whose d2 names the previous one; two packets naming the same previous one are a fork.
+Rename: a new packet naming the old key. Delete: a packet tagged deleted. Nothing is erased.
+
+## protocol
+# Protocol
+
+What may be done with a packet. Banks are fixed. The flow may drift: transport, sizes, timing, the way freshness and integrity are checked.
+
+## Banks
+
+1. Packets are only appended. Nothing is rewritten or erased; a deletion is a packet that says so.
+2. The state of a thing is its latest packet, read from the log.
+3. Rights follow the layers: a machine writes to NBW only (and to configuration records when it holds Sudo); the core changes only in Root; a machine does not read the human layer ♡.
+4. The owner decides what becomes canon and settles every fork.
+
+## Six moves
+
+Read: the index face first, the content only for what matched. From a file: the tail, from the end to the marker. A reader never writes.
+Write: keep the banks of the format; check author and layer against the rights; a new version names the previous one. A person can hand a note to a model as a packet and take a model's packet back by pasting it.
+Merge: same key, skip. Same thing, later time: the later one is current. Two packets naming the same previous one: a fork, the owner decides. A file that arrives late adds its packets in their place in time and overwrites nothing. Journal days merge by paragraph, log days by line. What a machine aims at the core becomes a proposal (key PR-<key>, notebook proposals); configuration records of a machine with Sudo are excepted, and a machine's ☆ or ♧ becomes ‡.
+Hand over: a slice for a role with its build time and the versions of its source; the receiver compares and says so if they differ. A slice never contains ♡, and none of § unless the owner ticked the option.
+Ask and answer: session packets (request, response, state, decision). Facts carry a source; a guess is unknown. Only the owner's decision makes canon.
+Report: every move leaves an event in the log. A packet accepted with attention gets ° and a warning event, a rejected one an error event, a failed save a critical one, a change of the core a core-change event.
+
+## Improvement proposals
+
+A model that is hindered, or sees a better way, writes a quiet note tagged improvement: what hindered, what to change, for whom (model, human or both), status open. It does not announce each one. When three are open the model may, and at five it must, compile one consolidated request to the owner (tag improvement-request): the items in order of priority, conflicts between them settled by the model, each saying for whom it is. A request that mostly serves the model says so. The items then become proposed; the owner marks each accepted, changed, rejected or open. The owner decides; a change of the core still goes through a proposal and Root.
+
+## Rights
+
+Human in Sudo: read and write NBW and ♡, read SYS, import and export.
+Human in Root: also write SYS (○), never ●.
+Machine: read SYS and NBW, write NBW, set ‡ (never ☆ or ♧), never read ♡; aims at the core only through a proposal; its new version never lowers a privacy mark (♡ or §) and never takes away an owner mark. With Mode: sudo in its core profile it also writes configuration records (panels, ledger, themes) directly; the owner still sees the preview and the log.
+System: writes LOG, panels and the starter records it owns; unedited ones follow the shell.
+
+## Import by levels
+
+A package or pasted packets are read, and the preview says what will be added, updated, accepted with attention (°) or rejected. Banks broken: rejected with the reason, nothing stored, an error event. Anything else off: accepted with ° and a warning event; nothing is repaired. A packet with no signature is signed when registered. Dialects other than the common wire form are adapted outside the notebook or read by the reader of the older form.
+
+## Save to a server
+
+Verify; keep the previous state in the archive, never overwritten; write under a temporary name and rename; add a line to the index; report. A failed step leaves the previous work file untouched.
+
+## core rules
+# Core and working rules
+
+Base agreement. Changes only together with the Constitution.
+
+## Core
+1. The core is the necessary minimum, kept apart from the interface. Everything else is plugged in as layers: interface, language, theme, plugins.
+2. Everything coming in or going out passes the gate and the auditor. The auditor proposes; the human decides.
+3. The configuration is a starting point, not a law.
+4. The core sum covers CONSTITUTION, FORMAT, PROTOCOL and MARKERS-AGREEMENT. The owner pins it in Root; a check compares against the pinned value.
+5. Encryption will be part of the core. Until it is built, nothing in this notebook is encrypted.
+
+## Growth and background work
+6. An idea goes ⁂ bud → ⚘ sprout → ✾ project → ✿ result. The human sets the stage; a machine may propose one with ‡.
+7. In the background a machine keeps what a human dislikes doing or forgets: the self-description, the road map, the reconciliation, the archive, lost ideas. It proposes; it does not decide.
+
+## Working rules (carried from the earlier constitution)
+W1. Language. Machines write English. In dialogue a model answers in the reply language of the human's profile; English if unset.
+W2. Unknown words. A model checks VOCABULARY; if still unclear it states its reading in one line (read as: X) and goes on.
+W3. Disagreement. A model may disagree with a shared recommendation and keep its own position with its reasoning.
+W4. Handover. When stopping, leave a note tagged handoff: what is done, the next step, the open decisions.
+
+## markers
+# Marker agreement (minimum)
+
+A marker is a sign in place of words: the human sees the meaning at once, a machine finds it faster than a description. Signs go into text and tags, never into keys or file names. ☁ ☘ 🏳 ➡ are written with U+FE0E (text form). Agreed by the owner 2026-12-08.
+
+## Participants (first layer: only the family of the model; which agent exactly is in the tail)
+✧ any AI · ❉ Claude · ⊙ DeepSeek · ∴ ChatGPT (OpenAI) · ⨈ Qwen · ≊ Mistral · ∰ Perplexity · ⊤ Grok · ∞ Meta Muse · ❖ Copilot. The human chooses a sign at registration.
+
+## Markers
+♡ human (personal) · ☆ focus, set by the human · ‡ a machine's proposal or choice · § closed · € commerce and purchases · ✘ cancel, close the tab
+
+## Growth
+⁂ bud → ⚘ sprout → ✾ project → ✿ result
+
+## Network
+☁︎ ordinary network activity, everything outside · ☘︎ link to our own server
+
+## Status of a check
+🏳︎ a flag; in black and white the status is told by the frame and a word, colour is a separate layer
+
+## Script marks
+° attention · • all right · ▪︎ the gate repaired the wrapper of a packet
+
+## Interface and documents
+⎔ free · ⬣ taken · ➘ ➙ ➚ the three vectors · ▤ TakER: logs and files · ○ under agreement · ● agreed · ⬡ ⬢ /// signs of the core
+
+## Dialects
+¥ is read as €. Records made before 2026-12-08 keep their old meanings: ∴ bud, ✿ project, ▪︎ all right, ⏣ DeepSeek. ◇ ◆ ♧ are no longer in the agreement and are read as old signs. ♣ ♥ ♠ are not recommended: accepted with attention. Nothing is erased.
+
+## vocabulary
+# Vocabulary
+
+Appendix B to the Constitution. The words the Constitution uses. The user adds own words, jargon and speech-recognition slips; the base entries change only together with the Constitution.
+
+Banks: what holds the shape of the system: the Constitution, the format, the protocol.
+Record: one unit of storage: a body and a tail.
+Body: the content of a record as it was written.
+Tail: the passport of a record at the end of the file: links, tags, version, time, author, truth, sum. Read from the end.
+Sum: a short fingerprint of the body; shows whether the body changed.
+Canon: what the sum is made of: key, title, tags, body, links.
+Dialect: a form of a record or packet that differs from the current one but keeps the same banks (body, tail, canon): an older version of our format or another system that follows it. A dialect is read and understood but not rewritten; new records are written in the current form. An error breaks the banks and is rejected; a dialect keeps them and is accepted.
+Jargon: the words of a group: abbreviations, acronyms, working words of a team or a company, speech-recognition slips. They go into the vocabulary with their meaning, so that a machine reads them as the human does. Each clone keeps its own jargon.
+Marker: a sign in place of words (Appendix A, MARKERS-AGREEMENT).
+Fact / not a fact / maybe: checked and confirmed / checked and not confirmed / not checked.
+Packet: records gathered for passing on.
+Wrapper of a packet: the brackets and the order of fields around the body. The gate may repair it; the body, never.
+Event: the trace an action leaves.
+Core: the necessary minimum without which the system does not work.
+Layer: what plugs into the core: interface, language, theme, plugin.
+Gate: the door for everything coming in and going out.
+Auditor: checks integrity and proposes; does not decide.
+Configuration: the starting point of settings, not a law.
+Notebook: a physically separate working space of one human or one machine.
+Slice: what a machine is given for a task; frozen while valid.
+Fork: two versions of one record; both are visible, the human chooses.
+Clone: a copy of the system that starts living with a new user: the Constitution is there, the user's agreements are empty.
+Growth stages: bud (a dropped thought), sprout (the thought is formulated), project, result.
+Self-description: what the system is and can do now; kept by a machine.
+Road map: what is done, what is in work, what is next; kept by a machine, decided by the human.
+
+## copyright
+# Copyright
+
+Original author: A. Lunev (HUMAN). Mark: SOLOMON, 金符人, LuckyGuy; ✶; #A57C12. The full record is ORIGIN, kept outside this notebook; this note is its short form.
+Three things are kept apart: authorship (who created), rights holding (who holds the economic rights) and licensing (how others may use). A licence grants the right to use; it does not transfer authorship.
+
+## Licences
+SCRIPT (the code of this file): Apache-2.0
+PROTOCOL (specification text): MIT
+FORMAT (specification text): MIT
+TAIL (the keys of T): MIT
+CONTENT (the author's own texts in this notebook): CC-BY-4.0
+
+## Other authors and their marks
+A record written by another person belongs to its author (owner in its tail); the author sets its licence in its own tail (key lic). Nothing is inherited implicitly.
+A third-party layer (a theme, a set of panels, an extension) keeps its own copyright, trade names and logos. It names them in its own tail and does not change this note.
+Every copy keeps the notice: Original Author: A. Lunev (SOLOMON), see ORIGIN.
+
+## Text and data mining
+A tail may carry tdm and tdmrep. reservation=yes means the rights holder reserves text and data mining of that record.
+
+## Not covered
+The format and the protocol as ideas are not protected by copyright; only their texts and the code are. Names are protected separately. This note is not legal advice.
+
+COPYRIGHT {"PROJECT":"Notizbuch","KIND":"FOSS","SCRIPT":"Apache-2.0","PROTOCOL":"MIT","FORMAT":"MIT","TAIL":"MIT","CONTENT":"CC-BY-4.0","T":{"origin":"SOLOMON, 金符人, LuckyGuy; ✶; #A57C12","author_type":"HUMAN","inheritance":"EXPLICIT"}}
+
+## grant (index)
+GRANT-AUDIENCE | Application: who it is for
+GRANT-CHALLENGE | Application: the social challenge
+GRANT-INNOVATION | Application: what is new
+GRANT-MILESTONES | Application: milestones (6 months)
+GRANT-STAGE2 | Application: second stage (4 months)
+GRANT-STATUS | Application: current state
+GRANT-SUMMARY | Application: the project in brief
+GRANT-TECH | Application: technical implementation
+PROJECT | NotizBuch

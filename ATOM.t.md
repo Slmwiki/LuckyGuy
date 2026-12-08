@@ -2,7 +2,7 @@
 
 ## Who owns what
 
-Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`). The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)), copyright on a user's notes stays with that user.
+Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, TAIL MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`). The notebook application states its licences in its own `README.md` (folder `notebook/` of the branch `main`): the same parts and, in addition, TAIL MIT (the tail of a record). Copyright on the project's work stays with the author (A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)), copyright on a user's notes stays with that user.
 
 Everything in SlmWiki, down to running the project itself, is laid out as one atomic packet:
 
@@ -285,4 +285,4 @@ For information, not legal advice.
 
 - Licences for code and texts give no rights to the names and marks: SlmWiki, Notizbuch, Knopf, NB-. Apache-2.0 expressly excludes trademark rights.
 - Personal data is governed separately (GDPR). Packets and examples must not contain any.
-<!--{"d2": ["FORMAT", "PROTOCOL", "VOCABULARY", "GLOSSARY", "PACK"], "d3": ["format", "core-note", "◆"], "T": {"ver": 23, "mod": "20261203183306000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "prev": "sha256:5B360DD30F5991CC", "machine_mark": "‡", "fmt": 2, "title": "Atomic packet", "lang": "en", "src": "HY", "chk": "sha256:3B2864DD94929482"}}-->
+<!--{"d2": ["FORMAT", "PROTOCOL", "VOCABULARY", "GLOSSARY", "PACK"], "d3": ["format", "core-note", "◆"], "T": {"ver": 24, "mod": "20261208194137000", "owner": "HUMAN", "edited_by": "SLM", "nb": "grant", "prev": "sha256:3B2864DD94929482", "machine_mark": "‡", "fmt": 2, "title": "Atomic packet", "lang": "en", "src": "HY", "chk": "sha256:594F3082C60335A8"}}-->

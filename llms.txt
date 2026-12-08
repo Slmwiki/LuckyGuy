@@ -13,6 +13,13 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 - [INDEX.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/INDEX.t.md): index of all files for people
 - [INDEX.t.json](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/INDEX.t.json): machine index with paths, sizes, sha256 and checksums
 
+## The notebook
+
+- [notebook/README.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/notebook/README.md): the notebook application (clone4 beta): layout, build, core sum, licences
+- [notebook/dist/NotizBuch-empty.html](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/main/notebook/dist/NotizBuch-empty.html): the empty clone, one HTML file that runs in a browser without a server
+- [notebook/src/records/](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/notebook/src/records): the base records as plain files (a JSON head line, a line ---, then the body)
+- [pages/llms.txt](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/pages/llms.txt): branch `pages`: the machine entry point of the notebook showcase https://luckyguy.codeberg.page/NotizBuch/
+
 ## Rules of conduct
 
 - [CONSTITUTION.t.md](https://codeberg.org/LuckyGuy/NotizBuch/raw/branch/slmwiki/CONSTITUTION.t.md): branch `slmwiki`: the base constitution that anyone starting a notebook accepts; format and protocol are fixed, the owner writes the rest

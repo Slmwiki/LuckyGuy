@@ -241,6 +241,15 @@ Get funding to continue work on SlmWiki and on the research. The goal is reached
 - ‡ 21:55 · task · docs/reports/RESULT_core-3-0_tests_20261203.t.md written (owner AL; anchored by the sha256 of the tested files, as there is no commit; command and versions not recorded). Owner set to AL where a model stood as owner of the author's files (main, esp32, slmwiki, tools, knopf; ver + 1, edited_by SLM); SLM stays only on files built by a script (the index). The rule is written in README and GLOSSARY. · SLM
 - 21:59 · decision · CS is a model that helps the author, mainly with code (branch tools) and sometimes with translations marked as machine translation; it is not the owner of the specification. Owner of SPEC-T-FORMATS-v0: AL, CS recorded in edited_by. · owner
 
+### 2026-12-08
+
+- 10:29 · decision · Today an HTML clone with a clean design goes on Codeberg Pages: German interface, content as in the submitted application. · owner
+- ‡ 10:36 · task · Branch pages: one HTML file in German (machine translation ‡), the submitted application in 11 entries, each with a tail (fmt 2); name, e-mail, hours and the motivation paragraph left out. · SLM
+- 18:47 · decision · The page opened; publishing allowed. The author gives the notebook clone4 beta: the showcase and its sources. · owner
+- ‡ 18:49 · task · Branch pages: the showcase index.html, empty-en.html, empty-de.html and llms.txt, byte for byte as given; the German application page moved to bewerbung-de.html. · SLM
+- 18:50 · decision · The sources of clone4 go into main, folder notebook/. · owner
+- ‡ 18:54 · task · notebook/ in main, byte for byte as given (sources, build.py, layers, grant records, smoke test, the empty clone); README.t.md, README.md, llms.txt, COMPLIANCE.t.md and CHANGES.t.md point to it; index rebuilt. · SLM
+
 ## Application materials
 
 | Material | Key | Language |
@@ -257,4 +266,4 @@ Get funding to continue work on SlmWiki and on the research. The goal is reached
 ## Handoff
 
 Done: Card 1, calendar, journal template, the PARADOX note in Russian and English; the Prototype Fund form draft filled in except the line or focus. Next step: choose the line or focus on the portal, decide T.origin, check the comparison table in item 11. Open decisions: budget, amount of the application, submission language.
-<!--{"d2": ["TPL-JOURNAL", "JNR-HEX", "GRANT-C1-SLM-CORE", "PARADOX", "PARADOX-EN", "ATOM", "NB-esp32"], "d3": ["journal", "grant", "☆"], "T": {"ver": 87, "mod": "20261203215927000", "owner": "HUMAN", "nb": "journal", "kind": "grant", "stage": "active", "tz": "Europe/Berlin", "public": true, "prev": "sha256:F64C9524B8606628", "machine_mark": "‡", "fmt": 2, "title": "Journal: grant applications", "lang": "en", "chk": "sha256:5B52BD2A087C9831"}}-->
+<!--{"d2": ["TPL-JOURNAL", "JNR-HEX", "GRANT-C1-SLM-CORE", "PARADOX", "PARADOX-EN", "ATOM", "NB-esp32"], "d3": ["journal", "grant", "☆"], "T": {"ver": 88, "mod": "20261208185416000", "owner": "HUMAN", "nb": "journal", "kind": "grant", "stage": "active", "tz": "Europe/Berlin", "public": true, "prev": "sha256:5B52BD2A087C9831", "machine_mark": "‡", "fmt": 2, "title": "Journal: grant applications", "lang": "en", "chk": "sha256:CC35774A72644F01"}}-->

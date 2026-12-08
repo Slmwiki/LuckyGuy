@@ -12,7 +12,7 @@ This repository follows the same rules: machine entries are marked ‡, every ve
 
 Your notes are yours: the content of a notebook (NBW) belongs to the person who writes it, together with the notebook file itself – to keep, copy, move or delete. The log (LOG) is written by the system and stays inside the same file. The system – core, format, protocol and scripts – is the project's work and is open source (FOSS): anyone may use, study, change and share it under the licences already decided: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`). The licence of the notebook application itself is an open question until the check of its TiddlyWiki (BSD-3-Clause) origin. Copyright on the project's work stays with the author (A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy)), copyright on a user's notes stays with that user.
 
-**What is not here yet.** The notebook application itself is not published at this stage. `history/Notebook_OnePearl_v0.1.html` is the first design prototype with minimal logic, kept unchanged as a historical document.
+**The notebook.** The notebook application is in the folder `notebook/` (clone4 beta, published 08.12.2026): a notebook in one HTML file that opens in any browser, without a server and without an account. `notebook/dist/NotizBuch-empty.html` is the empty clone, ready to use; `notebook/src/` holds its sources (`nbcore.js`, the pure core; `shell.html`, the interface around it; `records/`, the base records: constitution, format, protocol, rules); `notebook/build.py` builds every output from these sources and stops if the core sum differs between them. How to build and test, and the licence of each part, are in `notebook/README.md`. The showcase built from the same sources is on the branch `pages`. `history/Notebook_OnePearl_v0.1.html` is the first design prototype with minimal logic, kept unchanged as a historical document.
 
 For machines: start with `INDEX.t.json`. It lists every file with path, size, sha256, version and the checksum `chk` from its tail. `INDEX.t.md` is the same table for people. The sha256 is taken over the whole file as stored in the repository (raw bytes, lower-case hex). To verify every file at once: `sha256sum -c SHA256SUMS`. Download files raw (git clone or the "Raw" link), not as rendered text: rendering changes bytes.
 
@@ -41,6 +41,7 @@ Machine access: raw URLs work without scripts, in the form `https://codeberg.org
 | `JRN-GRANT.t.md` | Grant application journal; entries marked ‡ were written by the machine | en (translated from the Russian original ‡) |
 | `ATOM.t.md`, `copyright-atom.schema.json` | The atomic packet and the atomic copyright; schema of the copyright block | en, json |
 | `LICENSES/` | Full licence texts: Apache-2.0, MIT, CC-BY-4.0 | en |
+| `notebook/` | The notebook application, clone4 beta, as given by the author: sources `src/`, `build.py`, language layer `lang/` (German ‡), theme `themes/`, grant records for the showcase `grant/`, smoke test `tests/`, the empty clone `dist/NotizBuch-empty.html`; see `notebook/README.md` | en (base records also in a Russian layer) |
 | `history/Notebook_OnePearl_v0.1.html` | First design prototype with minimal logic; historical, not edited | ru (interface) |
 | `docs/appendix-e/APPENDIX-E.t.html` | Appendix E to UI-HEX-PROTOCOL, "Perspectives of SlmWiki Evolution": corrected edition (rev. 3), author A. Lunev, references checked | en (translation machine-assisted ‡) |
 | `docs/appendix-e/APPENDIX-E-AUTHORSHIP.t.md` | Authorship note for Appendix E: who the author is and what was corrected | ru |
@@ -62,12 +63,12 @@ The repository is split into branches; history is kept, nothing was rewritten.
 
 | Branch | What it holds |
 | --- | --- |
-| `main` | Notizbuch: this description, format, glossary, journal (this branch) |
+| `main` | Notizbuch: this description, format, glossary, journal, and the notebook application in `notebook/` (this branch) |
 | `esp32` | NB-esp32: gateway script, simulated test, Zigbee comparison, provenance, licences (own application) |
 | `slmwiki` | The open base of SlmWiki: the constitution (rules accepted by anyone who starts a notebook; format and protocol are fixed in it), the format `ATOM.t.md` and the licence texts; deliberately almost empty. Its folder `papers/` holds background reading that is not part of the clone: the report on machine psychology and the formal foundations of machine logic |
 | `tools` | Reusable scripts: the tail checker and the package tool (written by the machine, author_type AI); `t2/`, the reference reader and tests of the specification (HY) |
 | `knopf` | Knopf 3.0, the last edition for TiddlyWiki 5.x: package, install notes, screenshots |
-| `pages` | The web page for https://luckyguy.codeberg.page/NotizBuch/; for now an empty placeholder, served once the Codeberg Pages webhook is set |
+| `pages` | The web page https://luckyguy.codeberg.page/NotizBuch/ (Codeberg Pages): the showcase of the notebook (`index.html`), the empty clone in English and German (`empty-en.html`, `empty-de.html`), its `llms.txt`, and the German page of the Prototype Fund application (`bewerbung-de.html`, ‡ machine translation); built from `notebook/` |
 
 The tag `pf-2026-submitted` marks the state of `main` when the Prototype Fund application was submitted (commit e6fc5f7, 26.11.2026, 00:41 Berlin time); at that time the ESP32 materials were in the folder `NB-esp32/` of `main`, and the scripts in `tools/`. The tag `slmwiki-first-mention` marks the first commit that names SlmWiki (commit 3536e5e, 24.11.2026).
 
@@ -114,4 +115,4 @@ Visualisierung nach dem mathematischen Modell „Compound of 3 Tetrahedra“ (UC
 Atomic copyright by part: SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0 (see `ORIGIN.t.md`); the author is recorded in `ORIGIN.t.md`. 金标准·✶ is the historical base: it never changes, and backward-compatible checks are made against it. Schema: `copyright-atom.schema.json`; full licence texts: `LICENSES/`. Names and marks (Notizbuch, SlmWiki, Knopf, NB-) are not licensed.
 
 Copyright (c) 2026 A. Lunev aka SOLOMON ✶ (Codeberg: LuckyGuy). Entries and code marked ‡ were made by the machine (Claude, author_type AI) at the author's request.
-<!--{"d2": ["NB-KOOFR-INDEX", "COMPLIANCE", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 21, "mod": "20261203215022000", "chk": "sha256:B6B16CD63671C366", "prev": "sha256:C37F8EEBE1AF77F6", "edited_by": "SLM"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX", "COMPLIANCE", "PARADOX-EN", "GLOSSARY", "ATOM", "PACK", "JRN-GRANT"], "d3": ["readme", "en"], "T": {"owner": "AL", "nb": "grant", "public": true, "machine_mark": "‡", "fmt": 2, "lang": "en", "title": "Notizbuch: open materials", "ver": 22, "mod": "20261208185416000", "chk": "sha256:D498ED201F415778", "prev": "sha256:B6B16CD63671C366", "edited_by": "SLM"}}-->

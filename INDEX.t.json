@@ -23,25 +23,25 @@
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 6491,
-    "sha256": "dab46897aafff792fbcb873175c1df8aa371804309ac8c2dce0581da560ac99c",
+    "bytes": 6911,
+    "sha256": "dcde7817b5964873c66aa2a6411d796c94a13f7629abbf9e5fc64209ffd63c95",
     "source": null,
     "title": "How changes are made",
-    "ver": 11,
-    "mod": "20261203215927000",
-    "chk": "sha256:66F93370B6A65940",
+    "ver": 12,
+    "mod": "20261208185416000",
+    "chk": "sha256:3FF9EEA7D85A19FC",
     "owner": "HUMAN",
     "public": true
    },
    {
     "path": "COMPLIANCE.t.md",
-    "bytes": 4023,
-    "sha256": "482e91b8363ee2eb85cc71118ce5496707f0980b08739cc2ac561fbf585b385d",
+    "bytes": 4114,
+    "sha256": "1ba1ec28f1a85e6d7d573e6fcd8394b0fb5ec1324078da748f54c10cffa4e3b8",
     "source": null,
     "title": "EU data principles in the data itself",
-    "ver": 2,
-    "mod": "20261203215001000",
-    "chk": "sha256:036E97750A690625",
+    "ver": 3,
+    "mod": "20261208185416000",
+    "chk": "sha256:84BC3D118E5EF674",
     "owner": "AL",
     "public": true
    },
@@ -59,13 +59,13 @@
    },
    {
     "path": "JRN-GRANT.t.md",
-    "bytes": 45675,
-    "sha256": "424083a372a51a22b382c2b5ef52891345ae9ff459e50964dfc2787863257d23",
+    "bytes": 46728,
+    "sha256": "abc2d0e20380dffee2732c04f08faa9b9d44b09cc71b466d7a0ab375d0ed94d8",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Journal: grant applications",
-    "ver": 87,
-    "mod": "20261203215927000",
-    "chk": "sha256:5B52BD2A087C9831",
+    "ver": 88,
+    "mod": "20261208185416000",
+    "chk": "sha256:CC35774A72644F01",
     "owner": "HUMAN",
     "public": true
    },
@@ -112,25 +112,25 @@
    },
    {
     "path": "README.md",
-    "bytes": 1213,
-    "sha256": "186c85713dbd760c789de61279548d93bf644d9c181f33600cfceff1439774d8",
+    "bytes": 1461,
+    "sha256": "1b704fe80de3fd0df063568b18c480dddd971362f3fb6d8f3e168776b986607e",
     "source": null,
     "title": "Notizbuch: open materials (pointer)",
-    "ver": 8,
-    "mod": "20261203215001000",
-    "chk": "sha256:94A7CC3F3EF158AA",
+    "ver": 9,
+    "mod": "20261208185416000",
+    "chk": "sha256:A01FF3E657063071",
     "owner": "AL",
     "public": true
    },
    {
     "path": "README.t.md",
-    "bytes": 14317,
-    "sha256": "a71dd807df746beafc6b4a38b80ceb2587548b6276a9b777aff7fbc80b84ab47",
+    "bytes": 15512,
+    "sha256": "abebcdc21b81350c7927a8c36ebc527c9f4cc93779fb8929a5429701a2cd528c",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 21,
-    "mod": "20261203215022000",
-    "chk": "sha256:B6B16CD63671C366",
+    "ver": 22,
+    "mod": "20261208185416000",
+    "chk": "sha256:D498ED201F415778",
     "owner": "AL",
     "public": true
    },
@@ -148,8 +148,8 @@
    },
    {
     "path": "llms.txt",
-    "bytes": 3303,
-    "sha256": "8e6a0f95c286469e84a2cc0dd2818a158444aa5d8c7ade424cb0899c52f54461",
+    "bytes": 4075,
+    "sha256": "ec40a1b0a2fdfd75563ca182fd2b70a5c0f1416729f9228af2b342dfe5561551",
     "source": null
    },
    {
@@ -226,6 +226,186 @@
     "bytes": 18939,
     "sha256": "7c24c565369fc2bb9c2424c0216e562a189161023270b3365e3faf5683945061",
     "source": null
+   },
+   {
+    "path": "notebook/README.md",
+    "bytes": 2623,
+    "sha256": "ba0ffcc355d1057e784d18506d3ff088046dc003f01ad989514f86ffb6c138fd",
+    "source": null
+   },
+   {
+    "path": "notebook/build.py",
+    "bytes": 7001,
+    "sha256": "97e15ca287f3fafb148606bca95f4a694fe328a61d919d8ef3a0ecd6dd1e498c",
+    "source": null
+   },
+   {
+    "path": "notebook/dist/NotizBuch-empty.html",
+    "bytes": 296015,
+    "sha256": "454ef7369f75631a5d89ef1259e5d3999bf729f8c99c2810946e12d06b8366d9",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-AUDIENCE.md",
+    "bytes": 1087,
+    "sha256": "265849f104ebd6fdcbee178683901b930f03b7af614efb05095f513c0903fa58",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-CHALLENGE.md",
+    "bytes": 1681,
+    "sha256": "60a1d5ca080f57312d5cc531ae7a24cdfac110998da7b8ba0d9a16ecbbe74fef",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-INNOVATION.md",
+    "bytes": 1062,
+    "sha256": "a33dc6455ceee610843d0f9bcc673176782c7e5b92605853bb1ec96ac0cc034b",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-MILESTONES.md",
+    "bytes": 1073,
+    "sha256": "82c98c2565ca33af12aac51fd758765607dbe34fe2f3d05db6dc3fb38c7769df",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-STAGE2.md",
+    "bytes": 1643,
+    "sha256": "ecf8e280c81bcd27237be40f541d1f4025c14fd5e240b0a1204469607f878d9e",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-STATUS.md",
+    "bytes": 1089,
+    "sha256": "a383da8d37b8a8bca3dca231cc429f6f67c7776bc6ee51249df3dd37596c992a",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-SUMMARY.md",
+    "bytes": 1363,
+    "sha256": "45ce6690ad5430145f4acf64c7b6687a926ff40abb37e91ed2ec16b884bd2921",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/GRANT-TECH.md",
+    "bytes": 1758,
+    "sha256": "d738b195803a36507b582efb1b5b3b1465163da24e1c0694f2f7e0a13b7de1d6",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/PROJECT.md",
+    "bytes": 968,
+    "sha256": "4648246f7b270ecfa7cfca87d80640e94d51788186761891bba26e0e3d5e168f",
+    "source": null
+   },
+   {
+    "path": "notebook/grant/README.txt",
+    "bytes": 444,
+    "sha256": "1adb43d46fff812a6b8d009c16ce3622a26da4b1a8c91171236e97d37b9b7497",
+    "source": null
+   },
+   {
+    "path": "notebook/lang/LANG-DE.md",
+    "bytes": 9914,
+    "sha256": "320efb059980e507ba3805053a7c6dbb973848ed27a0dd8dc72b4e310e2f9f53",
+    "source": null
+   },
+   {
+    "path": "notebook/src/nbcore.js",
+    "bytes": 15777,
+    "sha256": "4552ebd5faf1ff93c372c743e7b13508af444d3a998209fcd118e88e5621bcd2",
+    "source": null
+   },
+   {
+    "path": "notebook/src/shell.html",
+    "bytes": 287975,
+    "sha256": "79e3a9f2925a3bca3f241ad476044522f8c451686afdeadde4a65852561749f5",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/CONSTITUTION-RU.md",
+    "bytes": 3453,
+    "sha256": "f56e5f2c97c9edfc310c85f57af2cb208b2a8cd15e88e1197a2f49e7426ed6b0",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/CONSTITUTION.md",
+    "bytes": 2349,
+    "sha256": "0014e60413e1d4afcdbe3685be90cdf55ca44d172f745bb2dd05cd1907f0ea01",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/COPYRIGHT.md",
+    "bytes": 1771,
+    "sha256": "4c8ee04c5848b5b8c10179f50ba2867dbbaafd56498eccc8bcaacdec22562827",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/CORE_RULES.md",
+    "bytes": 1684,
+    "sha256": "26ed52d0c32ae1b44dbd8412e2daf0df7bc671056307f3a828776191707c1d82",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/FORMAT.md",
+    "bytes": 3105,
+    "sha256": "c674fbbcf636dfd14415ba9f398eeada1588fb6c5a8618b065d0122db6acc935",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/LINEAGE.md",
+    "bytes": 1451,
+    "sha256": "5f9f7fd4d70c6ab051a2a2f78f1bac0c33ec7436539e8b9036b48a09eb7bf369",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/MARKERS-AGREEMENT.md",
+    "bytes": 1770,
+    "sha256": "9f93bb9b6b58ebe6ccb73983b366966371dfb59315519d21a7a9dd28a5c9349a",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/PROJECT.md",
+    "bytes": 280,
+    "sha256": "66a8ae6f13063b82e357d36802ad79e2fabc43e607c26dcbae99ba49b94e5573",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/PROTOCOL.md",
+    "bytes": 4075,
+    "sha256": "ce5b52b26f5c1b6f762373aa46f483c0e57fa822213fd4958918257bba421bc6",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/VOCABULARY-RU.md",
+    "bytes": 4291,
+    "sha256": "b04cc626094cf7bd8b0bdc45afdf898fb79f63610496d15466cde0fc1c7efc90",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/VOCABULARY.md",
+    "bytes": 2646,
+    "sha256": "c44b4c0fc1c94e0044fba22363c014bbc2ab39a7cd17d7300da3ba67836e1f31",
+    "source": null
+   },
+   {
+    "path": "notebook/src/records/_owners.json",
+    "bytes": 206,
+    "sha256": "bf4bcf0098136168d252cadc648f2fdd5c84a9d441b199037370ef0ac312d751",
+    "source": null
+   },
+   {
+    "path": "notebook/tests/test_clone.py",
+    "bytes": 4402,
+    "sha256": "1e8d61659f95e4f91c08b2cde3bf4882f86044bd0710b9a5be35c77ada432cd1",
+    "source": null
+   },
+   {
+    "path": "notebook/themes/THEME-NEON.md",
+    "bytes": 310,
+    "sha256": "5c3c490db2726e95108cbd225e7a6c43426517572a2a465178840e0ba10005b2",
+    "source": null
    }
   ]
  },
@@ -235,12 +415,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 34,
-  "mod": "20261203205927000",
+  "ver": 35,
+  "mod": "20261208175421000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:629ECE5181D971B0",
-  "prev": "sha256:8FC5511390FF0300"
+  "chk": "sha256:2EB601469B7F9374",
+  "prev": "sha256:629ECE5181D971B0"
  }
 }

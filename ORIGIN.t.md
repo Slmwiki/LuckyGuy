@@ -23,6 +23,7 @@ Every part keeps this ORIGIN as its start; each part's own licence is in its own
 - SCRIPT (code): Apache-2.0
 - PROTOCOL (specification text): MIT
 - FORMAT (specification text): MIT
+- TAIL (the tail of a record, as in the notebook application): MIT, as stated in `notebook/README.md`
 - CONTENT (the author's own texts: specifications, ORIGIN, documentation): CC-BY-4.0
 - Records written by other people belong to their authors (owner of each record); they choose their own licence in their own tail.
 - The tail is open: every extension carries its own licence in its own tail. Nothing is inherited implicitly.
@@ -44,4 +45,4 @@ Every part keeps this ORIGIN as its start; each part's own licence is in its own
 
 ## Not covered
 The format and the protocol as ideas are not protected by copyright (CJEU C-406/10); only their texts and the code are. Names are protected separately (Werktitel, trademark). Questions for a lawyer, not legal advice.
-<!--{"d2": ["SPEC-T-FORMATS-v0", "APPENDIX-E"], "d3": ["©", "○"], "COPYRIGHT": {"PROJECT": "Notizbuch", "KIND": "FOSS", "SCRIPT": "Apache-2.0", "PROTOCOL": "MIT", "FORMAT": "MIT", "CONTENT": "CC-BY-4.0", "T": {"origin": "SOLOMON, 金符人, Grobleen; ✶; #A57C12", "author_type": "HUMAN", "inheritance": "EXPLICIT"}}, "T": {"ver": 2, "mod": "20261203183306000", "chk": "sha256:2F8D896181A3BE88", "fmt": 2, "owner": "AL", "src": "HY", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "title": "ORIGIN: the author of the atomic packet (public edition)", "prev": "sha256:9FE84B9FC2B5941A"}}-->
+<!--{"d2": ["SPEC-T-FORMATS-v0", "APPENDIX-E"], "d3": ["©", "○"], "COPYRIGHT": {"PROJECT": "Notizbuch", "KIND": "FOSS", "SCRIPT": "Apache-2.0", "PROTOCOL": "MIT", "FORMAT": "MIT", "CONTENT": "CC-BY-4.0", "T": {"origin": "SOLOMON, 金符人, Grobleen; ✶; #A57C12", "author_type": "HUMAN", "inheritance": "EXPLICIT"}}, "T": {"ver": 3, "mod": "20261208194137000", "chk": "sha256:41B1C9A92755319D", "fmt": 2, "owner": "AL", "src": "HY", "lic": "CC-BY-4.0", "copy": "(c) 2026 A. Lunev", "title": "ORIGIN: the author of the atomic packet (public edition)", "prev": "sha256:2F8D896181A3BE88"}}-->

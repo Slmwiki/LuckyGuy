@@ -249,6 +249,8 @@ Get funding to continue work on SlmWiki and on the research. The goal is reached
 - ‡ 18:49 · task · Branch pages: the showcase index.html, empty-en.html, empty-de.html and llms.txt, byte for byte as given; the German application page moved to bewerbung-de.html. · SLM
 - 18:50 · decision · The sources of clone4 go into main, folder notebook/. · owner
 - ‡ 18:54 · task · notebook/ in main, byte for byte as given (sources, build.py, layers, grant records, smoke test, the empty clone); README.t.md, README.md, llms.txt, COMPLIANCE.t.md and CHANGES.t.md point to it; index rebuilt. · SLM
+- 19:40 · decision · TiddlyWiki is the prehistoric name, the author has long not worked with it; the notebook's licences are those in notebook/README.md (SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, TAIL MIT, CONTENT CC-BY-4.0); TAIL MIT goes into ORIGIN. · owner
+- ‡ 19:41 · task · The sentence about an open notebook licence removed from README.t.md and ATOM.t.md (in main, esp32, slmwiki); TAIL MIT added to ORIGIN.t.md, NOTICE, README.t.md and llms.txt; index rebuilt. · SLM
 
 ## Application materials
 
@@ -266,4 +268,4 @@ Get funding to continue work on SlmWiki and on the research. The goal is reached
 ## Handoff
 
 Done: Card 1, calendar, journal template, the PARADOX note in Russian and English; the Prototype Fund form draft filled in except the line or focus. Next step: choose the line or focus on the portal, decide T.origin, check the comparison table in item 11. Open decisions: budget, amount of the application, submission language.
-<!--{"d2": ["TPL-JOURNAL", "JNR-HEX", "GRANT-C1-SLM-CORE", "PARADOX", "PARADOX-EN", "ATOM", "NB-esp32"], "d3": ["journal", "grant", "☆"], "T": {"ver": 88, "mod": "20261208185416000", "owner": "HUMAN", "nb": "journal", "kind": "grant", "stage": "active", "tz": "Europe/Berlin", "public": true, "prev": "sha256:5B52BD2A087C9831", "machine_mark": "‡", "fmt": 2, "title": "Journal: grant applications", "lang": "en", "chk": "sha256:CC35774A72644F01"}}-->
+<!--{"d2": ["TPL-JOURNAL", "JNR-HEX", "GRANT-C1-SLM-CORE", "PARADOX", "PARADOX-EN", "ATOM", "NB-esp32"], "d3": ["journal", "grant", "☆"], "T": {"ver": 89, "mod": "20261208194137000", "owner": "HUMAN", "nb": "journal", "kind": "grant", "stage": "active", "tz": "Europe/Berlin", "public": true, "prev": "sha256:CC35774A72644F01", "machine_mark": "‡", "fmt": 2, "title": "Journal: grant applications", "lang": "en", "chk": "sha256:89D525704D6CF0DF"}}-->

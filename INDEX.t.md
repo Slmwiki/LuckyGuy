@@ -2,24 +2,24 @@
 
 The machine index is `INDEX.t.json` (paths, sizes, sha256, versions and `chk` from the tails). The sha256 is taken over the whole file as it lies in the repository; check in one command: `sha256sum -c SHA256SUMS`. This page is its copy for people. The index is built by a script (`python3 tools/pack.py index .`) and is not edited by hand.
 
-Index: ver 35, chk `sha256:2EB601469B7F9374`.
+Index: ver 36, chk `sha256:1251F4D8219557FF`.
 
 | File | Bytes | Version | sha256 (first 16) |
 | --- | --- | --- | --- |
-| `ATOM.t.md` | 19750 | 23 | cb8cc7f224d96075 |
-| `CHANGES.t.md` | 6911 | 12 | dcde7817b5964873 |
+| `ATOM.t.md` | 19813 | 24 | 1698931d37d4205c |
+| `CHANGES.t.md` | 7319 | 13 | 8d2b482d1c80f754 |
 | `COMPLIANCE.t.md` | 4114 | 3 | 1ba1ec28f1a85e6d |
 | `GLOSSARY.t.md` | 12958 | 13 | 6b19a272bc3de9f7 |
-| `JRN-GRANT.t.md` | 46728 | 88 | abc2d0e20380dffe |
-| `NOTICE` | 424 | — | 349753880fd74d22 |
-| `ORIGIN.t.md` | 4965 | 2 | e7341e57a94e6166 |
+| `JRN-GRANT.t.md` | 47215 | 89 | 476002ed27f771da |
+| `NOTICE` | 511 | — | 8e8f1caf698bc842 |
+| `ORIGIN.t.md` | 5067 | 3 | f18238d5ea3e58d1 |
 | `PACK.t.md` | 6123 | 9 | cb09a957bdafb00b |
 | `PARADOX-EN.t.md` | 12634 | 4 | 46e3b0153598181f |
 | `README.md` | 1461 | 9 | 1b704fe80de3fd0d |
-| `README.t.md` | 15512 | 22 | abebcdc21b81350c |
+| `README.t.md` | 15612 | 23 | 317b73e35f67b8fa |
 | `SO_avatar_1024.jpg` | 142011 | — | 506ba738ddab1e34 |
 | `copyright-atom.schema.json` | 2917 | — | 31f3fe25d8c925ac |
-| `llms.txt` | 4075 | — | ec40a1b0a2fdfd75 |
+| `llms.txt` | 4085 | — | d42747bc6c70df85 |
 | `LICENSES/Apache-2.0.txt` | 10280 | — | 074e6e32c86a4c0e |
 | `LICENSES/CC-BY-4.0.txt` | 17023 | — | d557539df68e771c |
 | `LICENSES/MIT.txt` | 1065 | — | 8f9021adf7e84f7c |
@@ -59,4 +59,4 @@ Index: ver 35, chk `sha256:2EB601469B7F9374`.
 | `notebook/src/records/_owners.json` | 206 | — | bf4bcf0098136168 |
 | `notebook/tests/test_clone.py` | 4402 | — | 1e8d61659f95e4f9 |
 | `notebook/themes/THEME-NEON.md` | 310 | — | 5c3c490db2726e95 |
-<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 35, "mod": "20261208185426000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 2, "title": "Index of the public folder", "prev": "sha256:7096970C1A39F547", "lang": "en", "chk": "sha256:7D93C449B019AAAD"}}-->
+<!--{"d2": ["NB-KOOFR-INDEX"], "d3": ["index", "public"], "T": {"ver": 36, "mod": "20261208194143000", "owner": "SLM", "public": true, "machine_mark": "‡", "fmt": 2, "title": "Index of the public folder", "prev": "sha256:7D93C449B019AAAD", "lang": "en", "chk": "sha256:BAA8ADFF76A63A43"}}-->

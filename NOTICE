@@ -3,6 +3,7 @@ Original Author: A. Lunev (SOLOMON), see ORIGIN.t.md
 
 Code (SCRIPT): Apache License 2.0
 Protocol and format specifications: MIT License
+Tail of a record (as in the notebook application, see notebook/README.md): MIT License
 Author's own content (specifications, ORIGIN, documentation): CC BY 4.0
 Records written by other people belong to their authors; their licence is in their own tail.
 

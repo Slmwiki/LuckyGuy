@@ -44,4 +44,4 @@ Machine access: raw URLs work without scripts, in the form https://codeberg.org/
 
 ## Licences
 
-- [LICENSES](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/LICENSES): SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, CONTENT CC-BY-4.0; the author: ORIGIN.t.md
+- [LICENSES](https://codeberg.org/LuckyGuy/NotizBuch/src/branch/main/LICENSES): SCRIPT Apache-2.0, PROTOCOL MIT, FORMAT MIT, TAIL MIT, CONTENT CC-BY-4.0; the author: ORIGIN.t.md

@@ -12,24 +12,24 @@
   "files": [
    {
     "path": "ATOM.t.md",
-    "bytes": 19750,
-    "sha256": "cb8cc7f224d96075021dbd34ae0c96c38d457c0f12f6ed16668b0fd4ce450d53",
+    "bytes": 19813,
+    "sha256": "1698931d37d4205c051d4c09d7148a3b1b87746f55f08f534f9eeb96eedc4037",
     "source": null,
     "title": "Atomic packet",
-    "ver": 23,
-    "mod": "20261203183306000",
-    "chk": "sha256:3B2864DD94929482",
+    "ver": 24,
+    "mod": "20261208194137000",
+    "chk": "sha256:594F3082C60335A8",
     "owner": "HUMAN"
    },
    {
     "path": "CHANGES.t.md",
-    "bytes": 6911,
-    "sha256": "dcde7817b5964873c66aa2a6411d796c94a13f7629abbf9e5fc64209ffd63c95",
+    "bytes": 7319,
+    "sha256": "8d2b482d1c80f75425ab82e02e672fb0295ad9dd83cf06ee9aed96d3c88b6b03",
     "source": null,
     "title": "How changes are made",
-    "ver": 12,
-    "mod": "20261208185416000",
-    "chk": "sha256:3FF9EEA7D85A19FC",
+    "ver": 13,
+    "mod": "20261208194137000",
+    "chk": "sha256:9724FDBF5F3666EA",
     "owner": "HUMAN",
     "public": true
    },
@@ -59,31 +59,31 @@
    },
    {
     "path": "JRN-GRANT.t.md",
-    "bytes": 46728,
-    "sha256": "abc2d0e20380dffee2732c04f08faa9b9d44b09cc71b466d7a0ab375d0ed94d8",
+    "bytes": 47215,
+    "sha256": "476002ed27f771da7a39aeb654d27eb6140f4dee5bc928fb43fcacfa1bac4dc0",
     "source": "journal/JRN-GRANT.t.md",
     "title": "Journal: grant applications",
-    "ver": 88,
-    "mod": "20261208185416000",
-    "chk": "sha256:CC35774A72644F01",
+    "ver": 89,
+    "mod": "20261208194137000",
+    "chk": "sha256:89D525704D6CF0DF",
     "owner": "HUMAN",
     "public": true
    },
    {
     "path": "NOTICE",
-    "bytes": 424,
-    "sha256": "349753880fd74d223a700e92d074079d541395bcd0284ceec1f734b13f98ccce",
+    "bytes": 511,
+    "sha256": "8e8f1caf698bc84259b10b1783fcc631558a891380f3465b8fd6f00c4f68ecc3",
     "source": null
    },
    {
     "path": "ORIGIN.t.md",
-    "bytes": 4965,
-    "sha256": "e7341e57a94e61664e4860c588cad66f81527b0714c1f4841f5bcd9036cd8cf4",
+    "bytes": 5067,
+    "sha256": "f18238d5ea3e58d195e676c6b25059918c241ade492f9102a1f773e8c0442b84",
     "source": null,
     "title": "ORIGIN: the author of the atomic packet (public edition)",
-    "ver": 2,
-    "mod": "20261203183306000",
-    "chk": "sha256:2F8D896181A3BE88",
+    "ver": 3,
+    "mod": "20261208194137000",
+    "chk": "sha256:41B1C9A92755319D",
     "owner": "AL"
    },
    {
@@ -124,13 +124,13 @@
    },
    {
     "path": "README.t.md",
-    "bytes": 15512,
-    "sha256": "abebcdc21b81350c7927a8c36ebc527c9f4cc93779fb8929a5429701a2cd528c",
+    "bytes": 15612,
+    "sha256": "317b73e35f67b8fa48e2dac0d5823c4f9e38a99d73ec3a627b2c22aa78409466",
     "source": null,
     "title": "Notizbuch: open materials",
-    "ver": 22,
-    "mod": "20261208185416000",
-    "chk": "sha256:D498ED201F415778",
+    "ver": 23,
+    "mod": "20261208194137000",
+    "chk": "sha256:7A8C5A124D49D75F",
     "owner": "AL",
     "public": true
    },
@@ -148,8 +148,8 @@
    },
    {
     "path": "llms.txt",
-    "bytes": 4075,
-    "sha256": "ec40a1b0a2fdfd75563ca182fd2b70a5c0f1416729f9228af2b342dfe5561551",
+    "bytes": 4085,
+    "sha256": "d42747bc6c70df851d3101e2a552b165a20dd9dd189134ea1bcc5e7fc2a0c033",
     "source": null
    },
    {
@@ -415,12 +415,12 @@
   "chk": "sha256, first 16 hex of {id,head,body,foot} in this order, keys not sorted, compact, UTF-8"
  },
  "T": {
-  "ver": 35,
-  "mod": "20261208175421000",
+  "ver": 36,
+  "mod": "20261208184143000",
   "owner": "SLM",
   "public": true,
   "fmt": 1,
-  "chk": "sha256:2EB601469B7F9374",
-  "prev": "sha256:629ECE5181D971B0"
+  "chk": "sha256:1251F4D8219557FF",
+  "prev": "sha256:2EB601469B7F9374"
  }
 }

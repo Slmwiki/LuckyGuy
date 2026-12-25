@@ -1,0 +1,7 @@
+# Godot editor and generated builds
+.godot/
+build/
+*.apk
+*.aab
+*.tmp
+gd/*.txt
